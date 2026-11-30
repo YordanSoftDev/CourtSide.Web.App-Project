@@ -1,0 +1,153 @@
+﻿@using CourtSide.Web.Areas.Admin.ViewModels
+@model IEnumerable<UserManagementEntryViewModel>
+
+@{
+    ViewData["Title"] = "User Management";
+    var availableRoles = ViewData["ApplicationRoles"] as IEnumerable<string> ?? Enumerable.Empty<string>();
+    var users = Model?.ToList() ?? new List<UserManagementEntryViewModel>();
+
+    var successMessage = TempData["SuccessMessage"]?.ToString() ?? TempData["Success"]?.ToString();
+    var warningMessage = TempData["WarningMessage"]?.ToString() ?? TempData["Warning"]?.ToString();
+    var errorMessage = TempData["ErrorMessage"]?.ToString() ?? TempData["Error"]?.ToString();
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-0" style="color: #142D25;">User Management</h2>
+            <small class="text-muted">Manage user accounts, roles, and access permissions</small>
+        </div>
+        <a class="btn btn-outline-secondary"
+           asp-area="Admin"
+           asp-controller="Home"
+           asp-action="Index">
+            Back to Dashboard
+        </a>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(successMessage))
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @successMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(warningMessage))
+    {
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            @warningMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(errorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @errorMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            @if (users.Count == 0)
+            {
+                <div class="p-4 text-muted mb-0">
+                    No user accounts found.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Email</th>
+                                <th>Current Roles</th>
+                                <th>Assign Role</th>
+                                <th class="text-end pe-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var user in users)
+                            {
+                                <tr>
+                                    <td class="ps-4 fw-medium">@user.Email</td>
+                                    <td>
+                                        @if (user.Roles != null && user.Roles.Any())
+                                        {
+                                            <div class="d-flex flex-wrap gap-1">
+                                                @foreach (var role in user.Roles)
+                                                {
+                                                    <form asp-area="Admin"
+                                                          asp-controller="UserManagement"
+                                                          asp-action="RemoveRole"
+                                                          method="post"
+                                                          class="d-inline">
+                                                        @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="UserId" value="@user.Id" />
+                                                        <input type="hidden" name="RoleName" value="@role" />
+                                                        <span class="badge bg-secondary-subtle text-dark border d-inline-flex align-items-center gap-1 py-2 px-2">
+                                                            <span>@role</span>
+                                                            <button type="submit"
+                                                                    class="btn btn-link p-0 text-danger text-decoration-none ms-1"
+                                                                    title="Remove @role"
+                                                                    aria-label="Remove @role from @user.Email"
+                                                                    onclick="return confirm('Remove role @role from @user.Email?');">
+                                                                &times;
+                                                            </button>
+                                                        </span>
+                                                    </form>
+                                                }
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted small">No roles assigned</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <form asp-area="Admin"
+                                              asp-controller="UserManagement"
+                                              asp-action="AssignRole"
+                                              method="post"
+                                              class="d-flex align-items-center gap-2">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="UserId" value="@user.Id" />
+                                            <select name="RoleName" class="form-select form-select-sm" style="max-width: 180px;" required>
+                                                <option value="">Select role...</option>
+                                                @foreach (var role in availableRoles)
+                                                {
+                                                    <option value="@role">@role</option>
+                                                }
+                                            </select>
+                                            <button type="submit" class="btn btn-sm btn-primary">
+                                                Assign
+                                            </button>
+                                        </form>
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        <form asp-area="Admin"
+                                              asp-controller="UserManagement"
+                                              asp-action="DeleteUser"
+                                              method="post"
+                                              class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="userId" value="@user.Id" />
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-outline-danger"
+                                                    onclick="return confirm('Delete user @user.Email? This action cannot be undone.');">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

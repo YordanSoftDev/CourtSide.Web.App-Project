@@ -9,6 +9,8 @@ namespace CourtSide.Web
     using CourtSide.Infrastructure.Extensions;
     using CourtSide.Web.Infrastructure.Filters;
 
+    using static CourtSide.Common.ApplicationConstants;
+
     public class Program
     {
         private static void Main(string[] args)
@@ -76,7 +78,7 @@ namespace CourtSide.Web
             //    .AddSignInManager<SignInManager<IdentityUser>>()
             //    .AddDefaultTokenProviders()
             //    .AddDefaultUI()
-            //    .AddEntityFrameworkStores<CinemaAppDbContext>();
+            //    .AddEntityFrameworkStores<CourtSideDbContext>();
 
             builder.Services.Configure<SecurityStampValidatorOptions>(opt =>
             {
@@ -127,7 +129,7 @@ namespace CourtSide.Web
 
             app.MapStaticAssets();
 
-            //app.UseAdminHomePageRedirection("/Admin/Home");
+            app.UseAdminHomePageRedirection(AdminAreaHomePagePath);
 
             app.UseCors("AllowCourtSideDomain");
 

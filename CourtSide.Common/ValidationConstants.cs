@@ -79,5 +79,11 @@
             public const int NameMinLength = 2;
             public const int NameMaxLength = 100;
         }
+
+        public static class UserRole
+        {
+            public const int IdentityUserIdMaxLength = 450;
+            public const int IdentityRoleNameMaxLength = 256;
+        }
     }
 }

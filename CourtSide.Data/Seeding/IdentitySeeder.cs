@@ -7,7 +7,7 @@
 
     public static class IdentitySeeder
     {
-        private static readonly string[] DefaultRoles =
+        public static readonly string[] DefaultRoles =
         {
             UserRoleName,
             ManagerRoleName,

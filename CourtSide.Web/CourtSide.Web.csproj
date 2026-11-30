@@ -8,6 +8,12 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<Compile Remove="Areas\Admin\Views\**" />
+		<EmbeddedResource Remove="Areas\Admin\Views\**" />
+		<None Remove="Areas\Admin\Views\**" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<PackageReference Include="AutoMapper" Version="16.3.0" />
 		<PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="10.0.13" />
 		<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.13" />
@@ -29,8 +35,6 @@
 
 	<ItemGroup>
 		<Folder Include="Areas\Admin\Data\" />
-		<Folder Include="Areas\Admin\Models\" />
-		<Folder Include="Areas\Admin\Views\Shared\" />
 		<Folder Include="Areas\Identity\Data\" />
 	</ItemGroup>
 
