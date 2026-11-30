@@ -1,4 +1,6 @@
-﻿<!DOCTYPE html>
+﻿@using static CourtSide.Common.RoleConstants
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -51,6 +53,16 @@
                         <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-controller="Tournaments" asp-action="Index">Tournaments</a>
                         </li>
+                        @if (User.IsInRole(AdminRoleName))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link custom-nav-link d-inline-flex align-items-center gap-1"
+                                   asp-area="Admin" asp-controller="Home" asp-action="Index">
+                                    <i class="bi bi-shield-lock-fill"></i>
+                                    <span>Admin</span>
+                                </a>
+                            </li>
+                        }
                     </ul>
                     <partial name="_LoginPartial" />
                 </div>

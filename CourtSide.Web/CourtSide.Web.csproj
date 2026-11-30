@@ -28,7 +28,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<Folder Include="Areas\" />
+		<Folder Include="Areas\Admin\Data\" />
+		<Folder Include="Areas\Admin\Models\" />
+		<Folder Include="Areas\Admin\Views\Shared\" />
 		<Folder Include="Areas\Identity\Data\" />
 	</ItemGroup>
 
