@@ -6,6 +6,7 @@
 
     using CourtSide.Data.Seeding;
     using CourtSide.Web.Areas.Admin.ViewModels;
+    using static CourtSide.Common.ApplicationConstants;
 
     public class UserManagement : BaseAdminController
     {
@@ -41,112 +42,113 @@
             return this.View(indexViewModel);
         }
 
-        //[HttpPost]
-        //public async Task<IActionResult> AssignRole(UserRoleInputModel inputModel)
-        //{
-        //    if (!this.ModelState.IsValid)
-        //    {
-        //        return this.BadRequest();
-        //    }
+        [HttpPost]
+        public async Task<IActionResult> AssignRole(UserRoleInputModel inputModel)
+        {
+            if (!this.ModelState.IsValid)
+            {
+                return this.BadRequest();
+            }
 
-        //    IdentityUser? dbUser = await this.userManager.FindByIdAsync(inputModel.UserId);
-        //    if (dbUser == null)
-        //    {
-        //        this.TempData[ErrorNotificationKey] = "The user you are trying to modify no longer exist!";
-        //        return this.RedirectToAction(nameof(Index));
-        //    }
+            IdentityUser? dbUser = await this.userManager.FindByIdAsync(inputModel.UserId);
+            if (dbUser == null)
+            {
+                this.TempData[ErrorNotificationKey] = "The user you are trying to modify no longer exist!";
+                return this.RedirectToAction(nameof(Index));
+            }
 
-        //    IdentityRole? dbRole = await roleManager.FindByNameAsync(inputModel.RoleName);
-        //    if (dbRole == null)
-        //    {
-        //        this.TempData[ErrorNotificationKey] = "The role you are trying to assign no longer exist!";
-        //        return this.RedirectToAction(nameof(Index));
-        //    }
+            IdentityRole? dbRole = await this.roleManager.FindByNameAsync(inputModel.RoleName);
+            if (dbRole == null)
+            {
+                this.TempData[ErrorNotificationKey] = "The role you are trying to assign no longer exist!";
+                return this.RedirectToAction(nameof(Index));
+            }
 
-        //    bool userAlreadyInRole = await this.userManager.IsInRoleAsync(dbUser, inputModel.RoleName);
-        //    if (userAlreadyInRole)
-        //    {
-        //        this.TempData[WarningNotificationKey] = "User is already in role!";
-        //        return this.RedirectToAction(nameof(Index));
-        //    }
+            bool userAlreadyInRole = await this.userManager.IsInRoleAsync(dbUser, inputModel.RoleName);
+            if (userAlreadyInRole)
+            {
+                this.TempData[WarningNotificationKey] = "User is already in role!";
+                return this.RedirectToAction(nameof(Index));
+            }
 
-        //    IdentityResult result = await this.userManager.AddToRoleAsync(dbUser, inputModel.RoleName);
-        //    if (!result.Succeeded)
-        //    {
-        //        this.TempData[ErrorNotificationKey] = "Unexpected error occurred! Please try again later!";
-        //        return RedirectToAction(nameof(Index));
-        //    }
+            IdentityResult result = await this.userManager.AddToRoleAsync(dbUser, inputModel.RoleName);
+            if (!result.Succeeded)
+            {
+                this.TempData[ErrorNotificationKey] = "Unexpected error occurred! Please try again later!";
+                return this.RedirectToAction(nameof(Index));
+            }
 
-        //    this.TempData[SuccessNotificationKey] = "User role assigned successfully!";
+            this.TempData[SuccessNotificationKey] = "User role assigned successfully!";
 
-        //    return this.RedirectToAction(nameof(Index));
-        //}
+            return this.RedirectToAction(nameof(Index));
+        }
 
-        //[HttpPost]
-        //public async Task<IActionResult> RemoveRole(UserRoleInputModel inputModel)
-        //{
-        //    if (!this.ModelState.IsValid)
-        //    {
-        //        return this.BadRequest();
-        //    }
+        [HttpPost]
+        public async Task<IActionResult> RemoveRole(UserRoleInputModel inputModel)
+        {
+            if (!this.ModelState.IsValid)
+            {
+                return this.BadRequest();
+            }
 
-        //    IdentityUser? dbUser = await this.userManager.FindByIdAsync(inputModel.UserId);
-        //    if (dbUser == null)
-        //    {
-        //        this.TempData[ErrorNotificationKey] = "The user you are trying to modify no longer exist!";
-        //        return this.RedirectToAction(nameof(Index));
-        //    }
+            IdentityUser? dbUser = await this.userManager.FindByIdAsync(inputModel.UserId);
+            if (dbUser == null)
+            {
+                this.TempData[ErrorNotificationKey] = "The user you are trying to modify no longer exist!";
+                return this.RedirectToAction(nameof(Index));
+            }
 
-        //    IdentityRole? dbRole = await this.roleManager.FindByNameAsync(inputModel.RoleName);
-        //    if (dbRole == null)
-        //    {
-        //        this.TempData[ErrorNotificationKey] = "The role you are trying to remove no longer exist!";
-        //        return this.RedirectToAction(nameof(Index));
-        //    }
+            IdentityRole? dbRole = await this.roleManager.FindByNameAsync(inputModel.RoleName);
+            if (dbRole == null)
+            {
+                this.TempData[ErrorNotificationKey] = "The role you are trying to remove no longer exist!";
+                return this.RedirectToAction(nameof(Index));
+            }
 
-        //    bool userAlreadyInRole = await this.userManager.IsInRoleAsync(dbUser, inputModel.RoleName);
-        //    if (!userAlreadyInRole)
-        //    {
-        //        this.TempData[WarningNotificationKey] = "User was not in the role that you tried to remove!";
-        //        return this.RedirectToAction(nameof(Index));
-        //    }
+            bool userAlreadyInRole = await this.userManager.IsInRoleAsync(dbUser, inputModel.RoleName);
+            if (!userAlreadyInRole)
+            {
+                this.TempData[WarningNotificationKey] = "User was not in the role that you tried to remove!";
+                return this.RedirectToAction(nameof(Index));
+            }
 
-        //    IdentityResult result = await this.userManager.RemoveFromRoleAsync(dbUser, inputModel.RoleName);
-        //    if (!result.Succeeded)
-        //    {
-        //        this.TempData[ErrorNotificationKey] = "Unexpected error occurred! Please try again later!";
-        //        return this.RedirectToAction(nameof(Index));
-        //    }
+            IdentityResult result = await this.userManager.RemoveFromRoleAsync(dbUser, inputModel.RoleName);
+            if (!result.Succeeded)
+            {
+                this.TempData[ErrorNotificationKey] = "Unexpected error occurred! Please try again later!";
+                return this.RedirectToAction(nameof(Index));
+            }
 
-        //    this.TempData[SuccessNotificationKey] = "User role removed successfully!";
+            this.TempData[SuccessNotificationKey] = "User role removed successfully!";
 
-        //    return this.RedirectToAction(nameof(Index));
-        //}
+            return this.RedirectToAction(nameof(Index));
+        }
 
-        //[HttpPost]
-        //public async Task<IActionResult> DeleteUser([FromForm] string? userId)
-        //{
-        //    if (string.IsNullOrWhiteSpace(userId))
-        //    {
-        //        return this.BadRequest();
-        //    }
+        [HttpPost]
+        public async Task<IActionResult> DeleteUser([FromForm] string? userId)
+        {
+            if (string.IsNullOrWhiteSpace(userId))
+            {
+                return this.BadRequest();
+            }
 
-        //    IdentityUser? dbUser = await this.userManager.FindByIdAsync(userId);
-        //    if (dbUser == null)
-        //    {
-        //        this.TempData[ErrorNotificationKey] = "The user you are trying to modify no longer exist!";
-        //        return this.RedirectToAction(nameof(Index));
-        //    }
+            IdentityUser? dbUser = await this.userManager.FindByIdAsync(userId);
+            if (dbUser == null)
+            {
+                this.TempData[ErrorNotificationKey] = "The user you are trying to modify no longer exist!";
+                return this.RedirectToAction(nameof(Index));
+            }
 
-        //    IdentityResult result = await this.userManager.DeleteAsync(dbUser);
-        //    if (!result.Succeeded)
-        //    {
-        //        this.TempData[ErrorNotificationKey] = "Unexpected error occurred! Please try again later!";
-        //        return this.RedirectToAction(nameof(Index));
-        //    }
+            IdentityResult result = await this.userManager.DeleteAsync(dbUser);
+            if (!result.Succeeded)
+            {
+                this.TempData[ErrorNotificationKey] = "Unexpected error occurred! Please try again later!";
+                return this.RedirectToAction(nameof(Index));
+            }
 
-        //    this.TempData[SuccessNotificationKey] = "User deleted successfully!";
+            this.TempData[SuccessNotificationKey] = "User deleted successfully!";
 
-            //return this.RedirectToAction(nameof(Index));
+            return this.RedirectToAction(nameof(Index));
         }
     }
+}

@@ -11,25 +11,23 @@
             --bg-nav-active: #EBF2EC;
             --border-subtle: #E2E8E4;
             --text-primary: #1D3028;
-            --text-secondary: #5A6B62;
+            --text-secondary: #64736A;
             --text-muted: #7C8D84;
             --accent-green: #1E3A2F;
             --accent-green-hover: #152B22;
-            --badge-live-bg: #E6F4EA;
-            --badge-live-text: #1E6B3B;
-            --badge-upcoming-bg: #F3F4F6;
-            --badge-upcoming-text: #4B5563;
         }
 
-        * {
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
         }
 
         body {
             margin: 0;
             background-color: var(--bg-app);
-            color: var(--text-primary);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: #1D3028;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
         .cs-admin-shell {
@@ -58,24 +56,32 @@
             border-bottom: 1px solid var(--border-subtle);
         }
 
+        /* Left icon for ADMIN PANEL: #1D3028 container with #D5EF83 icon */
         .cs-brand-badge {
             width: 28px;
             height: 28px;
             border-radius: 6px;
-            background-color: var(--accent-green);
-            color: #FFFFFF;
+            background-color: #1D3028;
+            color: #D5EF83;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-weight: 700;
-            font-size: 13px;
+            flex-shrink: 0;
         }
 
+            .cs-brand-badge svg {
+                width: 18px;
+                height: 18px;
+                display: block;
+            }
+
+        /* ADMIN PANEL: #1D3028 bold 15px */
         .cs-brand-title {
-            font-size: 12px;
+            font-size: 15px;
             font-weight: 700;
-            letter-spacing: 0.06em;
-            color: var(--text-primary);
+            line-height: 1.2;
+            letter-spacing: 0.04em;
+            color: #1D3028;
         }
 
         .cs-access-box {
@@ -86,30 +92,36 @@
             background-color: var(--bg-subtle);
         }
 
+        /* ADMINISTRATOR ACCESS: #64736A semi-bold 8px */
         .cs-access-label {
-            font-size: 9px;
-            font-weight: 700;
+            font-size: 8px;
+            font-weight: 600;
+            line-height: 1.2;
             letter-spacing: 0.06em;
-            color: var(--text-muted);
+            color: #64736A;
             text-transform: uppercase;
         }
 
+        /* ATP Tour: #1D3028 semi-bold 13px */
         .cs-access-value {
-            margin-top: 3px;
+            margin-top: 4px;
             font-size: 13px;
             font-weight: 600;
-            color: var(--text-primary);
+            line-height: 1.3;
+            color: #1D3028;
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
 
+        /* MANAGE: #64736A semi-bold 10px */
         .cs-nav-section-label {
             margin: 20px 10px 8px;
             font-size: 10px;
-            font-weight: 700;
+            font-weight: 600;
+            line-height: 1.2;
             letter-spacing: 0.06em;
-            color: var(--text-muted);
+            color: #64736A;
             text-transform: uppercase;
         }
 
@@ -122,6 +134,7 @@
             gap: 4px;
         }
 
+        /* Matches, Tournaments, Players, Users: #64736A medium 13px */
         .cs-nav-link {
             display: flex;
             align-items: center;
@@ -130,21 +143,43 @@
             border-radius: 8px;
             font-size: 13px;
             font-weight: 500;
-            color: var(--text-secondary);
+            line-height: 1.3;
+            color: #64736A;
             text-decoration: none;
             transition: background-color 0.15s ease, color 0.15s ease;
         }
 
-        .cs-nav-link:hover {
-            background-color: var(--bg-subtle);
-            color: var(--text-primary);
-        }
+            /* Nav icons strictly #64736A */
+            .cs-nav-link .cs-nav-icon,
+            .cs-nav-link:hover .cs-nav-icon,
+            .cs-nav-link.active .cs-nav-icon {
+                color: #64736A;
+                width: 16px;
+                height: 16px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
 
-        .cs-nav-link.active {
-            background-color: var(--bg-nav-active);
-            color: var(--text-primary);
-            font-weight: 600;
-        }
+                .cs-nav-link .cs-nav-icon svg {
+                    width: 15px;
+                    height: 15px;
+                    stroke: #64736A;
+                    fill: none;
+                    display: block;
+                }
+
+            .cs-nav-link:hover {
+                background-color: var(--bg-subtle);
+                color: #1D3028;
+            }
+
+            .cs-nav-link.active {
+                background-color: var(--bg-nav-active);
+                color: #1D3028;
+                font-weight: 600;
+            }
 
         .cs-sidebar-footer {
             border-top: 1px solid var(--border-subtle);
@@ -164,12 +199,12 @@
         .cs-status-title {
             font-size: 12px;
             font-weight: 600;
-            color: var(--text-primary);
+            color: #1D3028;
         }
 
         .cs-status-sub {
             font-size: 11px;
-            color: var(--text-secondary);
+            color: #64736A;
             margin-top: 2px;
         }
 
@@ -184,7 +219,7 @@
             font-size: 10px;
             font-weight: 600;
             letter-spacing: 0.05em;
-            color: var(--text-muted);
+            color: #64736A;
             padding: 0 4px;
         }
 
@@ -207,15 +242,32 @@
             gap: 16px;
         }
 
+        /* Administration › Overview: Administration #64736A regular 12, › #64736A, Overview #1D3028 medium 12 */
         .cs-breadcrumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             font-size: 12px;
-            color: var(--text-secondary);
+            line-height: 1.3;
             white-space: nowrap;
         }
 
-        .cs-breadcrumb strong {
-            color: var(--text-primary);
-            font-weight: 600;
+        .cs-breadcrumb-parent {
+            color: #64736A;
+            font-weight: 400;
+            font-size: 12px;
+        }
+
+        .cs-breadcrumb-sep {
+            color: #64736A;
+            font-weight: 400;
+            font-size: 12px;
+        }
+
+        .cs-breadcrumb-current {
+            color: #1D3028;
+            font-weight: 500;
+            font-size: 12px;
         }
 
         .cs-search-input {
@@ -227,21 +279,44 @@
             border-radius: 8px;
             background-color: var(--bg-subtle);
             font-size: 12px;
-            color: var(--text-primary);
+            color: #1D3028;
         }
 
-        .cs-search-input:focus {
-            outline: none;
-            border-color: #9FB3A7;
-            background-color: #FFFFFF;
-        }
+            .cs-search-input:focus {
+                outline: none;
+                border-color: #9FB3A7;
+                background-color: #FFFFFF;
+            }
 
+        /* Admin account: #1D3028 medium 11, left icon #64736A */
         .cs-account-pill {
-            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #1D3028;
+            font-size: 11px;
             font-weight: 500;
-            color: var(--text-secondary);
+            line-height: 1.3;
             white-space: nowrap;
         }
+
+        .cs-account-icon {
+            color: #64736A;
+            width: 14px;
+            height: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+            .cs-account-icon svg {
+                width: 14px;
+                height: 14px;
+                stroke: #64736A;
+                fill: none;
+                display: block;
+            }
 
         .cs-content {
             padding: 24px 28px 36px;
@@ -257,28 +332,35 @@
             margin-bottom: 22px;
         }
 
+        /* Admin overview: #1D3028 semi-bold 28 */
         .cs-page-title {
             margin: 0;
-            font-size: 26px;
-            font-weight: 700;
+            font-size: 28px;
+            font-weight: 600;
+            line-height: 1.2;
             letter-spacing: -0.02em;
-            color: var(--text-primary);
+            color: #1D3028;
         }
 
+        /* Manage CourtSide tournaments, matches, and daily operations.: #64736A regular 13 */
         .cs-page-subtitle {
-            margin: 4px 0 0;
+            margin: 6px 0 0;
             font-size: 13px;
-            color: var(--text-secondary);
+            font-weight: 400;
+            line-height: 1.4;
+            color: #64736A;
         }
 
+        /* Today · 01 December: #1D3028 medium 12 */
         .cs-date-pill {
             background-color: var(--bg-surface);
             border: 1px solid var(--border-subtle);
             border-radius: 8px;
             padding: 7px 12px;
-            font-size: 12px;
+            color: #1D3028;
             font-weight: 500;
-            color: var(--text-primary);
+            font-size: 12px;
+            line-height: 1.3;
             white-space: nowrap;
         }
 
@@ -289,19 +371,21 @@
             margin-bottom: 12px;
         }
 
+        /* Manage your workspace: #1D3028 semi-bold 17 */
         .cs-section-heading {
             margin: 0;
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--text-primary);
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 1.3;
+            color: #1D3028;
         }
 
         .cs-section-note {
             font-size: 12px;
-            color: var(--text-secondary);
+            color: #64736A;
         }
 
-        /* Single-row 4-card workspace grid with Manage users on the left of Matches */
+        /* Single-row 4-card workspace grid */
         .cs-workspace-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -323,10 +407,10 @@
             transition: border-color 0.15s ease, background-color 0.15s ease;
         }
 
-        .cs-workspace-card:hover {
-            border-color: #CBD8C8;
-            background-color: #FAFBFB;
-        }
+            .cs-workspace-card:hover {
+                border-color: #CBD8C8;
+                background-color: #FAFBFB;
+            }
 
         .cs-workspace-card-left {
             display: flex;
@@ -341,7 +425,7 @@
             border-radius: 7px;
             background-color: var(--bg-subtle);
             border: 1px solid var(--border-subtle);
-            color: var(--text-primary);
+            color: #1D3028;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -351,19 +435,20 @@
         .cs-workspace-title {
             font-size: 12px;
             font-weight: 600;
-            color: var(--text-primary);
+            color: #1D3028;
             white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            overflow: visible;
+            text-overflow: clip;
         }
 
         .cs-workspace-sub {
             font-size: 10px;
-            color: var(--text-secondary);
-            margin-top: 1px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            color: #64736A;
+            margin-top: 2px;
+            white-space: normal;
+            overflow: visible;
+            text-overflow: clip;
+            line-height: 1.35;
         }
 
         .cs-manage-users-title {
@@ -372,259 +457,30 @@
             font-weight: 600;
             line-height: 1.25;
             white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            overflow: visible;
+            text-overflow: clip;
         }
 
         .cs-manage-users-sub {
             color: #64736A;
             font-size: 11px;
             font-weight: 400;
-            line-height: 1.3;
+            line-height: 1.35;
             margin-top: 2px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            white-space: normal;
+            overflow: visible;
+            text-overflow: clip;
         }
 
         .cs-workspace-arrow {
-            color: var(--text-secondary);
+            color: #64736A;
             font-size: 12px;
             flex-shrink: 0;
-        }
-
-        /* Lower 2-column Grid */
-        .cs-lower-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr);
-            gap: 18px;
-            align-items: start;
-        }
-
-        .cs-panel {
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 20px;
-        }
-
-        .cs-panel-header {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-
-        .cs-panel-title {
-            margin: 0;
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        .cs-panel-subtitle {
-            margin: 3px 0 0;
-            font-size: 12px;
-            color: var(--text-secondary);
-        }
-
-        .cs-live-badge {
-            background-color: var(--badge-live-bg);
-            color: var(--badge-live-text);
-            font-size: 11px;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 999px;
-            white-space: nowrap;
-        }
-
-        .cs-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 12px;
-        }
-
-        .cs-table th {
-            text-align: left;
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--text-muted);
-            padding: 10px 8px;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .cs-table td {
-            padding: 12px 8px;
-            border-bottom: 1px solid var(--border-subtle);
-            vertical-align: middle;
-            color: var(--text-primary);
-        }
-
-        .cs-match-players {
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        .cs-match-meta {
-            font-size: 11px;
-            color: var(--text-secondary);
-            margin-top: 2px;
-        }
-
-        .cs-status-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 3px 9px;
-            border-radius: 999px;
-            font-size: 11px;
-            font-weight: 600;
-        }
-
-        .cs-status-pill.live {
-            background-color: var(--badge-live-bg);
-            color: var(--badge-live-text);
-        }
-
-        .cs-status-pill.upcoming {
-            background-color: var(--badge-upcoming-bg);
-            color: var(--badge-upcoming-text);
-        }
-
-        .cs-table-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-top: 16px;
-            padding-top: 4px;
-        }
-
-        .cs-footer-count {
-            font-size: 12px;
-            color: var(--text-secondary);
-        }
-
-        .cs-btn-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background-color: var(--accent-green);
-            color: #FFFFFF;
-            border: none;
-            border-radius: 8px;
-            padding: 9px 14px;
-            font-size: 12px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: background-color 0.15s ease;
-        }
-
-        .cs-btn-primary:hover {
-            background-color: var(--accent-green-hover);
-            color: #FFFFFF;
-        }
-
-        .cs-detail-top {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            margin-bottom: 14px;
-        }
-
-        .cs-edit-link {
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-secondary);
-            text-decoration: none;
-        }
-
-        .cs-edit-link:hover {
-            color: var(--text-primary);
-        }
-
-        .cs-tournament-name {
-            margin: 0;
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        .cs-tournament-sub {
-            font-size: 12px;
-            color: var(--text-secondary);
-            margin-top: 3px;
-        }
-
-        .cs-in-progress-badge {
-            display: inline-block;
-            margin-top: 10px;
-            background-color: var(--badge-live-bg);
-            color: var(--badge-live-text);
-            font-size: 11px;
-            font-weight: 600;
-            padding: 3px 9px;
-            border-radius: 6px;
-        }
-
-        .cs-meta-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-            padding: 14px 0;
-            border-top: 1px solid var(--border-subtle);
-            border-bottom: 1px solid var(--border-subtle);
-            margin-bottom: 14px;
-        }
-
-        .cs-meta-label {
-            font-size: 11px;
-            color: var(--text-muted);
-        }
-
-        .cs-meta-value {
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-top: 2px;
-        }
-
-        .cs-rules-title {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 10px;
-        }
-
-        .cs-rule-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            font-size: 12px;
-            padding: 6px 0;
-        }
-
-        .cs-rule-label {
-            color: var(--text-secondary);
-        }
-
-        .cs-rule-value {
-            font-weight: 600;
-            color: var(--text-primary);
-            text-align: right;
         }
 
         @@media (max-width: 1200px) {
             .cs-workspace-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @@media (max-width: 1100px) {
-            .cs-lower-grid {
-                grid-template-columns: 1fr;
             }
         }
 
@@ -662,42 +518,97 @@
     <aside class="cs-sidebar">
         <div>
             <div class="cs-brand">
-                <span class="cs-brand-badge">CS</span>
+                <span class="cs-brand-badge">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D5EF83" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="16" rx="2" />
+                        <line x1="12" y1="4" x2="12" y2="20" />
+                        <line x1="3" y1="12" x2="21" y2="12" />
+                        <line x1="7.5" y1="4" x2="7.5" y2="20" />
+                        <line x1="16.5" y1="4" x2="16.5" y2="20" />
+                    </svg>
+                </span>
                 <span class="cs-brand-title">ADMIN PANEL</span>
             </div>
 
             <div class="cs-access-box">
-                <div class="cs-access-label">Administrator Access</div>
+                <div class="cs-access-label">ADMINISTRATOR ACCESS</div>
                 <div class="cs-access-value">
                     <span>ATP Tour</span>
                     <span>&#8964;</span>
                 </div>
             </div>
 
-            <div class="cs-nav-section-label">Manage</div>
+            <div class="cs-nav-section-label">MANAGE</div>
             <ul class="cs-nav-list">
                 <li>
                     <a asp-area="Admin" asp-controller="Home" asp-action="Index" class="cs-nav-link active">
+                        <span class="cs-nav-icon">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64736A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                            </svg>
+                        </span>
                         <span>Overview</span>
                     </a>
                 </li>
                 <li>
                     <a asp-area="" asp-controller="Matches" asp-action="Index" class="cs-nav-link">
+                        <span class="cs-nav-icon">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64736A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" />
+                                <line x1="16" y1="2" x2="16" y2="6" />
+                                <line x1="8" y1="2" x2="8" y2="6" />
+                                <line x1="3" y1="10" x2="21" y2="10" />
+                            </svg>
+                        </span>
                         <span>Matches</span>
                     </a>
                 </li>
                 <li>
                     <a asp-area="" asp-controller="Tournaments" asp-action="Index" class="cs-nav-link">
+                        <span class="cs-nav-icon">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64736A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                                <path d="M4 22h16" />
+                                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                            </svg>
+                        </span>
                         <span>Tournaments</span>
                     </a>
                 </li>
                 <li>
                     <a asp-area="" asp-controller="Players" asp-action="Index" class="cs-nav-link">
+                        <span class="cs-nav-icon">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64736A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
+                        </span>
                         <span>Players</span>
                     </a>
                 </li>
                 <li>
                     <a asp-area="Admin" asp-controller="UserManagement" asp-action="Index" class="cs-nav-link">
+                        <span class="cs-nav-icon">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64736A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <circle cx="19" cy="11" r="2" />
+                                <path d="M19 8v1" />
+                                <path d="M19 13v1" />
+                                <path d="m16.4 9.5.9.5" />
+                                <path d="m20.7 12 .9.5" />
+                                <path d="m16.4 12.5.9-.5" />
+                                <path d="m20.7 10 .9-.5" />
+                            </svg>
+                        </span>
                         <span>Users</span>
                     </a>
                 </li>
@@ -716,9 +627,25 @@
 
     <div class="cs-main-wrapper">
         <header class="cs-topbar">
-            <div class="cs-breadcrumb">Administration &rsaquo; <strong>Overview</strong></div>
+            <div class="cs-breadcrumb">
+                <span class="cs-breadcrumb-parent">Administration</span>
+                <span class="cs-breadcrumb-sep">&rsaquo;</span>
+                <span class="cs-breadcrumb-current">Overview</span>
+            </div>
             <input type="search" id="adminQuickSearch" class="cs-search-input" placeholder="Search matches, players, tournaments..." aria-label="Search matches, players, tournaments" />
-            <div class="cs-account-pill">Admin account</div>
+            <a asp-area="Admin" asp-controller="Home" asp-action="Index" class="cs-account-pill text-decoration-none">
+                <span class="cs-account-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64736A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="2.2" fill="#64736A" stroke="none" />
+                        <circle cx="12" cy="12" r="6.5" />
+                        <line x1="12" y1="2.5" x2="12" y2="5.5" />
+                        <line x1="18.5" y1="12" x2="21.5" y2="12" />
+                        <line x1="12" y1="18.5" x2="12" y2="21.5" />
+                        <line x1="2.5" y1="12" x2="5.5" y2="12" />
+                    </svg>
+                </span>
+                <span>Admin account</span>
+            </a>
         </header>
 
         <main class="cs-content">
@@ -810,147 +737,23 @@
                     <span class="cs-workspace-arrow">&rarr;</span>
                 </a>
             </div>
-
-            <div class="cs-lower-grid">
-                <section class="cs-panel">
-                    <div class="cs-panel-header">
-                        <div>
-                            <h2 class="cs-panel-title">Today's matches</h2>
-                            <p class="cs-panel-subtitle">A snapshot of your Match management section</p>
-                        </div>
-                        <span class="cs-live-badge">4 matches live</span>
-                    </div>
-
-                    <table class="cs-table" id="todayMatchesTable">
-                        <thead>
-                            <tr>
-                                <th style="width: 28px;"><input type="checkbox" aria-label="Select all matches" /></th>
-                                <th>Players</th>
-                                <th>Round</th>
-                                <th>Court</th>
-                                <th>Time</th>
-                                <th>Status</th>
-                                <th style="width: 28px;"></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><input type="checkbox" aria-label="Select match MS-201" /></td>
-                                <td>
-                                    <div class="cs-match-players">Jannik Sinner vs Ben Shelton</div>
-                                    <div class="cs-match-meta">6-4, 3-2 &middot; MS-201</div>
-                                </td>
-                                <td>Quarterfinal</td>
-                                <td><strong>Stadium</strong></td>
-                                <td>13:00</td>
-                                <td><span class="cs-status-pill live">&bull; Live</span></td>
-                                <td>&hellip;</td>
-                            </tr>
-                            <tr>
-                                <td><input type="checkbox" aria-label="Select match MS-202" /></td>
-                                <td>
-                                    <div class="cs-match-players">Carlos Alcaraz vs Taylor Fritz</div>
-                                    <div class="cs-match-meta">7-5, 2-3 &middot; MS-202</div>
-                                </td>
-                                <td>Quarterfinal</td>
-                                <td><strong>Grandstand</strong></td>
-                                <td>13:00</td>
-                                <td><span class="cs-status-pill live">&bull; Live</span></td>
-                                <td>&hellip;</td>
-                            </tr>
-                            <tr>
-                                <td><input type="checkbox" aria-label="Select match MS-203" /></td>
-                                <td>
-                                    <div class="cs-match-players">Novak Djokovic vs Grigor Dimitrov</div>
-                                    <div class="cs-match-meta">MS-203</div>
-                                </td>
-                                <td>Quarterfinal</td>
-                                <td><strong>Stadium</strong></td>
-                                <td>14:30</td>
-                                <td><span class="cs-status-pill upcoming">Upcoming</span></td>
-                                <td>&hellip;</td>
-                            </tr>
-                            <tr>
-                                <td><input type="checkbox" aria-label="Select match MS-204" /></td>
-                                <td>
-                                    <div class="cs-match-players">Alexander Zverev vs Holger Rune</div>
-                                    <div class="cs-match-meta">MS-204</div>
-                                </td>
-                                <td>Quarterfinal</td>
-                                <td><strong>Court 1</strong></td>
-                                <td>15:00</td>
-                                <td><span class="cs-status-pill upcoming">Upcoming</span></td>
-                                <td>&hellip;</td>
-                            </tr>
-                        </tbody>
-                    </table>
-
-                    <div class="cs-table-footer">
-                        <span class="cs-footer-count">24 matches scheduled today</span>
-                        <a asp-area="" asp-controller="Matches" asp-action="Index" class="cs-btn-primary">
-                            <span>Open match management</span>
-                            <span>&rarr;</span>
-                        </a>
-                    </div>
-                </section>
-
-                <aside class="cs-panel">
-                    <div class="cs-detail-top">
-                        <h2 class="cs-panel-title">Tournament details</h2>
-                        <a asp-area="" asp-controller="Tournaments" asp-action="Index" class="cs-edit-link">Edit</a>
-                    </div>
-
-                    <h3 class="cs-tournament-name">Shanghai Masters</h3>
-                    <div class="cs-tournament-sub">ATP Masters 1000 &middot; Shanghai, China</div>
-                    <span class="cs-in-progress-badge">In progress</span>
-
-                    <div class="cs-meta-grid">
-                        <div>
-                            <div class="cs-meta-label">Tour</div>
-                            <div class="cs-meta-value">ATP</div>
-                        </div>
-                        <div>
-                            <div class="cs-meta-label">Category</div>
-                            <div class="cs-meta-value">Men's singles</div>
-                        </div>
-                        <div style="grid-column: span 2;">
-                            <div class="cs-meta-label">Venue</div>
-                            <div class="cs-meta-value">Qizhong Tennis Centre</div>
-                        </div>
-                    </div>
-
-                    <div class="cs-rules-title">Format &amp; rules</div>
-                    <div class="cs-rule-row">
-                        <span class="cs-rule-label">Match format</span>
-                        <span class="cs-rule-value">Best of 3 sets</span>
-                    </div>
-                    <div class="cs-rule-row">
-                        <span class="cs-rule-label">Tie-break rule</span>
-                        <span class="cs-rule-value">7 points at 6-6, all sets</span>
-                    </div>
-                    <div class="cs-rule-row">
-                        <span class="cs-rule-label">Surface</span>
-                        <span class="cs-rule-value">Outdoor hard</span>
-                    </div>
-                </aside>
-            </div>
         </main>
     </div>
 </div>
 
 @section Scripts {
     <script>
-        (function () {
+        (function() {
             const searchInput = document.getElementById("adminQuickSearch");
             if (!searchInput) return;
 
-            searchInput.addEventListener("input", function () {
-                const term = searchInput.value.trim().toLowerCase();
-                const rows = document.querySelectorAll("#todayMatchesTable tbody tr");
+            searchInput.addEventListener("input", function() {
+                const term = this.value.trim().toLowerCase();
+                const cards = document.querySelectorAll("#workspaceGrid .cs-workspace-card");
 
-                rows.forEach(function (row) {
-                    const text = row.textContent.toLowerCase();
-                    row.style.display = !term || text.includes(term) ? "" : "none";
+                cards.forEach(function(card) {
+                    const text = card.textContent.toLowerCase();
+                    card.style.display = !term || text.includes(term) ? "" : "none";
                 });
             });
         })();

@@ -5,10 +5,6 @@
     ViewData["Title"] = "User Management";
     var availableRoles = ViewData["ApplicationRoles"] as IEnumerable<string> ?? Enumerable.Empty<string>();
     var users = Model?.ToList() ?? new List<UserManagementEntryViewModel>();
-
-    var successMessage = TempData["SuccessMessage"]?.ToString() ?? TempData["Success"]?.ToString();
-    var warningMessage = TempData["WarningMessage"]?.ToString() ?? TempData["Warning"]?.ToString();
-    var errorMessage = TempData["ErrorMessage"]?.ToString() ?? TempData["Error"]?.ToString();
 }
 
 <div class="container py-4">
@@ -24,30 +20,6 @@
             Back to Dashboard
         </a>
     </div>
-
-    @if (!string.IsNullOrWhiteSpace(successMessage))
-    {
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            @successMessage
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    }
-
-    @if (!string.IsNullOrWhiteSpace(warningMessage))
-    {
-        <div class="alert alert-warning alert-dismissible fade show" role="alert">
-            @warningMessage
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    }
-
-    @if (!string.IsNullOrWhiteSpace(errorMessage))
-    {
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            @errorMessage
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    }
 
     <div class="card shadow-sm">
         <div class="card-body p-0">
@@ -72,6 +44,10 @@
                         <tbody>
                             @foreach (var user in users)
                             {
+                                var unassignedRoles = availableRoles
+                                    .Except(user.Roles ?? Enumerable.Empty<string>(), StringComparer.OrdinalIgnoreCase)
+                                    .ToList();
+
                                 <tr>
                                     <td class="ps-4 fw-medium">@user.Email</td>
                                     <td>
@@ -108,24 +84,31 @@
                                         }
                                     </td>
                                     <td>
-                                        <form asp-area="Admin"
-                                              asp-controller="UserManagement"
-                                              asp-action="AssignRole"
-                                              method="post"
-                                              class="d-flex align-items-center gap-2">
-                                            @Html.AntiForgeryToken()
-                                            <input type="hidden" name="UserId" value="@user.Id" />
-                                            <select name="RoleName" class="form-select form-select-sm" style="max-width: 180px;" required>
-                                                <option value="">Select role...</option>
-                                                @foreach (var role in availableRoles)
-                                                {
-                                                    <option value="@role">@role</option>
-                                                }
-                                            </select>
-                                            <button type="submit" class="btn btn-sm btn-primary">
-                                                Assign
-                                            </button>
-                                        </form>
+                                        @if (unassignedRoles.Any())
+                                        {
+                                            <form asp-area="Admin"
+                                                  asp-controller="UserManagement"
+                                                  asp-action="AssignRole"
+                                                  method="post"
+                                                  class="d-flex align-items-center gap-2">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="UserId" value="@user.Id" />
+                                                <select name="RoleName" class="form-select form-select-sm" style="max-width: 180px;" required>
+                                                    <option value="">Select role...</option>
+                                                    @foreach (var role in unassignedRoles)
+                                                    {
+                                                        <option value="@role">@role</option>
+                                                    }
+                                                </select>
+                                                <button type="submit" class="btn btn-sm btn-primary">
+                                                    Assign
+                                                </button>
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted small">All roles assigned</span>
+                                        }
                                     </td>
                                     <td class="text-end pe-4">
                                         <form asp-area="Admin"

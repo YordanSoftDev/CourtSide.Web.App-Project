@@ -1,0 +1,45 @@
+﻿@using static CourtSide.Common.ApplicationConstants
+
+@if (TempData.ContainsKey(ErrorNotificationKey))
+{
+    <div class="alert alert-danger fade mt-4 mb-0 text-center w-50 mx-auto auto-dismiss-alert" role="alert">
+        @TempData[ErrorNotificationKey]
+    </div>
+}
+else if (TempData.ContainsKey(WarningNotificationKey))
+{
+    <div class="alert alert-warning fade mt-4 mb-0 text-center w-50 mx-auto auto-dismiss-alert" role="alert">
+        @TempData[WarningNotificationKey]
+    </div>
+}
+else if (TempData.ContainsKey(SuccessNotificationKey))
+{
+    <div class="alert alert-success fade mt-4 mb-0 text-center w-50 mx-auto auto-dismiss-alert" role="alert">
+        @TempData[SuccessNotificationKey]
+    </div>
+}
+
+<script>
+    window.addEventListener("load", function() {
+        const alerts = document.querySelectorAll(".auto-dismiss-alert");
+
+        alerts.forEach(function(alert) {
+            requestAnimationFrame(function() {
+                alert.classList.add("show");
+            });
+
+            const delayMs = alert.classList.contains("alert-danger") ? 6000 : 4000;
+
+            setTimeout(function() {
+                if (window.bootstrap && window.bootstrap.Alert) {
+                    window.bootstrap.Alert.getOrCreateInstance(alert).close();
+                } else {
+                    alert.classList.remove("show");
+                    setTimeout(function() {
+                        alert.remove();
+                    }, 150);
+                }
+            }, delayMs);
+        });
+    });
+</script>
