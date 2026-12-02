@@ -1,5 +1,7 @@
 ﻿@model IEnumerable<CourtSide.ViewModels.Matches.MatchInfoViewModel>
 @using CourtSide.Common.MatchEnumerations
+@using CourtSide.Infrastructure.Utilities.Contracts
+@inject ISlugGenerator SlugGenerator
 
 @functions {
     public string FormatPlayerName(string fullName)
@@ -434,7 +436,10 @@
 
                                                 <td class="text-center">
                                                     <div class="d-flex justify-content-center align-items-center gap-1">
-                                                        <a asp-action="Details" asp-route-id="@match.Id" class="action-link">
+                                                        <a asp-action="Details" 
+                                                           asp-route-slug="@SlugGenerator.GenerateEntitySlug($"{match.FirstPlayerFullName} vs {match.SecondPlayerFullName}")"
+                                                        asp-route-id="@match.Id" 
+                                                        class="action-link">
                                                             Details
                                                         </a>
                                                         @if (User.IsInRole("Admin"))

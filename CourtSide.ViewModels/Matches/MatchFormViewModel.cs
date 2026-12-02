@@ -1,12 +1,13 @@
 ﻿namespace CourtSide.ViewModels.Matches
 {
-    using Microsoft.AspNetCore.Mvc.Rendering;
     using System.ComponentModel.DataAnnotations;
+
+    using Microsoft.AspNetCore.Mvc.Rendering;
 
     using CourtSide.Common.MatchEnumerations;
     using CourtSide.ViewModels.Tournaments;
-    using static CourtSide.Common.ValidationConstants.Match;
     using CourtSide.ViewModels.Courts;
+    using static CourtSide.Common.ValidationConstants.Match;
 
     public class MatchFormViewModel
     {
@@ -19,6 +20,7 @@
         [Required(ErrorMessage = "Please select a Second Player.")]
         [Display(Name = "Second Player")]
         public Guid? SecondPlayerId { get; set; }
+
         //When the user selects First Player from the dropdown menu, 
         //the player's name is removed automatically so that the Second Player
         //list does not already contain the name. The same applies
@@ -46,6 +48,8 @@
             ErrorMessage = "Please select a valid option.")]
         [Display(Name = "Match Round")]
         public MatchRound? MatchRound { get; set; }
+
+        public string Discipline { get; set; } = string.Empty;
 
         //[Required(ErrorMessage = "Please enter a Match Duration.")]
         //[RegularExpression(@"^(?:(\d{1,2})h\s*)?(?:(\d{1,2})m)?$",

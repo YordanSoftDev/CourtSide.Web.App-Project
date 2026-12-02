@@ -61,5 +61,12 @@ namespace CourtSide.Web.Controllers
 
             return this.View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? this.HttpContext.TraceIdentifier });
         }
+
+        [AllowAnonymous]
+        [HttpGet("Home/Landing")]
+        public IActionResult Landing()
+        {
+            return this.View("Index");
+        }
     }
 }

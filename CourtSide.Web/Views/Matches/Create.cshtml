@@ -3,6 +3,7 @@
 
 @{
     ViewData["Title"] = "Create Match";
+    var isDoubles = string.Equals(Model.Discipline, "Doubles", StringComparison.OrdinalIgnoreCase);
 }
 
 @section MainStyle {
@@ -309,7 +310,168 @@
         <!-- FORM BODY -->
         <form asp-action="Create" method="post" class="p-4">
             <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-         
+
+            <!-- SECTION 1: TOURNAMENT & EVENT -->
+            <div class="form-section-header">
+                <span>Tournament &amp; event</span>
+                <span class="required-fields-note"><span class="required-asterisk">*</span> Required fields</span>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label asp-for="Tour" class="custom-form-label">
+                        Tour <span class="required-asterisk">*</span>
+                    </label>
+                    <select asp-for="Tour" id="tourSelect" class="form-select custom-form-control">
+                        <option value="">-- Select Tour --</option>
+                        <option value="ATP">ATP</option>
+                        <option value="WTA">WTA</option>
+                    </select>
+                    <span asp-validation-for="Tour" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Discipline" class="custom-form-label">
+                        Discipline <span class="required-asterisk">*</span>
+                    </label>
+                    <input type="hidden" asp-for="Discipline" id="disciplineInput" value="@(isDoubles ? "Doubles" : "Singles")" />
+                    <div class="toggle-group" id="disciplineToggleGroup">
+                        <button type="button"
+                                class="toggle-btn @(!isDoubles ? "active" : "")"
+                                data-value="Singles">
+                            Singles
+                        </button>
+                        <button type="button"
+                                class="toggle-btn @(isDoubles ? "active" : "")"
+                                data-value="Doubles">
+                            Doubles
+                        </button>
+                    </div>
+                    <span asp-validation-for="Discipline" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="TournamentId" class="custom-form-label">
+                    Tournament <span class="required-asterisk">*</span>
+                </label>
+                <select asp-for="TournamentId" id="TournamentId" class="form-select custom-form-control" disabled>
+                    <option value="">-- Please select a tour first --</option>
+                </select>
+                <span asp-validation-for="TournamentId" class="text-danger"></span>
+                <div id="tournamentSubtext" class="field-subtext">Select an ATP or WTA tour above to populate the available tournaments.</div>
+            </div>
+
+            <!-- SECTION 2: OPPONENTS -->
+            <div class="form-section-header">
+                <span>Opponents</span>
+                <span id="opponentsSubtext" class="section-header-note"></span>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label asp-for="FirstPlayerId" class="custom-form-label">
+                        First Player <span class="required-asterisk">*</span>
+                    </label>
+                    <select asp-for="FirstPlayerId" asp-items="Model.Players" id="firstPlayerSelect" class="form-select custom-form-control" disabled>
+                        <option value="">-- Please select a tournament first --</option>
+                    </select>
+                    <span asp-validation-for="FirstPlayerId" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="SecondPlayerId" class="custom-form-label">
+                        Second Player <span class="required-asterisk">*</span>
+                    </label>
+                    <select asp-for="SecondPlayerId" asp-items="Model.Players" id="secondPlayerSelect" class="form-select custom-form-control" disabled>
+                        <option value="">-- Please select a tournament first --</option>
+                    </select>
+                    <span asp-validation-for="SecondPlayerId" class="text-danger"></span>
+                </div>
+            </div>
+
+            <!-- SECTION 3: SCHEDULE & MATCH SETTINGS -->
+            <div class="form-section-header">
+                <span>Schedule &amp; match settings</span>
+            </div>
+
+            <div class="row g-3 mb-2">
+                <div class="col-md-6">
+                    <label asp-for="DateTime" class="custom-form-label">
+                        Date Time <span class="required-asterisk">*</span>
+                    </label>
+                    <input asp-for="DateTime" id="dateTimePicker" class="form-control custom-form-control" type="text" placeholder="Select date &amp; time..." />
+                    <span asp-validation-for="DateTime" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="MatchStatus" class="custom-form-label">
+                        Match Status <span class="required-asterisk">*</span>
+                    </label>
+                    <select asp-for="MatchStatus" asp-items="Html.GetEnumSelectList<MatchStatus>()" class="form-select custom-form-control">
+                        <option value="">-- Select Status --</option>
+                    </select>
+                    <span asp-validation-for="MatchStatus" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="field-subtext mb-3">Scheduled matches appear as upcoming. Scores remain empty until play begins.</div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label asp-for="MatchRound" class="custom-form-label">
+                        Match Round <span class="required-asterisk">*</span>
+                    </label>
+                    <select asp-for="MatchRound" asp-items="Html.GetEnumSelectList<MatchRound>()" class="form-select custom-form-control">
+                        <option value="">-- Select Match Round --</option>
+                    </select>
+                    <span asp-validation-for="MatchRound" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="CourtId" class="custom-form-label">
+                        Court Name <span class="required-asterisk">*</span>
+                    </label>
+                    <select asp-for="CourtId" id="courtSelect" class="form-select custom-form-control" disabled>
+                        <option value="">-- Please select a tournament first --</option>
+                    </select>
+                    <span asp-validation-for="CourtId" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label asp-for="VenueId" class="custom-form-label">
+                        Venue <span class="required-asterisk">*</span>
+                    </label>
+                    <input type="hidden" asp-for="VenueId" id="venueIdInput" />
+                    <input type="text" id="venueNameInput" class="form-control custom-form-control" readonly placeholder="Auto-selected from tournament" />
+                    <span asp-validation-for="VenueId" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label class="custom-form-label">Surface/Environment <span class="required-asterisk">*</span></label>
+                    <input type="hidden" asp-for="CourtSurface" id="courtSurfaceInput" />
+                    <input type="hidden" asp-for="CourtEnvironment" id="courtEnvironmentInput" />
+                    <input type="text" id="surfaceEnvironmentInput" class="form-control custom-form-control" readonly placeholder="Auto-selected from tournament" />
+                    <span asp-validation-for="CourtSurface" class="text-danger"></span>
+                </div>
+            </div>
+
+            <!-- SECTION 4: RESULTS (OPTIONAL) -->
+            <div class="form-section-header">
+                <span>Results (Optional)</span>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label asp-for="ScoreResult" class="custom-form-label">Score Result</label>
+                    <input asp-for="ScoreResult" id="scoreResultInput" class="form-control custom-form-control" placeholder="e.g. 6-4, 6-3" />
+                    <span asp-validation-for="ScoreResult" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="WinnerId" class="custom-form-label">Winner</label>
+                    <select asp-for="WinnerId" asp-items="Model.Winners" id="winnerSelect" class="form-select custom-form-control" disabled>
+                        <option value="">-- Select Winner --</option>
+                    </select>
+                    <span asp-validation-for="WinnerId" class="text-danger"></span>
+                </div>
+            </div>
+
             <!-- FOOTER ACTIONS -->
             <div class="modal-footer-custom mx-n4 mb-n4">
                 <div class="small text-muted"></div>
@@ -332,7 +494,6 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', async function() {
-            // Initialize Flatpickr for Date & Time
             flatpickr("#dateTimePicker", {
                 enableTime: true,
                 dateFormat: "Y-m-d H:i",
@@ -362,12 +523,11 @@
             const disciplineInput = document.getElementById('disciplineInput');
             const disciplineToggleGroup = document.getElementById('disciplineToggleGroup');
 
-            const initialTournamentId = @Json.Serialize(Model.TournamentId.ToString());
+            const initialTournamentId = @Json.Serialize(Model.TournamentId?.ToString() ?? "");
             const initialWinnerValue = @Json.Serialize(Model.WinnerId?.ToString() ?? "");
-            const initialVenueId = @Json.Serialize(Model.VenueId.ToString());
-            const initialCourtValue = @Json.Serialize(Model.CourtId.ToString() ?? "");
+            const initialVenueId = @Json.Serialize(Model.VenueId?.ToString() ?? "");
+            const initialCourtValue = @Json.Serialize(Model.CourtId?.ToString() ?? "");
 
-            // Enum Lookup Mappings
             const surfaceMap = {
                 0: 'Grass',
                 1: 'Clay',
@@ -390,7 +550,7 @@
 
                     allVenuesMap = {};
                     venues.forEach(v => {
-                        allVenuesMap[v.id] = v.name;
+                        allVenuesMap[v.id ?? v.Id] = v.name ?? v.Name;
                     });
 
                     if (initialVenueId && initialVenueId !== "0" && allVenuesMap[initialVenueId]) {
@@ -453,8 +613,8 @@
 
                             players.forEach(p => {
                                 const option = document.createElement('option');
-                                option.value = p.id;
-                                option.textContent = p.fullName || (p.firstName + ' ' + p.lastName);
+                                option.value = p.id ?? p.Id;
+                                option.textContent = p.fullName || p.FullName || ((p.firstName || p.FirstName || '') + ' ' + (p.lastName || p.LastName || '')).trim();
                                 selectElement.appendChild(option);
                             });
 
@@ -478,7 +638,7 @@
             async function fetchAndPopulateCourts(venueId) {
                 if (!courtSelect) return;
 
-                if (!venueId || venueId === "0" || venueId === "null" || venueId === null || venueId === undefined) {
+                if (!venueId || venueId === "0") {
                     courtSelect.innerHTML = '<option value="">-- Please select a tournament first --</option>';
                     courtSelect.disabled = true;
                     courtSelect.value = '';
@@ -542,7 +702,7 @@
                 const selectedOption = tournamentSelect.options[tournamentSelect.selectedIndex];
 
                 const venueId = selectedOption ? selectedOption.getAttribute('data-venue-id') : null;
-                if (venueId && venueId !== "0" && allVenuesMap[venueId]) {
+                if (venueId && allVenuesMap[venueId]) {
                     venueIdInput.value = venueId;
                     venueNameInput.value = allVenuesMap[venueId];
                     await fetchAndPopulateCourts(venueId);
@@ -609,15 +769,15 @@
                         tournaments.forEach(t => {
                             const option = document.createElement('option');
                             option.value = t.id ?? t.Id;
-                            option.textContent = t.name ?? t.Name ?? t.tournamentName ?? "Tournament";
+                            option.textContent = t.name || t.Name || t.tournamentName || "Tournament";
 
                             const venueId = t.venueId ?? t.VenueId;
                             const surface = t.courtSurface ?? t.CourtSurface;
                             const environment = t.courtEnvironment ?? t.CourtEnvironment;
 
                             if (venueId && venueId != 0) option.setAttribute('data-venue-id', venueId);
-                            if (surface !== undefined) option.setAttribute('data-surface', surface);
-                            if (environment !== undefined) option.setAttribute('data-environment', environment);
+                            if (surface !== undefined && surface !== null) option.setAttribute('data-surface', surface);
+                            if (environment !== undefined && environment !== null) option.setAttribute('data-environment', environment);
 
                             tournamentSelect.appendChild(option);
                         });
@@ -744,7 +904,6 @@
                     if (firstPlayer) firstPlayer.removeAttribute('disabled');
                     if (secondPlayer) secondPlayer.removeAttribute('disabled');
                     if (courtSelect) courtSelect.removeAttribute('disabled');
-                    if (tournamentSelect) tournamentSelect.removeAttribute('disabled');
                 });
             }
 
@@ -755,14 +914,7 @@
                 matchStatusSelect.addEventListener('change', updateMatchStatusBehaviors);
             }
 
-            if (courtSelect) {
-                courtSelect.addEventListener('change', function() {
-                    if (typeof $ !== 'undefined') {
-                        $('#courtSelect').valid();
-                    }
-                });
-            }
-
+            updateOpponentsSubtext();
             await loadAllVenues();
 
             if (tourSelect && tourSelect.value) {

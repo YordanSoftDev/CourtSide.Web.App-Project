@@ -10,6 +10,7 @@ namespace CourtSide.Web
     using CourtSide.Web.Infrastructure.Filters;
 
     using static CourtSide.Common.ApplicationConstants;
+    using CourtSide.Infrastructure.Utilities.Contracts;
 
     public class Program
     {
@@ -48,7 +49,7 @@ namespace CourtSide.Web
             builder.Services.AddScoped<IVenueService, VenueService>();
             builder.Services.AddScoped<ICourtService, CourtService>();
 
-            //builder.Services.AddScoped<ISlugGenerator, SlugGenerator>();
+            builder.Services.AddScoped<ISlugGenerator, SlugGenerator>();
 
             builder.Services.AddCors(opt =>
             {
@@ -66,6 +67,11 @@ namespace CourtSide.Web
             })
             .AddRoles<IdentityRole>()
             .AddEntityFrameworkStores<CourtSideDbContext>();
+
+            builder.Services.Configure<SecurityStampValidatorOptions>(options =>
+            {
+                options.ValidationInterval = TimeSpan.Zero;
+            });
 
             builder.Services.AddScoped<PhoneRequiredActionFilter>();
 
@@ -139,9 +145,9 @@ namespace CourtSide.Web
                 name: "areas",
                 pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
 
-            //app.MapControllerRoute(
-            //    name: "slug",
-            //    pattern: "{controller=Matches}/{action=Index}/{slug:exists}/{id:exists}");
+            app.MapControllerRoute(
+                name: "slug",
+                pattern: "{controller=Matches}/{action=Index}/{slug:exists}/{id:exists}");
 
             app.MapControllerRoute(
                 name: "default",
