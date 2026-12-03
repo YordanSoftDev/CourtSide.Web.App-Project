@@ -1,11 +1,15 @@
 ﻿namespace CourtSide.Services.Core.Services
 {
-    using AutoMapper;
-    using Microsoft.EntityFrameworkCore;
-    using AutoMapper.QueryableExtensions;
-    using System.Linq;
+
     using System.Collections.Generic;
+    using System.Linq;
     using System.Threading.Tasks;
+
+    using AutoMapper;
+    using AutoMapper.QueryableExtensions;
+
+    using Microsoft.EntityFrameworkCore;
+    using Microsoft.Extensions.Logging;
 
     using CourtSide.Data.Models;
     using CourtSide.Data.Repository.Contracts;
@@ -16,12 +20,14 @@
     {
         private readonly ITournamentRepository tournamentRepository;
         private readonly IMapper mapper;
+        private readonly ILogger<TournamentService> logger;
 
         public TournamentService(ITournamentRepository tournamentRepository,
-            IMapper mapper)
+            IMapper mapper, ILogger<TournamentService> logger)
         {
             this.tournamentRepository = tournamentRepository;
             this.mapper = mapper;
+            this.logger = logger;
         }
 
         public async Task<Guid> CreateTournamentAsync(TournamentFormViewModel tournamentForm)
@@ -50,20 +56,59 @@
             return true;
         }
 
-        public async Task<bool> DeleteTournamentAsync(Guid id)
+        public async Task<bool> SoftDeleteTournamentAsync(Guid id)
         {
-            Tournament? tournamentToDelete = await this.tournamentRepository.All()
-                .Where(m => m.Id == id)
-                .FirstOrDefaultAsync(p => p.Id == id);
+            Tournament? tournamentToDelete = await this.tournamentRepository
+                .AllWithDeleted()
+                .FirstOrDefaultAsync(t => t.Id == id);
 
             if (tournamentToDelete == null)
             {
-                throw new ArgumentException("The tournament does not exist");
+                return false;
             }
 
-            if (tournamentToDelete.IsActive == true)
+            if (tournamentToDelete.IsActive)
             {
-                throw new ArgumentException("The tournament cannot be deleted because is active");
+                throw new InvalidOperationException("The tournament cannot be deleted because it is active.");
+            }
+
+            if (tournamentToDelete.IsDeleted)
+            {
+                this.logger.LogWarning("Soft delete was performed for an already deleted tournament. Entity Id: {TournamentId}", id);
+                return true;
+            }
+
+            try
+            {
+                this.tournamentRepository.SoftDelete(tournamentToDelete);
+                await this.tournamentRepository.SaveChangesAsync();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                this.logger.LogError(ex, "An error occurred while soft-deleting tournament with Id {TournamentId}.", id);
+                throw;
+            }
+        }
+        public async Task<bool> HardDeleteTournamentAsync(Guid id)
+        {
+            Tournament? tournamentToDelete = await this.tournamentRepository
+                .AllWithDeleted()
+                .FirstOrDefaultAsync(t => t.Id == id);
+
+            if (tournamentToDelete == null)
+            {
+                return false;
+            }
+
+            if (tournamentToDelete.IsActive)
+            {
+                throw new InvalidOperationException("The tournament cannot be permanently deleted because it is active.");
+            }
+
+            if (tournamentToDelete.IsDeleted)
+            {
+                this.logger.LogWarning("Hard delete was performed for soft-deleted tournament. Entity Id: {TournamentId}", id);
             }
 
             try
@@ -74,7 +119,13 @@
             }
             catch (DbUpdateException ex)
             {
-                throw new InvalidOperationException("This tournament cannot be deleted because it has associated venues or match records.", ex);
+                this.logger.LogError(ex, "Database error while hard-deleting tournament with Id {TournamentId}.", id);
+                throw new InvalidOperationException("This tournament cannot be permanently deleted because it has associated venues or match records.", ex);
+            }
+            catch (Exception ex)
+            {
+                this.logger.LogError(ex, "An error occurred while hard-deleting tournament with Id {TournamentId}.", id);
+                throw;
             }
         }
 

@@ -8,7 +8,9 @@
 
         public Task<bool> UpdateMatchAsync(Guid id, MatchFormViewModel matchForm);
 
-        public Task<bool> DeleteMatchAsync(Guid id);
+        public Task<bool> SoftDeleteMatchAsync(Guid id);
+
+        public Task<bool> HardDeleteMatchAsync(Guid id);
 
         public Task<MatchDetailsViewModel?> GetMatchDetailsByIdAsync(Guid id);
 

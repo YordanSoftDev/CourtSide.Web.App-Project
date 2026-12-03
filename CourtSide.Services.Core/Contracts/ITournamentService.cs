@@ -8,7 +8,8 @@
 
         public Task<bool> UpdateTournamentAsync(Guid id, TournamentFormViewModel tournamentForm);
 
-        public Task<bool> DeleteTournamentAsync(Guid id);
+        public Task<bool> SoftDeleteTournamentAsync(Guid id);
+        public Task<bool> HardDeleteTournamentAsync(Guid id);
 
         public Task<TournamentDetailsViewModel?> GetTournamentDetailsByIdAsync(Guid id);
 

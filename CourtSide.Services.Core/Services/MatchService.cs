@@ -2,15 +2,17 @@
 {
     using AutoMapper;
     using AutoMapper.QueryableExtensions;
+
     using Microsoft.AspNetCore.Mvc.Rendering;
     using Microsoft.EntityFrameworkCore;
+    using Microsoft.Extensions.Logging;
 
     using CourtSide.Data.Models;
+    using CourtSide.Data.Repository.Contracts;
     using CourtSide.Services.Core.Contracts;
     using CourtSide.ViewModels.Matches;
     using CourtSide.ViewModels.Players;
     using CourtSide.ViewModels.Tournaments;
-    using CourtSide.Data.Repository.Contracts;
 
     public class MatchService : IMatchService
     {
@@ -18,14 +20,17 @@
         private readonly IMapper mapper;
         private readonly IPlayerService playerService;
         private readonly ITournamentService tournamentService;
+        private readonly ILogger<MatchService> logger;
+
 
         public MatchService(IMatchRepository matchRepository,
-        IMapper mapper, IPlayerService playerService, ITournamentService tournamentService, ICourtService courtService)
+        IMapper mapper, IPlayerService playerService, ITournamentService tournamentService, ICourtService courtService, ILogger<MatchService> logger)
         {
             this.matchRepository = matchRepository;
             this.mapper = mapper;
             this.playerService = playerService;
             this.tournamentService = tournamentService;
+            this.logger = logger;
         }
 
         public async Task<Guid> CreateMatchAsync(MatchFormViewModel matchForm)
@@ -54,13 +59,63 @@
             return true;
         }
 
-        public async Task<bool> DeleteMatchAsync(Guid id)
+        public async Task<bool> SoftDeleteMatchAsync(Guid id)
         {
-            int rowsAffected = await this.matchRepository.All()
-                .Where(m => m.Id == id)
-                .ExecuteDeleteAsync();
+            Match? matchToDelete = await this.matchRepository
+                .AllWithDeleted()
+                .FirstOrDefaultAsync(m => m.Id == id);
 
-            return rowsAffected > 0;
+            if (matchToDelete == null)
+            {
+                return false;
+            }
+
+            if (matchToDelete.IsDeleted)
+            {
+                this.logger.LogWarning("Soft delete was performed for an already deleted match. Entity Id: {MatchId}", id);
+                return true;
+            }
+
+            try
+            {
+                this.matchRepository.SoftDelete(matchToDelete);
+                await this.matchRepository.SaveChangesAsync();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                this.logger.LogError(ex, "An error occurred while soft-deleting match with Id {MatchId}.", id);
+                throw;
+            }
+        }
+
+        public async Task<bool> HardDeleteMatchAsync(Guid id)
+        {
+            Match? matchToDelete = await this.matchRepository
+                .AllWithDeleted()
+                .FirstOrDefaultAsync(m => m.Id == id);
+
+            if (matchToDelete == null)
+            {
+                return false;
+            }
+
+            if (matchToDelete.IsDeleted)
+            {
+                this.logger.LogWarning("Hard delete was performed for soft-deleted match. Entity Id: {MatchId}", id);
+            }
+
+            try
+            {
+                this.matchRepository.Remove(matchToDelete);
+                await this.matchRepository.SaveChangesAsync();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                this.logger.LogError(ex, "An error occurred while hard-deleting match with Id {MatchId}.", id);
+                throw;
+            }
         }
 
         public async Task<MatchDetailsViewModel?> GetMatchDetailsByIdAsync(Guid id)

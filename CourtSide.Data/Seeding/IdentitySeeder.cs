@@ -32,6 +32,7 @@
             }
         }
 
+
         public static async Task SeedAdminUserAsync(
             IServiceProvider serviceProvider,
             string adminEmail,
@@ -41,28 +42,30 @@
                 .GetRequiredService<UserManager<IdentityUser>>();
 
             IdentityUser? adminUser = await userManager.FindByEmailAsync(adminEmail);
-            if (adminUser != null)
+
+            if (adminUser == null)
             {
-                return;
+                adminUser = new IdentityUser
+                {
+                    UserName = adminEmail,
+                    Email = adminEmail,
+                    EmailConfirmed = true
+                };
+
+                IdentityResult createResult = await userManager.CreateAsync(adminUser, adminPassword);
+                if (!createResult.Succeeded)
+                {
+                    throw new InvalidOperationException($"Admin user '{adminEmail}' could not be created.");
+                }
             }
 
-            adminUser = new IdentityUser
+            if (!await userManager.IsInRoleAsync(adminUser, AdminRoleName))
             {
-                UserName = adminEmail,
-                Email = adminEmail,
-                EmailConfirmed = true
-            };
-
-            IdentityResult createResult = await userManager.CreateAsync(adminUser, adminPassword);
-            if (!createResult.Succeeded)
-            {
-                throw new InvalidOperationException($"Admin user '{adminEmail}' could not be created.");
-            }
-
-            IdentityResult roleResult = await userManager.AddToRoleAsync(adminUser, AdminRoleName);
-            if (!roleResult.Succeeded)
-            {
-                throw new InvalidOperationException($"Admin user '{adminEmail}' could not be added to '{AdminRoleName}'.");
+                IdentityResult roleResult = await userManager.AddToRoleAsync(adminUser, AdminRoleName);
+                if (!roleResult.Succeeded)
+                {
+                    throw new InvalidOperationException($"Admin user '{adminEmail}' could not be added to '{AdminRoleName}'.");
+                }
             }
         }
     }

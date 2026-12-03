@@ -2,7 +2,9 @@
 {
     using AutoMapper;
     using AutoMapper.QueryableExtensions;
+
     using Microsoft.EntityFrameworkCore;
+    using Microsoft.Extensions.Logging;
 
     using CourtSide.Common.MatchEnumerations;
     using CourtSide.Data.Models;
@@ -15,14 +17,16 @@
         private readonly IPlayerRepository playerRepository;
         private readonly ITournamentRepository tournamentRepository;
         private readonly IMapper mapper;
+        private readonly ILogger<PlayerService> logger;
 
         public PlayerService(IPlayerRepository playerRepository,
             ITournamentRepository tournamentRepository,
-        IMapper mapper)
+        IMapper mapper, ILogger<PlayerService> logger)
         {
             this.playerRepository = playerRepository;
             this.tournamentRepository = tournamentRepository;
             this.mapper = mapper;
+            this.logger = logger;
         }
 
         public async Task<Guid> CreatePlayerAsync(PlayerFormViewModel playerForm)
@@ -51,15 +55,55 @@
             return true;
         }
 
-        public async Task<bool> DeletePlayerAsync(Guid id)
+        public async Task<bool> SoftDeletePlayerAsync(Guid id)
         {
-            Player? playerToDelete = await this.playerRepository.All()
-                .Where(m => m.Id == id)
+            Player? playerToDelete = await this.playerRepository
+                .AllWithDeleted()
                 .FirstOrDefaultAsync(p => p.Id == id);
 
             if (playerToDelete == null)
             {
                 return false;
+            }
+
+            if (playerToDelete.IsDeleted)
+            {
+                this.logger.LogWarning("Soft delete was performed for an already deleted player. Entity Id: {PlayerId}", id);
+                return true;
+            }
+
+            try
+            {
+                this.playerRepository.SoftDelete(playerToDelete);
+                await this.playerRepository.SaveChangesAsync();
+                return true;
+            }
+            catch (DbUpdateException ex)
+            {
+                this.logger.LogError(ex, "Database error while soft-deleting player with Id {PlayerId}.", id);
+                throw new InvalidOperationException("This player cannot be deleted because it has associated coach(es) records.", ex);
+            }
+            catch (Exception ex)
+            {
+                this.logger.LogError(ex, "An error occurred while soft-deleting player with Id {PlayerId}.", id);
+                throw;
+            }
+        }
+
+        public async Task<bool> HardDeletePlayerAsync(Guid id)
+        {
+            Player? playerToDelete = await this.playerRepository
+                .AllWithDeleted()
+                .FirstOrDefaultAsync(p => p.Id == id);
+
+            if (playerToDelete == null)
+            {
+                return false;
+            }
+
+            if (playerToDelete.IsDeleted)
+            {
+                this.logger.LogWarning("Hard delete was performed for soft-deleted player. Entity Id: {PlayerId}", id);
             }
 
             try
@@ -70,7 +114,13 @@
             }
             catch (DbUpdateException ex)
             {
-                throw new InvalidOperationException("This player cannot be deleted because it has associated coach(es) records.", ex);
+                this.logger.LogError(ex, "Database error while hard-deleting player with Id {PlayerId}.", id);
+                throw new InvalidOperationException("This player cannot be permanently deleted because it has associated coach(es) records.", ex);
+            }
+            catch (Exception ex)
+            {
+                this.logger.LogError(ex, "An error occurred while hard-deleting player with Id {PlayerId}.", id);
+                throw;
             }
         }
 

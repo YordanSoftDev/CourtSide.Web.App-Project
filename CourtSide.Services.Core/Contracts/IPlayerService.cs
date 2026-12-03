@@ -8,7 +8,9 @@
 
         public Task<bool> UpdatePlayerAsync(Guid id, PlayerFormViewModel playerForm);
 
-        public Task<bool> DeletePlayerAsync(Guid id);
+        public Task<bool> SoftDeletePlayerAsync(Guid id);
+
+        public Task<bool> HardDeletePlayerAsync(Guid id);
 
         public Task<PlayerDetailsViewModel?> GetPlayerDetailsByIdAsync(Guid id);
 

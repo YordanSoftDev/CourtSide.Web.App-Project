@@ -18,19 +18,10 @@
         [AllowAnonymous]
         public async Task<IActionResult> Index(string category = "ATP")
         {
-            IEnumerable<PlayerInfoViewModel> players;
-
-            if (category == "WTA")
-            {
-                players = await
-                    this.service.GetAllWomensPlayersForIndexAsync();
-            }
-            else
-            {
-                players = await
-                    this.service.GetAllMensPlayersForIndexAsync();
-            }
-
+            IEnumerable<PlayerInfoViewModel> players = string.Equals(category, "WTA", StringComparison.OrdinalIgnoreCase)
+                ? await this.service.GetAllWomensPlayersForIndexAsync()
+                : await this.service.GetAllMensPlayersForIndexAsync();
+    
             return this.View(players);
 
         }
@@ -56,6 +47,7 @@
         }
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             PlayerFormViewModel playerForm = new PlayerFormViewModel();
@@ -64,6 +56,7 @@
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(PlayerFormViewModel playerForm)
         {
@@ -80,7 +73,8 @@
         }
 
         [HttpGet]
-        public async Task<IActionResult?> Edit(Guid id)
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Edit(Guid id)
         {
             if (id == Guid.Empty)
             {
@@ -99,6 +93,7 @@
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(Guid id, PlayerFormViewModel playerForm)
         {
@@ -125,15 +120,16 @@
         }
 
         [HttpGet]
-        public async Task<IActionResult> Delete(Guid id)
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Delete([FromRoute] Guid? id)
         {
-            if (id == Guid.Empty)
+            if (!id.HasValue || id == Guid.Empty)
             {
                 return this.BadRequest();
             }
 
             PlayerDetailsViewModel? playerDetails = await this.service
-                .GetPlayerDetailsByIdAsync(id);
+                .GetPlayerDetailsByIdAsync(id.Value);
 
             if (playerDetails == null)
             {
@@ -144,19 +140,31 @@
         }
 
         [HttpPost, ActionName("Delete")]
+        [Authorize(Roles = "Admin")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(Guid id)
+        public async Task<IActionResult> DeleteConfirmed([FromRoute] Guid? id)
         {
-            bool isDeleted = await this.service.DeletePlayerAsync(id);
-
-            if (!isDeleted)
-            {
-                return this.NotFound();
+            if (!id.HasValue || id == Guid.Empty)
+            {  
+                return this.BadRequest();
             }
 
-            return this.RedirectToAction(nameof(Index));
+            try
+            {
+                bool isDeleted = await this.service.SoftDeletePlayerAsync(id.Value);
+
+                if (!isDeleted)
+                {
+                    return this.NotFound();
+                }
+
+                return this.RedirectToAction(nameof(Index));
+            }
+            catch (InvalidOperationException ex) 
+            {
+                this.TempData["ErrorMessage"] = ex.Message;
+                return this.RedirectToAction(nameof(Details), new { id = id.Value });
+            }
         }
-
-
     }
 }

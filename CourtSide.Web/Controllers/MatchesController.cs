@@ -189,15 +189,15 @@
 
         [HttpGet]
         [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> Delete(Guid id)
+        public async Task<IActionResult> Delete([FromRoute] Guid? id)
         {
-            if (id == Guid.Empty)
+            if (!id.HasValue || id.Value == Guid.Empty)
             {
                 return this.BadRequest();
             }
 
             MatchDetailsViewModel? matchDetails = await this.matchService
-                .GetMatchDetailsByIdAsync(id);
+                .GetMatchDetailsByIdAsync(id.Value);
 
             if (matchDetails == null)
             {
@@ -210,16 +210,29 @@
         [HttpPost, ActionName("DeleteConfirmed")]
         [Authorize(Roles = "Admin")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(Guid id)
+        public async Task<IActionResult> DeleteConfirmed([FromRoute] Guid? id)
         {
-            bool isDeleted = await this.matchService.DeleteMatchAsync(id);
-
-            if (!isDeleted)
+            if (!id.HasValue || id.Value == Guid.Empty)
             {
-                return this.NotFound();
+                return this.BadRequest();
             }
 
-            return this.RedirectToAction(nameof(Index));
+            try
+            {
+                bool isDeleted = await this.matchService.SoftDeleteMatchAsync(id.Value);
+
+                if (!isDeleted)
+                {
+                    return this.NotFound();
+                }
+
+                return this.RedirectToAction(nameof(Index));
+            }
+            catch (InvalidOperationException ex)
+            {
+                this.TempData["ErrorMessage"] = ex.Message;
+                return this.RedirectToAction(nameof(Details), new { id = id.Value });
+            }
         }
 
         [HttpGet]
@@ -265,20 +278,6 @@
             {
                 id = v.Id,
                 name = v.Name
-            });
-
-            return this.Json(result);
-        }
-
-        [HttpGet]
-        public async Task<IActionResult> GetPlayersByTour(string tour)
-        {
-            IEnumerable<PlayerSelectItemViewModel> players = await this.playerService.GetPlayersByTourAsync(tour);
-
-            var result = players.Select(p => new
-            {
-                id = p.Id,
-                fullName = p.FullName
             });
 
             return this.Json(result);

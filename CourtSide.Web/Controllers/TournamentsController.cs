@@ -1,10 +1,13 @@
 ﻿namespace CourtSide.Web.Controllers
 {
+    using System.Threading.Tasks;
+
     using Microsoft.AspNetCore.Authorization;
     using Microsoft.AspNetCore.Mvc;
-    using System.Threading.Tasks;
+
     using CourtSide.Services.Core.Contracts;
     using CourtSide.ViewModels.Tournaments;
+    using CourtSide.Web.Validation;
 
     public class TournamentsController : BaseController
     {
@@ -27,6 +30,7 @@
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public async Task<IActionResult> Details(Guid id) //Tournament overview
         {
             if (id == Guid.Empty)
@@ -46,6 +50,7 @@
         }
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create() //Display the form to register a new tournament
         {
             TournamentFormViewModel? model = new TournamentFormViewModel();
@@ -54,15 +59,13 @@
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create //Process and save the new tournament submission 
             (TournamentFormViewModel model)
         {
-            if (model.StartDate > model.EndDate)
-            {
-                this.ModelState.AddModelError(nameof(model.EndDate),
-                    "End data cannot be earlier than start date.");
-            }
+            TournamentValidationHelper.ValidateDateRange(model,
+                this.ModelState);
 
             if (!this.ModelState.IsValid)
             {
@@ -75,6 +78,7 @@
         }
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(Guid id) //Display the form to edit an existing tournament
         {
             if (id == Guid.Empty)
@@ -94,6 +98,7 @@
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(Guid id, TournamentFormViewModel model) //Process and save the updated tournament changes 
         {
@@ -102,11 +107,8 @@
                 return this.BadRequest();
             }
 
-            if (model.StartDate > model.EndDate)
-            {
-                this.ModelState.AddModelError(nameof(model.EndDate),
-                    "End date cannot be earlier than start date.");
-            }
+            TournamentValidationHelper.ValidateDateRange(model,
+                this.ModelState);
 
             if (!this.ModelState.IsValid)
             {
@@ -125,15 +127,16 @@
         }
 
         [HttpGet]
-        public async Task<IActionResult> Delete(Guid id) //Display the delete confirmation page for a tournament
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Delete([FromRoute] Guid? id) //Display the delete confirmation page for a tournament
         {
-            if (id == Guid.Empty)
+            if (!id.HasValue || id == Guid.Empty)
             {
                 return this.BadRequest();
             }
 
             TournamentDetailsViewModel? tournamentModel = await
-                this.service.GetTournamentDetailsByIdAsync(id);
+                this.service.GetTournamentDetailsByIdAsync(id.Value);
 
             if (tournamentModel == null)
             {
@@ -151,17 +154,32 @@
 
         [HttpPost]
         [ActionName("Delete")]
+        [Authorize(Roles = "Admin")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(Guid id) //Process and permanently delete the tournament record
+        public async Task<IActionResult> DeleteConfirmed([FromRoute] Guid? id) //Process and soft delete the tournament record
         {
-            bool isDeleted = await this.service.DeleteTournamentAsync(id);
 
-            if (!isDeleted)
+            if (!id.HasValue || id == Guid.Empty)
             {
-                return this.NotFound();
+                return this.BadRequest();
             }
 
-            return this.RedirectToAction(nameof(Index));
+            try
+            {
+                bool isDeleted = await this.service.SoftDeleteTournamentAsync(id.Value);
+
+                if (!isDeleted)
+                {
+                    return this.NotFound();
+                }
+
+                return this.RedirectToAction(nameof(Index));
+            }
+            catch (InvalidOperationException ex)
+            {
+                this.TempData["ErrorMessage"] = ex.Message;
+                return this.RedirectToAction(nameof(Details), new { id = id.Value });
+            }            
         }
     }
 }

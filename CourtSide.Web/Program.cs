@@ -3,14 +3,18 @@ namespace CourtSide.Web
     using Microsoft.EntityFrameworkCore;
     using Microsoft.AspNetCore.Identity;
 
+    using Sidio.Sitemap.Core.Services;
+    using Sidio.Sitemap.AspNetCore;
+    using Sidio.Sitemap.AspNetCore.Middleware;
+
     using CourtSide.Data.Persistance;
     using CourtSide.Services.Core.Contracts;
     using CourtSide.Services.Core.Services;
     using CourtSide.Infrastructure.Extensions;
     using CourtSide.Web.Infrastructure.Filters;
-
-    using static CourtSide.Common.ApplicationConstants;
     using CourtSide.Infrastructure.Utilities.Contracts;
+    using static CourtSide.Common.ApplicationConstants;
+
 
     public class Program
     {
@@ -63,7 +67,7 @@ namespace CourtSide.Web
 
             builder.Services.AddDefaultIdentity<IdentityUser>(options =>
             {
-                ServiceCollectionExtensions.ConfigureIdentityOptions(builder.Configuration, options);
+             CourtSide.Infrastructure.Extensions.ServiceCollectionExtensions.ConfigureIdentityOptions(builder.Configuration, options);
             })
             .AddRoles<IdentityRole>()
             .AddEntityFrameworkStores<CourtSideDbContext>();
@@ -86,23 +90,18 @@ namespace CourtSide.Web
             //    .AddDefaultUI()
             //    .AddEntityFrameworkStores<CourtSideDbContext>();
 
-            builder.Services.Configure<SecurityStampValidatorOptions>(opt =>
-            {
-                opt.ValidationInterval = TimeSpan.FromMinutes(1);
-            });
-
-            //builder.Services
-            //    .AddHttpContextAccessor()
-            //    .AddDefaultSitemapServices<HttpContextBaseUrlProvider>()
-            //    .AddSitemapMiddleware(opt =>
-            //    {
-            //        opt.EndpointInclusionMode = EndpointInclusionMode.OptOut;
-            //        opt.CacheEnabled = true;
-            //    });
+            builder.Services
+                .AddHttpContextAccessor()   
+                .AddDefaultSitemapServices<HttpContextBaseUrlProvider>()
+                .AddSitemapMiddleware(opt =>
+                {
+                    opt.EndpointInclusionMode = EndpointInclusionMode.OptOut;
+                    opt.CacheEnabled = true;
+                });
 
             builder.Services.AddEndpointsApiExplorer();
 
-            //builder.Services.AddSwaggerGen();
+            builder.Services.AddSwaggerGen();
 
             builder.Services.AddControllersWithViews();
             builder.Services.AddRazorPages();
@@ -114,8 +113,8 @@ namespace CourtSide.Web
                 app.UseDeveloperExceptionPage();
                 app.UseMigrationsEndPoint();
 
-                //app.UseSwagger();
-                //app.UseSwaggerUI();
+                app.UseSwagger();
+                app.UseSwaggerUI();
             }
             else
             {
@@ -139,7 +138,7 @@ namespace CourtSide.Web
 
             app.UseCors("AllowCourtSideDomain");
 
-            //app.UseSitemap();
+            app.UseSitemap();
 
             app.MapControllerRoute(
                 name: "areas",
@@ -148,6 +147,11 @@ namespace CourtSide.Web
             app.MapControllerRoute(
                 name: "slug",
                 pattern: "{controller=Matches}/{action=Index}/{slug:exists}/{id:exists}");
+
+            app.MapControllerRoute(
+                name: "playerDetailsSlug",
+                pattern: "Players/Details/{slug}/{id}",
+                defaults: new { controller = "Players", action = "Details" });
 
             app.MapControllerRoute(
                 name: "default",

@@ -34,9 +34,6 @@
         [MaxLength(MatchRoundMaxLength)]
         public required MatchRound MatchRound { get; set; }
 
-        //example value 1h 31m
-        //public required string MatchDuration { get; set; }
-
         public required Guid CourtId { get; set; }
 
         [ForeignKey(nameof(CourtId))]
