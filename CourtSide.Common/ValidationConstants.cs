@@ -15,6 +15,8 @@
         {
             public const int NameMinLength = 2;
             public const int NameMaxLength = 100;
+            public const int CountryCodeMinLength = 2;
+            public const int CountryCodeMaxLength = 20;
         }
 
         public static class Court

@@ -11,6 +11,11 @@
         [Required]
         [MaxLength(NameMaxLength)]
         public required string Name { get; set; }
+
+        [Required]
+        [MaxLength(CountryCodeMaxLength)]
+        public required string CountryCode { get; set; }
+
         public bool IsDeleted { get; set; }
     }
 }

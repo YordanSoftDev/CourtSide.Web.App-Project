@@ -230,5 +230,36 @@
                 .ProjectTo<PlayerSelectItemViewModel>(this.mapper.ConfigurationProvider)
                 .ToListAsync();
         }
+
+        public async Task<IEnumerable<PlayerInfoViewModel>> GetAllPlayersAsync(string? searchTerm = null, string? tour = null)
+        {
+            IQueryable<Player> query = this.playerRepository.AllAsNoTracking();
+
+            if (!string.IsNullOrWhiteSpace(tour))
+            {
+                if (tour.Equals("WTA", StringComparison.OrdinalIgnoreCase))
+                {
+                    query = query.Where(p => p.Gender == Gender.Female);
+                }
+                else if (tour.Equals("ATP", StringComparison.OrdinalIgnoreCase))
+                {
+                    query = query.Where(p => p.Gender == Gender.Male);
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                string trimmed = searchTerm.Trim();
+                query = query.Where(p =>
+                    p.FirstName.Contains(trimmed) ||
+                    p.LastName.Contains(trimmed));
+            }
+
+            return await query
+                .OrderBy(p => p.LastName)
+                .ThenBy(p => p.FirstName)
+                .ProjectTo<PlayerInfoViewModel>(this.mapper.ConfigurationProvider)
+                .ToListAsync();
+        }
     }
 }

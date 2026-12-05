@@ -1,4 +1,6 @@
-﻿namespace CourtSide.ViewModels.Players
+﻿using CourtSide.Common.MatchEnumerations;
+
+namespace CourtSide.ViewModels.Players
 {
     public class PlayerInfoViewModel
     {
@@ -7,6 +9,8 @@
         public string FullName { get; set; } = string.Empty;
 
         public int Age { get; set; }
+
+        public required Gender Gender { get; set; }
 
         public string Weight { get; set; } = string.Empty;
 
@@ -19,6 +23,8 @@
         public int Rank { get; set; }
 
         public string CountryName { get; set; } = string.Empty;
+
+        public string CountryCode { get; set; } = string.Empty;
 
         public int? Points { get; set; }
 

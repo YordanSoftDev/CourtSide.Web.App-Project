@@ -166,5 +166,17 @@
                 return this.RedirectToAction(nameof(Details), new { id = id.Value });
             }
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Directory(string? searchTerm = null, string? tour = null)
+        {
+            IEnumerable<PlayerInfoViewModel> players = await this.service
+                .GetAllPlayersAsync(searchTerm, tour);
+
+            this.ViewData["SearchTerm"] = searchTerm;
+            this.ViewData["SelectedTour"] = tour;
+
+            return this.View(players);
+        }
     }
 }

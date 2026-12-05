@@ -24,7 +24,10 @@
                 .MapFrom(src => $"{src.FirstName} {src.LastName}"))
                 .ForMember(dest => dest.Country, 
    opt => opt
-                .MapFrom(src => src.Country.Name));
+                .MapFrom(src => src.Country.Name))
+                .ForMember(dest => dest.CountryCode,
+   opt => opt
+                .MapFrom(src => src.Country.CountryCode)); ;
 
 
             this.CreateMap<Player, PlayerSelectItemViewModel>()

@@ -1,5 +1,16 @@
 ﻿@using static CourtSide.Common.RoleConstants
 
+@{
+    string currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty;
+    string currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? string.Empty;
+
+    string IsActive(string controller, string? action = null) =>
+        string.Equals(currentController, controller, StringComparison.OrdinalIgnoreCase) &&
+        (action == null || string.Equals(currentAction, action, StringComparison.OrdinalIgnoreCase))
+            ? "active fw-semibold"
+            : string.Empty;
+}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -42,16 +53,19 @@
 
                     <ul class="navbar-nav ms-4 flex-grow-1 gap-2">
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link @IsActive("Home", "Index")" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link custom-nav-link" asp-area="" asp-controller="Matches" asp-action="Index">Scores</a>
+                            <a class="nav-link custom-nav-link @IsActive("Matches")" asp-area="" asp-controller="Matches" asp-action="Index">Scores</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link custom-nav-link" asp-area="" asp-controller="Players" asp-action="Index">Rankings</a>
+                            <a class="nav-link custom-nav-link @IsActive("Players", "Index")" asp-area="" asp-controller="Players" asp-action="Index">Rankings</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Tournaments" asp-action="Index">Tournaments</a>
+                            <a class="nav-link custom-nav-link @IsActive("Players", "Directory")" asp-area="" asp-controller="Players" asp-action="Directory">Players</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @IsActive("Tournaments")" asp-area="" asp-controller="Tournaments" asp-action="Index">Tournaments</a>
                         </li>
                         @if (User.IsInRole(AdminRoleName))
                         {

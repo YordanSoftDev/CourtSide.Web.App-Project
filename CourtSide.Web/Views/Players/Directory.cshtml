@@ -1,0 +1,545 @@
+﻿@using CourtSide.Common.MatchEnumerations
+@using CourtSide.ViewModels.Players
+@model IEnumerable<PlayerInfoViewModel>
+
+@{
+    ViewData["Title"] = "Players";
+
+    var allPlayers = Model?.ToList() ?? new List<PlayerInfoViewModel>();
+    string? searchTerm = ViewData["SearchTerm"] as string;
+    string? selectedTour = ViewData["SelectedTour"] as string;
+    string? selectedCountry = ViewData["SelectedCountry"] as string;
+    string? selectedLetter = ViewData["SelectedLetter"] as string;
+    string sortOrder = (ViewData["SortOrder"] as string) ?? "az";
+
+    static string GetTourLabel(PlayerInfoViewModel player)
+    {
+        static string GetTourLabel(PlayerInfoViewModel player) => player.Gender switch
+        {
+            Gender.Female => "WTA",
+            Gender.Male => "ATP",
+            _ => "ATP"
+        };
+
+        return player.Gender switch
+        {
+            Gender.Female => "WTA",
+            Gender.Male => "ATP",
+            _ => "ATP"
+        };
+    }
+
+    var countries = allPlayers
+        .Select(p => p.Country)
+        .Where(c => !string.IsNullOrWhiteSpace(c))
+        .Select(c => c!.Trim())
+        .Distinct(StringComparer.OrdinalIgnoreCase)
+        .OrderBy(c => c)
+        .ToList();
+
+    IEnumerable<PlayerInfoViewModel> filtered = allPlayers;
+
+    if (!string.IsNullOrWhiteSpace(selectedTour) &&
+        !string.Equals(selectedTour, "All", StringComparison.OrdinalIgnoreCase))
+    {
+        filtered = filtered.Where(p =>
+            string.Equals(GetTourLabel(p), selectedTour, StringComparison.OrdinalIgnoreCase));
+    }
+
+    if (!string.IsNullOrWhiteSpace(selectedCountry) &&
+        !string.Equals(selectedCountry, "All", StringComparison.OrdinalIgnoreCase))
+    {
+        filtered = filtered.Where(p =>
+            !string.IsNullOrWhiteSpace(p.Country) &&
+            string.Equals(p.Country.Trim(), selectedCountry.Trim(), StringComparison.OrdinalIgnoreCase));
+    }
+
+    if (!string.IsNullOrWhiteSpace(searchTerm))
+    {
+        string term = searchTerm.Trim();
+        filtered = filtered.Where(p =>
+            !string.IsNullOrWhiteSpace(p.FullName) &&
+            p.FullName.Contains(term, StringComparison.OrdinalIgnoreCase));
+    }
+
+    if (!string.IsNullOrWhiteSpace(selectedLetter) &&
+        !string.Equals(selectedLetter, "All", StringComparison.OrdinalIgnoreCase))
+    {
+        char target = char.ToUpperInvariant(selectedLetter[0]);
+        filtered = filtered.Where(p =>
+        {
+            string trimmedName = p.FullName?.Trim() ?? string.Empty;
+            return trimmedName.Length > 0 && char.ToUpperInvariant(trimmedName[0]) == target;
+        });
+    }
+
+    filtered = sortOrder == "za"
+        ? filtered.OrderByDescending(p => p.FullName)
+        : filtered.OrderBy(p => p.FullName);
+
+    var displayedPlayers = filtered.ToList();
+    string orderLabel = sortOrder == "za" ? "Reverse alphabetical" : "Alphabetical order";
+    char[] alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".ToCharArray();
+
+    bool hasActiveFilters =
+        !string.IsNullOrWhiteSpace(searchTerm) ||
+        (!string.IsNullOrWhiteSpace(selectedTour) && !string.Equals(selectedTour, "All", StringComparison.OrdinalIgnoreCase)) ||
+        !string.IsNullOrWhiteSpace(selectedCountry) ||
+        (!string.IsNullOrWhiteSpace(selectedLetter) && !string.Equals(selectedLetter, "All", StringComparison.OrdinalIgnoreCase)) ||
+        sortOrder != "az";
+}
+
+<style>
+    .pd-page {
+        background-color: #FFFFFF;
+        color: #142F26;
+        padding: 40px 0 64px;
+    }
+
+    .pd-container {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+
+    .pd-eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #123F30;
+        margin-bottom: 10px;
+    }
+
+    .pd-hero-title {
+        font-size: 52px;
+        font-weight: 600;
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+        color: #142F26;
+        margin: 0 0 12px;
+    }
+
+    .pd-hero-subtitle {
+        font-size: 17px;
+        font-weight: 400;
+        line-height: 1.5;
+        color: #708078;
+        margin: 0 0 28px;
+        max-width: 640px;
+    }
+
+    /* Tour Tabs */
+    .pd-tour-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .pd-tour-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 7px 16px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        color: #142F26;
+        background-color: transparent;
+        border: 1px solid transparent;
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+        .pd-tour-pill:hover {
+            background-color: #F4F6F4;
+            color: #142F26;
+        }
+
+        .pd-tour-pill.active {
+            background-color: #EAF0E9;
+            color: #123F30;
+            font-weight: 600;
+        }
+
+    /* Search & Dropdown Toolbar */
+    .pd-filter-row {
+        display: grid;
+        grid-template-columns: 1fr 200px 180px;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .pd-search-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .pd-search-icon {
+        position: absolute;
+        left: 14px;
+        color: #708078;
+        font-size: 14px;
+        pointer-events: none;
+    }
+
+    .pd-search-input {
+        width: 100%;
+        height: 42px;
+        padding: 0 14px 0 38px;
+        border: 1px solid #E2E7E4;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 400;
+        color: #142F26;
+        background-color: #FFFFFF;
+    }
+
+        .pd-search-input:focus {
+            outline: none;
+            border-color: #123F30;
+        }
+
+    .pd-select {
+        height: 42px;
+        padding: 0 12px;
+        border: 1px solid #E2E7E4;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #142F26;
+        background-color: #FFFFFF;
+    }
+
+        .pd-select:focus {
+            outline: none;
+            border-color: #123F30;
+        }
+
+    /* A-Z Filter Bar */
+    .pd-alpha-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #ECEFEB;
+        margin-bottom: 28px;
+    }
+
+    .pd-alpha-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 28px;
+        height: 28px;
+        padding: 0 8px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 500;
+        color: #708078;
+        text-decoration: none;
+    }
+
+        .pd-alpha-btn:hover {
+            color: #142F26;
+            background-color: #F4F6F4;
+        }
+
+        .pd-alpha-btn.active {
+            background-color: #EAF0E9;
+            color: #123F30;
+            font-weight: 600;
+        }
+
+    /* Section Header */
+    .pd-section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+
+    .pd-section-title {
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 1.25;
+        color: #142F26;
+        margin: 0;
+    }
+
+    .pd-section-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        font-weight: 400;
+        color: #708078;
+    }
+
+    .pd-reset-link {
+        color: #123F30;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .pd-reset-link:hover {
+            text-decoration: underline;
+        }
+
+    /* Player Cards Grid */
+    .pd-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+
+    .pd-card {
+        background-color: #FFFFFF;
+        border: 1px solid #E6EAE7;
+        border-radius: 14px;
+        padding: 20px 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 158px;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+        .pd-card:hover {
+            border-color: #C5D1CA;
+            box-shadow: 0 6px 18px rgba(20, 47, 38, 0.05);
+        }
+
+    .pd-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+    }
+
+    .pd-tour-badge {
+        display: inline-block;
+        background-color: #EAF0E9;
+        color: #123F30;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        padding: 4px 10px;
+        border-radius: 6px;
+        text-transform: uppercase;
+    }
+
+    .pd-player-name {
+        font-size: 23px;
+        font-weight: 600;
+        line-height: 1.2;
+        color: #142F26;
+        margin: 0 0 6px;
+    }
+
+    .pd-nationality {
+        font-size: 12px;
+        font-weight: 400;
+        color: #708078;
+        margin-bottom: 18px;
+    }
+
+    .pd-card-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #123F30;
+        text-decoration: none;
+    }
+
+        .pd-card-link:hover {
+            color: #142F26;
+            text-decoration: underline;
+        }
+
+    .pd-empty {
+        border: 1px solid #E6EAE7;
+        border-radius: 14px;
+        padding: 32px 24px;
+        text-align: center;
+        color: #708078;
+        font-size: 14px;
+    }
+
+    @@media (max-width: 992px) {
+        .pd-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .pd-filter-row {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @@media (max-width: 640px) {
+        .pd-hero-title {
+            font-size: 38px;
+        }
+
+        .pd-grid,
+        .pd-filter-row {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<section class="pd-page">
+    <div class="pd-container">
+        <div class="pd-eyebrow">THE PEOPLE BEHIND EVERY POINT</div>
+        <h1 class="pd-hero-title">Find your favourite players.</h1>
+        <p class="pd-hero-subtitle">Explore professional tennis, from familiar names to your next player to follow.</p>
+
+        <!-- Tour Filter Pills -->
+        <div class="pd-tour-tabs">
+            @{
+                string[] tours = ["All", "ATP", "WTA", "ITF"];
+            }
+            @foreach (string tour in tours)
+            {
+                bool isTourActive = string.Equals(selectedTour ?? "All", tour, StringComparison.OrdinalIgnoreCase);
+                string label = tour == "All" ? "All players" : tour;
+                <a asp-action="Directory"
+                   asp-route-tour="@(tour == "All" ? null : tour)"
+                   asp-route-country="@selectedCountry"
+                   asp-route-searchTerm="@searchTerm"
+                   asp-route-letter="@selectedLetter"
+                   asp-route-sortOrder="@sortOrder"
+                   class="pd-tour-pill @(isTourActive ? "active" : string.Empty)">
+                    @label
+                </a>
+            }
+        </div>
+
+        <!-- Search, Country & Sort Controls -->
+        <form asp-action="Directory" method="get" class="pd-filter-row">
+            @if (!string.IsNullOrWhiteSpace(selectedTour) && !string.Equals(selectedTour, "All", StringComparison.OrdinalIgnoreCase))
+            {
+                <input type="hidden" name="tour" value="@selectedTour" />
+            }
+            @if (!string.IsNullOrWhiteSpace(selectedLetter) && !string.Equals(selectedLetter, "All", StringComparison.OrdinalIgnoreCase))
+            {
+                <input type="hidden" name="letter" value="@selectedLetter" />
+            }
+
+            <div class="pd-search-wrap">
+                <i class="bi bi-search pd-search-icon"></i>
+                <input type="text"
+                       name="searchTerm"
+                       value="@searchTerm"
+                       class="pd-search-input"
+                       placeholder="Search players by name" />
+            </div>
+
+            <select name="country" class="pd-select" onchange="this.form.submit()">
+                <option value="">All countries</option>
+                @foreach (string country in countries)
+                {
+                    <option value="@country" selected="@(string.Equals(selectedCountry, country, StringComparison.OrdinalIgnoreCase))">
+                        @country
+                    </option>
+                }
+            </select>
+
+            <select name="sortOrder" class="pd-select" onchange="this.form.submit()">
+                <option value="az" selected="@(sortOrder == "az")">Name A–Z</option>
+                <option value="za" selected="@(sortOrder == "za")">Name Z–A</option>
+            </select>
+        </form>
+
+        <!-- Alphabetical Filter Strip -->
+        <div class="pd-alpha-bar">
+            @{
+                bool isAllLetters = string.IsNullOrWhiteSpace(selectedLetter) ||
+                                    string.Equals(selectedLetter, "All", StringComparison.OrdinalIgnoreCase);
+            }
+            <a asp-action="Directory"
+               asp-route-tour="@selectedTour"
+               asp-route-country="@selectedCountry"
+               asp-route-searchTerm="@searchTerm"
+               asp-route-letter="All"
+               asp-route-sortOrder="@sortOrder"
+               class="pd-alpha-btn @(isAllLetters ? "active" : string.Empty)">All</a>
+
+            @foreach (char letter in alphabet)
+            {
+                string letterStr = letter.ToString();
+                bool isLetterActive = string.Equals(selectedLetter, letterStr, StringComparison.OrdinalIgnoreCase);
+                <a asp-action="Directory"
+                   asp-route-tour="@selectedTour"
+                   asp-route-country="@selectedCountry"
+                   asp-route-searchTerm="@searchTerm"
+                   asp-route-letter="@letterStr"
+                   asp-route-sortOrder="@sortOrder"
+                   class="pd-alpha-btn @(isLetterActive ? "active" : string.Empty)">@letter</a>
+            }
+        </div>
+
+        <!-- Directory Section Header -->
+        <div class="pd-section-header">
+            <h2 class="pd-section-title">Player directory</h2>
+            <div class="pd-section-meta">
+                <span>@displayedPlayers.Count @(displayedPlayers.Count == 1 ? "player profile" : "player profiles") · @orderLabel</span>
+                @if (hasActiveFilters)
+                {
+                    <a asp-action="Directory" class="pd-reset-link">Reset filters</a>
+                }
+            </div>
+        </div>
+
+        <!-- Cards Grid -->
+        @if (displayedPlayers.Count == 0)
+        {
+            <div class="pd-empty">
+                No matching players found. Try clearing your filters or search query.
+            </div>
+        }
+        else
+        {
+            <div class="pd-grid">
+                @foreach (var player in displayedPlayers)
+                {
+                    string tourBadge = GetTourLabel(player);
+                    string countryName = player.Country?.Trim() ?? string.Empty;
+                    string countryCode = player.CountryCode?.Trim().ToUpperInvariant() ?? string.Empty;
+
+                    string nationalityText = string.IsNullOrWhiteSpace(countryCode)
+                        ? countryName
+                        : string.IsNullOrWhiteSpace(countryName)
+                            ? countryCode
+                            : $"{countryName}  ·  {countryCode}";
+
+                    <article class="pd-card">
+                        <div>
+                            <div class="pd-card-top">
+                                <span class="pd-tour-badge">@tourBadge</span>
+                            </div>
+                            <h3 class="pd-player-name">@player.FullName</h3>
+                            <div class="pd-nationality">@nationalityText</div>
+                        </div>
+
+                        <div>
+                            <a asp-controller="Players"
+                               asp-action="Details"
+                               asp-route-id="@player.Id"
+                               class="pd-card-link">
+                                <span>View player profile</span>
+                                <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    </div>
+</section>

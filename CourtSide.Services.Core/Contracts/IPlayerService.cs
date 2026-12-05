@@ -25,5 +25,7 @@
         public Task<IEnumerable<PlayerSelectItemViewModel>> GetPlayersByTournamentIdAsync(Guid tournamentId);
 
         public Task<IEnumerable<PlayerSelectItemViewModel>> GetPlayersByTourAsync(string tour);
+
+        Task<IEnumerable<PlayerInfoViewModel>> GetAllPlayersAsync(string? searchTerm = null, string? tour = null);
     }
 }
