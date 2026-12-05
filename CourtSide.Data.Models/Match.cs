@@ -34,6 +34,9 @@
         [MaxLength(MatchRoundMaxLength)]
         public required MatchRound MatchRound { get; set; }
 
+        //The variants are Singles or Doubles
+        public Discipline Discipline { get; set; } 
+
         public required Guid CourtId { get; set; }
 
         [ForeignKey(nameof(CourtId))]
@@ -46,7 +49,7 @@
 
         //The variants are Indoor and Outdoor
         [MaxLength(CourtEnvironmentMaxLength)]
-        public required CourtEnvironment? CourtEnvironment { get; set; }
+        public required CourtEnvironment CourtEnvironment { get; set; }
 
         public bool IsDeleted { get; set; }
 

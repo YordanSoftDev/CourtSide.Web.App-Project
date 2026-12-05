@@ -176,5 +176,12 @@
                 .OrderBy(t => t.Name)
                 .ToListAsync();
         }
+
+        public async Task<Tournament?> GetTournamentByIdAsync(Guid id)
+        {
+            return await this.tournamentRepository
+                .AllAsNoTracking()
+                .FirstOrDefaultAsync(t => t.Id == id);
+        }
     }
 }

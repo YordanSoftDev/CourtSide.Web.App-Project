@@ -16,26 +16,37 @@
 
     public class MatchService : IMatchService
     {
-        private readonly IMatchRepository matchRepository;
         private readonly IMapper mapper;
         private readonly IPlayerService playerService;
         private readonly ITournamentService tournamentService;
+        private readonly IMatchRepository matchRepository;
         private readonly ILogger<MatchService> logger;
 
 
-        public MatchService(IMatchRepository matchRepository,
-        IMapper mapper, IPlayerService playerService, ITournamentService tournamentService, ICourtService courtService, ILogger<MatchService> logger)
+        public MatchService(
+        IMapper mapper, IPlayerService playerService, ITournamentService tournamentService, IMatchRepository matchRepository, ILogger<MatchService> logger)
         {
-            this.matchRepository = matchRepository;
             this.mapper = mapper;
             this.playerService = playerService;
             this.tournamentService = tournamentService;
+            this.matchRepository = matchRepository;
             this.logger = logger;
         }
 
         public async Task<Guid> CreateMatchAsync(MatchFormViewModel matchForm)
         {
+            if (!matchForm.TournamentId.HasValue)
+            {
+                throw new ArgumentException("TournamentId is required.", nameof(matchForm));
+            }
+
+            Tournament tournament = await this.tournamentService.GetTournamentByIdAsync(matchForm.TournamentId.Value)
+                ?? throw new KeyNotFoundException($"Tournament with Id '{matchForm.TournamentId.Value}' was not found.");
+
             Match newMatch = this.mapper.Map<Match>(matchForm);
+
+            newMatch.CourtSurface = tournament.CourtSurface;
+            newMatch.CourtEnvironment = tournament.CourtEnvironment;
 
             await this.matchRepository.AddAsync(newMatch);
             await this.matchRepository.SaveChangesAsync();
@@ -45,6 +56,11 @@
 
         public async Task<bool> UpdateMatchAsync(Guid id, MatchFormViewModel matchForm)
         {
+            if (!matchForm.TournamentId.HasValue)
+            {
+                throw new ArgumentException("TournamentId is required.", nameof(matchForm));
+            }
+
             Match? matchToUpdate = await this.matchRepository.All().FirstOrDefaultAsync(m => m.Id == id); 
 
             if (matchToUpdate == null)
@@ -52,7 +68,13 @@
                 return false;
             }
 
+            Tournament tournament = await this.tournamentService.GetTournamentByIdAsync(matchForm.TournamentId.Value)
+            ?? throw new KeyNotFoundException($"Tournament with Id '{matchForm.TournamentId.Value}' was not found.");
+
             this.mapper.Map(matchForm, matchToUpdate);
+
+            matchToUpdate.CourtSurface = tournament.CourtSurface;
+            matchToUpdate.CourtEnvironment = tournament.CourtEnvironment;
 
             await this.matchRepository.SaveChangesAsync();
 

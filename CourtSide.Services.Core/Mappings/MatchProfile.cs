@@ -2,6 +2,7 @@
 {
     using AutoMapper;
 
+    using CourtSide.Common.MatchEnumerations;
     using CourtSide.Data.Models;
     using CourtSide.ViewModels.Matches;
 
@@ -10,15 +11,16 @@
         public MatchProfile()
         {
             this.CreateMap<MatchFormViewModel, Match>()
-                .ForMember(dest => dest.Id, opt => opt.Ignore())
-                .ForMember(dest => dest.Tournament, opt => opt.Ignore())
-                .ForMember(dest => dest.Venue, opt => opt.Ignore())
-                .ForMember(dest => dest.Court, opt => opt.Ignore())
-                .ForMember(dest => dest.FirstPlayer, opt => opt.Ignore())
-                .ForMember(dest => dest.SecondPlayer, opt => opt.Ignore())
-                .ForMember(dest => dest.Winner, opt => opt.Ignore())
-                .ForMember(dest => dest.MatchStatus, opt => opt.MapFrom(src => src.MatchStatus))
-                .ForMember(dest => dest.CourtId, opt => opt.MapFrom(src => src.CourtId)); 
+                .ForMember(d =>             d.Id,   opt   =>    opt.Ignore())
+                .ForMember(d =>         d.IsDeleted,        opt =>  opt.Ignore())
+                .ForMember(d =>         d.FirstPlayer,      opt     =>   opt.Ignore ())
+                .ForMember(d =>         d.SecondPlayer,         opt     =>      opt.Ignore())
+                .ForMember(d =>             d.Court,        opt      => opt.Ignore())
+                .ForMember(d =>             d.Venue,        opt      => opt.Ignore())
+                .ForMember(d =>         d.Tournament,          opt =>    opt.Ignore    ())
+                .ForMember(d =>         d.Winner,       opt     => opt.Ignore())
+                .ForMember(d => d.WinnerId, opt => opt.MapFrom(s =>
+                  s.MatchStatus == MatchStatus.Completed ? s.WinnerId : null));
 
             this.CreateMap<Match, MatchFormViewModel>()
                 .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.Id))

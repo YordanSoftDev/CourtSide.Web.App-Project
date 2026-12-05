@@ -1680,7 +1680,7 @@ namespace CourtSide.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int?>("CourtEnvironment")
+                    b.Property<int>("CourtEnvironment")
                         .HasMaxLength(20)
                         .HasColumnType("int");
 
@@ -1694,6 +1694,9 @@ namespace CourtSide.Data.Migrations
 
                     b.Property<DateTime>("DateTime")
                         .HasColumnType("datetime2");
+
+                    b.Property<int>("Discipline")
+                        .HasColumnType("int");
 
                     b.Property<Guid>("FirstPlayerId")
                         .HasColumnType("uniqueidentifier");
@@ -1751,6 +1754,7 @@ namespace CourtSide.Data.Migrations
                             CourtId = new Guid("b7be96c3-7e27-ce5b-6d97-92889955b269"),
                             CourtSurface = "Hard",
                             DateTime = new DateTime(2026, 10, 15, 13, 30, 0, 0, DateTimeKind.Utc),
+                            Discipline = 0,
                             FirstPlayerId = new Guid("bde04240-cf13-cf6c-9e42-9a003582c2a0"),
                             IsDeleted = false,
                             MatchRound = "Quarterfinal",
@@ -1768,6 +1772,7 @@ namespace CourtSide.Data.Migrations
                             CourtId = new Guid("b7be96c3-7e27-ce5b-6d97-92889955b269"),
                             CourtSurface = "Hard",
                             DateTime = new DateTime(2026, 10, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            Discipline = 0,
                             FirstPlayerId = new Guid("8bc2cede-72c8-75bc-fa6b-2f2d77c9efdb"),
                             IsDeleted = false,
                             MatchRound = "Quarterfinal",
@@ -1785,6 +1790,7 @@ namespace CourtSide.Data.Migrations
                             CourtId = new Guid("b7be96c3-7e27-ce5b-6d97-92889955b269"),
                             CourtSurface = "Hard",
                             DateTime = new DateTime(2026, 10, 16, 13, 0, 0, 0, DateTimeKind.Utc),
+                            Discipline = 0,
                             FirstPlayerId = new Guid("532828a9-f83f-e29d-f49e-f56fd46deeb9"),
                             IsDeleted = false,
                             MatchRound = "Quarterfinal",
@@ -1802,6 +1808,7 @@ namespace CourtSide.Data.Migrations
                             CourtId = new Guid("b7be96c3-7e27-ce5b-6d97-92889955b269"),
                             CourtSurface = "Hard",
                             DateTime = new DateTime(2026, 10, 16, 11, 0, 0, 0, DateTimeKind.Utc),
+                            Discipline = 0,
                             FirstPlayerId = new Guid("fed4e693-8dce-1d71-7c9f-c62dd88b9516"),
                             IsDeleted = false,
                             MatchRound = "Quarterfinal",
@@ -1819,6 +1826,7 @@ namespace CourtSide.Data.Migrations
                             CourtId = new Guid("b7be96c3-7e27-ce5b-6d97-92889955b269"),
                             CourtSurface = "Hard",
                             DateTime = new DateTime(2026, 10, 17, 11, 40, 0, 0, DateTimeKind.Utc),
+                            Discipline = 0,
                             FirstPlayerId = new Guid("bde04240-cf13-cf6c-9e42-9a003582c2a0"),
                             IsDeleted = false,
                             MatchRound = "Semifinal",
@@ -1836,6 +1844,7 @@ namespace CourtSide.Data.Migrations
                             CourtId = new Guid("b7be96c3-7e27-ce5b-6d97-92889955b269"),
                             CourtSurface = "Hard",
                             DateTime = new DateTime(2026, 10, 17, 14, 10, 0, 0, DateTimeKind.Utc),
+                            Discipline = 0,
                             FirstPlayerId = new Guid("fed4e693-8dce-1d71-7c9f-c62dd88b9516"),
                             IsDeleted = false,
                             MatchRound = "Semifinal",

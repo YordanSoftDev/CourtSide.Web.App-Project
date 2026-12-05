@@ -3,7 +3,7 @@
 
 @{
     ViewData["Title"] = "Edit Match";
-    var isDoubles = string.Equals(Model.Discipline, "Doubles", StringComparison.OrdinalIgnoreCase);
+    var isDoubles = Model.Discipline == Discipline.Doubles;
 }
 
 @section MainStyle {

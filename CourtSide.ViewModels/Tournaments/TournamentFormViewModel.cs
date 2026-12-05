@@ -1,7 +1,9 @@
 ﻿namespace CourtSide.ViewModels.Tournaments
 {
-    using Microsoft.AspNetCore.Mvc.Rendering;
     using System.ComponentModel.DataAnnotations;
+
+    using Microsoft.AspNetCore.Mvc.Rendering;
+
     using CourtSide.Common.MatchEnumerations;
     using static CourtSide.Common.ValidationConstants.Tournament;
 
@@ -44,10 +46,12 @@
                         = new List<SelectListItem>();
 
         [Required(ErrorMessage = "Please select a court surface.")]
+        [EnumDataType(typeof(CourtSurface), ErrorMessage = "Please select a valid court surface.")]
         [Display(Name = "Court Surface")]
         public CourtSurface? CourtSurface { get; set; }
 
         [Required(ErrorMessage = "Please select a court environment.")]
+        [EnumDataType(typeof(CourtEnvironment), ErrorMessage = "Please select a valid court environment.")]
         [Display(Name = "Court Environment")]
         public CourtEnvironment? CourtEnvironment { get; set; }
     }

@@ -178,7 +178,7 @@
             <p class="warning-text">The item will be permanently deleted and cannot be restored.</p>
         </div>
 
-        <form asp-action="Delete" method="post">
+        <form asp-action="DeleteConfirmed" asp-route-id="@Model.Id"  method="post">
             <input type="hidden" asp-for="Id" />
 
             <label class="confirmation-label" for="confirmDeleteInput">Type DELETE to confirm</label>

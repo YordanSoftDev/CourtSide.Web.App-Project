@@ -1,4 +1,5 @@
-﻿@model CourtSide.ViewModels.Matches.MatchDetailsViewModel
+﻿@using CourtSide.Common.MatchEnumerations
+@model CourtSide.ViewModels.Matches.MatchDetailsViewModel
 
 @{
     ViewData["Title"] = "Match Details";
@@ -13,8 +14,31 @@
             : parts[0][..Math.Min(2, parts[0].Length)].ToUpper();
     }
 
-    bool isCompleted = Model.MatchStatus.ToString() == "Completed";
-    bool isScheduled = Model.MatchStatus.ToString() == "Scheduled";
+    bool isCompleted = Model.MatchStatus == MatchStatus.Completed;
+    bool isScheduled = Model.MatchStatus == MatchStatus.Scheduled;
+    bool isInProgress = Model.MatchStatus == MatchStatus.InProgress;
+
+    string heroBadgeText = Model.MatchStatus switch
+    {
+        MatchStatus.Completed => "Completed",
+        MatchStatus.InProgress => "In progress",
+        MatchStatus.Scheduled => "Scheduled",
+        _ => Model.MatchStatus.ToString()
+    };
+
+    string scoreBadgeText = Model.MatchStatus switch
+    {
+        MatchStatus.Completed => "Final",
+        MatchStatus.InProgress => "In progress",
+        MatchStatus.Scheduled => "Not started",
+        _ => Model.MatchStatus.ToString()
+    };
+
+    string scoreBadgeClass = Model.MatchStatus switch
+    {
+        MatchStatus.InProgress => "mc-pill-live",
+        _ => "mc-pill-muted"
+    };
 
     // Helper to parse score strings like "7-5 4-6 3-6" into individual set scores
     List<(string p1, string p2)> ParseSets(string? scoreResult)
@@ -273,9 +297,18 @@
         margin-bottom: 14px;
     }
 
-    /* Final Pill Badge styling (semi bold 11 143E30, background E9EEE5) */
+    /* Status Pill Badges */
     .mc-pill-muted {
         background-color: #E9EEE5 !important;
+        color: #143E30 !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        padding: 4px 12px;
+        border-radius: 999px;
+    }
+
+    .mc-pill-live {
+        background-color: #D9EF73 !important;
         color: #143E30 !important;
         font-size: 11px !important;
         font-weight: 600 !important;
@@ -382,7 +415,7 @@
                     </div>
                 </div>
                 <div class="mc-status-badge">
-                    <span class="mc-status-dot"></span> @Model.MatchStatus
+                    <span class="mc-status-dot"></span> @heroBadgeText
                 </div>
             </div>
 
@@ -460,7 +493,7 @@
 
                 <div>
                     <div class="mc-label">Surface / Environment</div>
-                    <div class="mc-value">@Html.DisplayFor(model => model.CourtEnvironment) @Model.CourtSurface.ToString().ToLower()</div>
+                    <div class="mc-value">@Html.DisplayFor(model => model.CourtEnvironment) @Model.CourtSurface</div>
                 </div>
             </div>
         </div>
@@ -475,8 +508,8 @@
                         <div class="mc-subtext">Awaiting first serve</div>
                     }
                 </div>
-                <span class="mc-pill-muted">
-                    @(isCompleted ? "Final" : "Not started")
+                <span class="@scoreBadgeClass">
+                    @scoreBadgeText
                 </span>
             </div>
 
@@ -533,7 +566,7 @@
                 {
                     <div>
                         Winner: @(string.IsNullOrWhiteSpace(Model.WinnerFullName) ? "Not decided" : Model.WinnerFullName) &nbsp;·&nbsp;
-                        Serving: In progress &nbsp;·&nbsp; @(totalSets == 5 ? "Set 5 only if needed" : "Set 3 only if needed")
+                        Serving: @(isInProgress ? "In progress" : Model.MatchStatus.ToString()) &nbsp;·&nbsp; @(totalSets == 5 ? "Set 5 only if needed" : "Set 3 only if needed")
                     </div>
                 }
             </div>
@@ -542,7 +575,7 @@
         <!-- Bottom Action Bar -->
         <div class="mc-footer">
             <div class="d-flex gap-2">
-                @if (User.IsInRole("Administrator"))
+                @if (User.IsInRole("Admin"))
                 {
                     <a asp-action="Edit" asp-route-id="@Model.Id" class="btn mc-btn-outline">Edit</a>
                 }

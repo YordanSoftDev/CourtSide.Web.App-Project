@@ -49,7 +49,10 @@
         [Display(Name = "Match Round")]
         public MatchRound? MatchRound { get; set; }
 
-        public string Discipline { get; set; } = string.Empty;
+        [Required(ErrorMessage = "Please select a Discipline.")]
+        [EnumDataType(typeof(Discipline),
+            ErrorMessage = "Please select a valid option.")]
+        public Discipline? Discipline { get; set; }
 
         [Required(ErrorMessage = "Please select a Court Name.")]
         [Display(Name = "Court Name")]
@@ -57,6 +60,18 @@
 
         public IEnumerable<CourtSelectItemViewModel> Courts { get; set; } =
             new List<CourtSelectItemViewModel>();
+
+        // the field is set automatically in the form when the tournament is chosen
+        [Required(ErrorMessage = "Please select a Court Surface.")]
+        [EnumDataType(typeof(CourtSurface), ErrorMessage = "Please select a valid court surface.")]
+        [Display(Name = "Court Surface")]
+        public CourtSurface? CourtSurface { get; set; }
+
+        // the field is set automatically in the form when the tournament is chosen
+        [Required(ErrorMessage = "Please select a Court Environment.")]
+        [EnumDataType(typeof(CourtEnvironment), ErrorMessage = "Please select a valid court environment.")]
+        [Display(Name = "Court Environment")]
+        public CourtEnvironment? CourtEnvironment { get; set; }
 
         [Required(ErrorMessage = "Please select a Venue.")]
         [Display(Name = "Venue")]
@@ -70,12 +85,6 @@
 
         public IEnumerable<TournamentSelectItemViewModel> Tournaments { get; set; } =
             new List<TournamentSelectItemViewModel>();
-
-        // the field is set automatically in the form when the tournament is chosen
-        public CourtSurface CourtSurface { get; set; }
-
-        // the field is set automatically in the form when the tournament is chosen
-        public CourtEnvironment CourtEnvironment { get; set; }
 
         [Display(Name = "Score Result")]
         [MaxLength(ScoreResultMaxLength, ErrorMessage = "Score Result cannot exceed 100 characters.")]

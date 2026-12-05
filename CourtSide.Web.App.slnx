@@ -5,6 +5,7 @@
   <Project Path="CourtSide.Data/CourtSide.Data.csproj" />
   <Project Path="CourtSide.Infrastructure/CourtSide.Infrastructure.csproj" Id="5e956b4c-fe77-4c5b-bdf8-609d8fad34f9" />
   <Project Path="CourtSide.Services.Core/CourtSide.Services.Core.csproj" />
+  <Project Path="CourtSide.Services.Tests/CourtSide.Services.Tests.csproj" Id="6ed43531-4918-4b80-8b80-d3eb17eae23b" />
   <Project Path="CourtSide.ViewModels/CourtSide.ViewModels.csproj" />
   <Project Path="CourtSide.Web/CourtSide.Web.csproj" />
 </Solution>

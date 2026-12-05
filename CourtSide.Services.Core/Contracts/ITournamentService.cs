@@ -1,5 +1,6 @@
 ﻿namespace CourtSide.Services.Core.Contracts
 {
+    using CourtSide.Data.Models;
     using CourtSide.ViewModels.Tournaments;
 
     public interface ITournamentService
@@ -18,5 +19,7 @@
         public Task<IEnumerable<TournamentInfoViewModel>> GetAllTournamentsForIndexAsync();
 
         Task<IEnumerable<TournamentSelectItemViewModel>> GetTournamentsByTourWithVenueAsync(string tour);
+
+        Task<Tournament?> GetTournamentByIdAsync(Guid id);
     }
 }

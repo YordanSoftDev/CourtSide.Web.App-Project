@@ -7,7 +7,6 @@
     using CourtSide.Data.Models;
     using CourtSide.Common.TournamentEnumerations;
     using CourtSide.Data.Seeding;
-    using Microsoft.EntityFrameworkCore.Metadata.Conventions.Infrastructure;
 
     public class TournamentConfiguration : IEntityTypeConfiguration<Tournament>
     {

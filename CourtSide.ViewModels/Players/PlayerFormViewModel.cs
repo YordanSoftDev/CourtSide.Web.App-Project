@@ -42,7 +42,7 @@
 
         [Required(ErrorMessage = "Country is required.")]
         [Display(Name = "Country")]
-        public int? CountryId { get; set; }
+        public Guid? CountryId { get; set; }
 
 
         [Required(ErrorMessage = "Birthplace is required.")]
