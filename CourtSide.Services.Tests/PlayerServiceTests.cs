@@ -381,7 +381,7 @@
                 Weight = "170 lbs/(77kg)",
                 Height = "6'0\"/(183cm)",
                 CountryId = Guid.NewGuid(),
-                Country = new Country { Id = Guid.NewGuid(), Name = "Spain" },
+                Country = new Country { Id = Guid.NewGuid(), Name = "Spain", CountryCode = "ESP" },
                 Birthplace = "El Palmar, Spain",
                 Rank = rank,
                 Points = 1000,

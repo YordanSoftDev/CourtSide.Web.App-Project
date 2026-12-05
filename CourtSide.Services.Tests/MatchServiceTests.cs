@@ -39,7 +39,6 @@
                 this.mapper.Object,
                 this.playerService.Object,
                 this.tournamentService.Object,
-                this.courtService.Object,
                 this.matchRepository.Object,
                 this.logger.Object);
         }

@@ -6,28 +6,21 @@
     ViewData["Title"] = "Players";
 
     var allPlayers = Model?.ToList() ?? new List<PlayerInfoViewModel>();
-    string? searchTerm = ViewData["SearchTerm"] as string;
-    string? selectedTour = ViewData["SelectedTour"] as string;
-    string? selectedCountry = ViewData["SelectedCountry"] as string;
-    string? selectedLetter = ViewData["SelectedLetter"] as string;
-    string sortOrder = (ViewData["SortOrder"] as string) ?? "az";
+    string? searchTerm = ViewData["SearchTerm"] as string ?? Context.Request.Query["searchTerm"].FirstOrDefault();
+    string? selectedTour = ViewData["SelectedTour"] as string ?? Context.Request.Query["tour"].FirstOrDefault();
+    string? selectedCountry = ViewData["SelectedCountry"] as string ?? Context.Request.Query["country"].FirstOrDefault();
+    string? selectedLetter = ViewData["SelectedLetter"] as string ?? Context.Request.Query["letter"].FirstOrDefault();
+    string rawSortOrder = (ViewData["SortOrder"] as string) ?? Context.Request.Query["sortOrder"].FirstOrDefault() ?? "az";
+    string sortOrder = string.Equals(rawSortOrder.Trim(), "za", StringComparison.OrdinalIgnoreCase)
+        ? "za"
+        : "az";
 
-    static string GetTourLabel(PlayerInfoViewModel player)
+    static string GetTourLabel(PlayerInfoViewModel player) => player.Gender switch
     {
-        static string GetTourLabel(PlayerInfoViewModel player) => player.Gender switch
-        {
-            Gender.Female => "WTA",
-            Gender.Male => "ATP",
-            _ => "ATP"
-        };
-
-        return player.Gender switch
-        {
-            Gender.Female => "WTA",
-            Gender.Male => "ATP",
-            _ => "ATP"
-        };
-    }
+        Gender.Female => "WTA",
+        Gender.Male => "ATP",
+        _ => "ATP"
+    };
 
     var countries = allPlayers
         .Select(p => p.Country)
@@ -74,11 +67,15 @@
     }
 
     filtered = sortOrder == "za"
-        ? filtered.OrderByDescending(p => p.FullName)
-        : filtered.OrderBy(p => p.FullName);
+        ? filtered
+            .OrderByDescending(p => p.FullName?.Trim() ?? string.Empty, StringComparer.CurrentCultureIgnoreCase)
+            .ThenByDescending(p => p.Id)
+        : filtered
+            .OrderBy(p => p.FullName?.Trim() ?? string.Empty, StringComparer.CurrentCultureIgnoreCase)
+            .ThenBy(p => p.Id);
 
     var displayedPlayers = filtered.ToList();
-    string orderLabel = sortOrder == "za" ? "Reverse alphabetical" : "Alphabetical order";
+    string orderLabel = sortOrder == "za" ? "Z–A order" : "Alphabetical order";
     char[] alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".ToCharArray();
 
     bool hasActiveFilters =
@@ -129,7 +126,6 @@
         max-width: 640px;
     }
 
-    /* Tour Tabs */
     .pd-tour-tabs {
         display: flex;
         flex-wrap: wrap;
@@ -162,10 +158,9 @@
             font-weight: 600;
         }
 
-    /* Search & Dropdown Toolbar */
     .pd-filter-row {
         display: grid;
-        grid-template-columns: 1fr 200px 180px;
+        grid-template-columns: 1fr 200px 226px;
         gap: 12px;
         margin-bottom: 16px;
     }
@@ -187,7 +182,7 @@
     .pd-search-input {
         width: 100%;
         height: 42px;
-        padding: 0 14px 0 38px;
+        padding: 0 36px 0 38px;
         border: 1px solid #E2E7E4;
         border-radius: 10px;
         font-size: 13px;
@@ -199,6 +194,27 @@
         .pd-search-input:focus {
             outline: none;
             border-color: #123F30;
+        }
+
+    .pd-search-clear {
+        position: absolute;
+        right: 10px;
+        width: 24px;
+        height: 24px;
+        border: none;
+        background: transparent;
+        color: #708078;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 12px;
+    }
+
+        .pd-search-clear:hover {
+            color: #142F26;
+            background-color: #F4F6F4;
         }
 
     .pd-select {
@@ -217,7 +233,38 @@
             border-color: #123F30;
         }
 
-    /* A-Z Filter Bar */
+    .pd-sort-wrap {
+        display: flex;
+        gap: 6px;
+    }
+
+        .pd-sort-wrap .pd-select {
+            flex: 1;
+            min-width: 0;
+        }
+
+    .pd-sort-toggle {
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+        border: 1px solid #E2E7E4;
+        border-radius: 10px;
+        background-color: #FFFFFF;
+        color: #142F26;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+        .pd-sort-toggle:hover {
+            background-color: #F4F6F4;
+            border-color: #123F30;
+            color: #123F30;
+        }
+
     .pd-alpha-bar {
         display: flex;
         flex-wrap: wrap;
@@ -253,7 +300,6 @@
             font-weight: 600;
         }
 
-    /* Section Header */
     .pd-section-header {
         display: flex;
         justify-content: space-between;
@@ -290,7 +336,6 @@
             text-decoration: underline;
         }
 
-    /* Player Cards Grid */
     .pd-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -422,23 +467,28 @@
         </div>
 
         <!-- Search, Country & Sort Controls -->
-        <form asp-action="Directory" method="get" class="pd-filter-row">
+        <form id="pdFilterForm" asp-action="Directory" method="get" class="pd-filter-row">
             @if (!string.IsNullOrWhiteSpace(selectedTour) && !string.Equals(selectedTour, "All", StringComparison.OrdinalIgnoreCase))
             {
                 <input type="hidden" name="tour" value="@selectedTour" />
             }
-            @if (!string.IsNullOrWhiteSpace(selectedLetter) && !string.Equals(selectedLetter, "All", StringComparison.OrdinalIgnoreCase))
-            {
-                <input type="hidden" name="letter" value="@selectedLetter" />
-            }
+            <input type="hidden" id="pdLetterInput" name="letter" value="@(string.IsNullOrWhiteSpace(selectedLetter) ? "All" : selectedLetter)" />
 
             <div class="pd-search-wrap">
                 <i class="bi bi-search pd-search-icon"></i>
                 <input type="text"
+                       id="pdSearchInput"
                        name="searchTerm"
                        value="@searchTerm"
                        class="pd-search-input"
                        placeholder="Search players by name" />
+                <button type="button"
+                        id="pdClearSearchBtn"
+                        class="pd-search-clear"
+                        aria-label="Clear search"
+                    @(string.IsNullOrEmpty(searchTerm) ? "hidden" : null)>
+                    <i class="bi bi-x-lg"></i>
+                </button>
             </div>
 
             <select name="country" class="pd-select" onchange="this.form.submit()">
@@ -451,14 +501,23 @@
                 }
             </select>
 
-            <select name="sortOrder" class="pd-select" onchange="this.form.submit()">
-                <option value="az" selected="@(sortOrder == "az")">Name A–Z</option>
-                <option value="za" selected="@(sortOrder == "za")">Name Z–A</option>
-            </select>
+            <div class="pd-sort-wrap">
+                <select id="pdSortSelect" name="sortOrder" class="pd-select" onchange="this.form.submit()">
+                    <option value="az" selected="@(sortOrder == "az")">Name A–Z</option>
+                    <option value="za" selected="@(sortOrder == "za")">Name Z–A</option>
+                </select>
+                <button type="button"
+                        id="pdSortSwitchBtn"
+                        class="pd-sort-toggle"
+                        title="@(sortOrder == "za" ? "Switch to A–Z" : "Switch to Z–A")"
+                        aria-label="@(sortOrder == "za" ? "Switch to A–Z" : "Switch to Z–A")">
+                    <i class="bi @(sortOrder == "za" ? "bi-sort-alpha-up" : "bi-sort-alpha-down")"></i>
+                </button>
+            </div>
         </form>
 
         <!-- Alphabetical Filter Strip -->
-        <div class="pd-alpha-bar">
+        <div class="pd-alpha-bar" id="pdAlphaBar">
             @{
                 bool isAllLetters = string.IsNullOrWhiteSpace(selectedLetter) ||
                                     string.Equals(selectedLetter, "All", StringComparison.OrdinalIgnoreCase);
@@ -469,6 +528,7 @@
                asp-route-searchTerm="@searchTerm"
                asp-route-letter="All"
                asp-route-sortOrder="@sortOrder"
+               data-letter="All"
                class="pd-alpha-btn @(isAllLetters ? "active" : string.Empty)">All</a>
 
             @foreach (char letter in alphabet)
@@ -481,6 +541,7 @@
                    asp-route-searchTerm="@searchTerm"
                    asp-route-letter="@letterStr"
                    asp-route-sortOrder="@sortOrder"
+                   data-letter="@letterStr"
                    class="pd-alpha-btn @(isLetterActive ? "active" : string.Empty)">@letter</a>
             }
         </div>
@@ -489,7 +550,10 @@
         <div class="pd-section-header">
             <h2 class="pd-section-title">Player directory</h2>
             <div class="pd-section-meta">
-                <span>@displayedPlayers.Count @(displayedPlayers.Count == 1 ? "player profile" : "player profiles") · @orderLabel</span>
+                <span>
+                    <span id="pdPlayerCount">@displayedPlayers.Count @(displayedPlayers.Count == 1 ? "player profile" : "player profiles")</span>
+                    · @orderLabel
+                </span>
                 @if (hasActiveFilters)
                 {
                     <a asp-action="Directory" class="pd-reset-link">Reset filters</a>
@@ -506,7 +570,7 @@
         }
         else
         {
-            <div class="pd-grid">
+            <div class="pd-grid" id="pdGrid">
                 @foreach (var player in displayedPlayers)
                 {
                     string tourBadge = GetTourLabel(player);
@@ -519,7 +583,7 @@
                             ? countryCode
                             : $"{countryName}  ·  {countryCode}";
 
-                    <article class="pd-card">
+                    <article class="pd-card" data-player-name="@player.FullName">
                         <div>
                             <div class="pd-card-top">
                                 <span class="pd-tour-badge">@tourBadge</span>
@@ -543,3 +607,102 @@
         }
     </div>
 </section>
+
+<script>
+    (function() {
+        const input = document.getElementById('pdSearchInput');
+        const clearBtn = document.getElementById('pdClearSearchBtn');
+        const grid = document.getElementById('pdGrid');
+        const countEl = document.getElementById('pdPlayerCount');
+        const sortSelect = document.getElementById('pdSortSelect');
+        const sortSwitchBtn = document.getElementById('pdSortSwitchBtn');
+        const letterInput = document.getElementById('pdLetterInput');
+        const alphaButtons = Array.from(document.querySelectorAll('#pdAlphaBar .pd-alpha-btn'));
+
+        if (sortSelect && sortSwitchBtn) {
+            sortSwitchBtn.addEventListener('click', function() {
+                sortSelect.value = sortSelect.value === 'za' ? 'az' : 'za';
+                sortSelect.form.submit();
+            });
+        }
+
+        if (!input || !grid) return;
+
+        const cards = Array.from(grid.querySelectorAll('.pd-card'));
+
+        function getActiveLetter() {
+            return (letterInput ? letterInput.value : 'All').trim().toUpperCase();
+        }
+
+        function updateCount(visibleCount) {
+            if (!countEl) return;
+            const noun = visibleCount === 1 ? 'player profile' : 'player profiles';
+            countEl.textContent = `${visibleCount} ${noun}`;
+        }
+
+        function filterCardsLive() {
+            const term = input.value.trim().toLowerCase();
+            const activeLetter = getActiveLetter();
+            let visible = 0;
+
+            cards.forEach(function(card) {
+                const rawName = (card.getAttribute('data-player-name') || '').trim();
+                const lowerName = rawName.toLowerCase();
+                const firstLetter = rawName.length > 0 ? rawName[0].toUpperCase() : '';
+
+                const matchesSearch = !term || lowerName.includes(term);
+                const matchesLetter = !activeLetter || activeLetter === 'ALL' || firstLetter === activeLetter;
+                const matches = matchesSearch && matchesLetter;
+
+                card.style.display = matches ? '' : 'none';
+                if (matches) visible++;
+            });
+
+            updateCount(visible);
+
+            if (clearBtn) {
+                clearBtn.hidden = input.value.length === 0;
+            }
+        }
+
+        alphaButtons.forEach(function(btn) {
+            btn.addEventListener('click', function(e) {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+
+                const chosen = (btn.getAttribute('data-letter') || 'All').trim();
+                if (letterInput) {
+                    letterInput.value = chosen;
+                }
+
+                alphaButtons.forEach(function(b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+
+                const url = new URL(window.location.href);
+                url.searchParams.set('letter', chosen);
+                window.history.replaceState({}, '', url);
+
+                filterCardsLive();
+            });
+        });
+
+        input.addEventListener('input', filterCardsLive);
+
+        input.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                input.form.submit();
+            }
+        });
+
+        if (clearBtn) {
+            clearBtn.addEventListener('click', function() {
+                input.value = '';
+                filterCardsLive();
+                input.form.submit();
+            });
+        }
+
+        filterCardsLive();
+    })();
+</script>
