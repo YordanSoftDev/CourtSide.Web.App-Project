@@ -1,9 +1,11 @@
 ﻿namespace CourtSide.Data.Models
 {
-    using CourtSide.Common.Models;
-    using Microsoft.EntityFrameworkCore;
     using System.ComponentModel.DataAnnotations;
     using System.ComponentModel.DataAnnotations.Schema;
+
+    using Microsoft.EntityFrameworkCore;
+
+    using CourtSide.Data.Common.Models;
 
     using static CourtSide.Common.ValidationConstants.Court;
 

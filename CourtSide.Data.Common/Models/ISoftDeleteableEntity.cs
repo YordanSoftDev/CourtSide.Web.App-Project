@@ -1,4 +1,4 @@
-﻿namespace CourtSide.Common.Models
+﻿namespace CourtSide.Data.Common.Models
 {
     public interface ISoftDeleteableEntity
     {

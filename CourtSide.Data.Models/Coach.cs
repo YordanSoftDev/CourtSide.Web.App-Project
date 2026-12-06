@@ -1,10 +1,11 @@
 ﻿namespace CourtSide.Data.Models
 {
-    using Microsoft.EntityFrameworkCore;
     using System.ComponentModel.DataAnnotations;
     using System.ComponentModel.DataAnnotations.Schema;
 
-    using CourtSide.Common.Models;
+    using Microsoft.EntityFrameworkCore;
+
+    using CourtSide.Data.Common.Models;
     using static CourtSide.Common.ValidationConstants.Coach;
 
     public class Coach : ISoftDeleteableEntity

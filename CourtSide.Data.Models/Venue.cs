@@ -1,7 +1,8 @@
 ﻿namespace CourtSide.Data.Models
 {
-    using CourtSide.Common.Models;
     using System.ComponentModel.DataAnnotations;
+
+    using CourtSide.Data.Common.Models;
     using static CourtSide.Common.ValidationConstants.Venue;
     public class Venue : ISoftDeleteableEntity
     {

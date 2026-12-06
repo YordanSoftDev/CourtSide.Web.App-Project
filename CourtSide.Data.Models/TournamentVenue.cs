@@ -1,8 +1,10 @@
 ﻿namespace CourtSide.Data.Models
 {
     using System.ComponentModel.DataAnnotations.Schema;
-    using CourtSide.Common.Models;
+
     using Microsoft.EntityFrameworkCore;
+
+    using CourtSide.Data.Common.Models;
 
     [Table("TournamentVenues")]
     [PrimaryKey(nameof(TournamentId), nameof(VenueId))]

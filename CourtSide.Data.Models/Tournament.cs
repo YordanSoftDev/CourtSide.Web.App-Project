@@ -4,7 +4,7 @@
     using System.ComponentModel.DataAnnotations.Schema;
 
     using CourtSide.Common.MatchEnumerations;
-    using CourtSide.Common.Models;
+    using CourtSide.Data.Common.Models;
     using CourtSide.Common.TournamentEnumerations;
     using static CourtSide.Common.ValidationConstants.Tournament;
     public class Tournament : ISoftDeleteableEntity
@@ -22,32 +22,32 @@
         [MaxLength(TournamentTypeMaxLength)]
         public required string TournamentType { get; set; }
 
-        //example value Singles
+        //Example value "Men's Singles", "Women's Singles"
         [Required]
         [MaxLength(DisciplineMaxLength)]
         public required string Discipline { get; set; }
 
-        //example value Almaty, Kazakhstan
+        //example value "Almaty, Kazakhstan"
         [Required]
         [MaxLength(LocationMaxLength)]
         public required string Location { get; set; }
 
-        //example value 19 October 2026
+        //example value "19 October 2026"
         [Required]
         [Column(TypeName = "datetime2")]
         public required DateTime StartDate { get; set; }
 
-        //example value 25 October 2026
+        //example value "25 October 2026"
         [Required]
         [Column(TypeName = "datetime2")]
         public required DateTime EndDate { get; set; }
 
-        //the variants are Grass, Clay, Hard, Carpet 
+        //the variants are "Grass", "Clay", "Hard", "Carpet" 
         [Required]
         [MaxLength(CourtSurfaceMaxLength)]
         public required CourtSurface CourtSurface { get; set; }
 
-        //the variants are Indoor, Outdoor
+        //the variants are "Indoor", "Outdoor"
         [Required]
         [MaxLength(CourtEnvironmentMaxLength)]
         public required CourtEnvironment CourtEnvironment { get; set; }

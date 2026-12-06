@@ -2,7 +2,7 @@
 {
     using Microsoft.EntityFrameworkCore;
 
-    using CourtSide.Common.Models;
+    using CourtSide.Data.Common.Models;
     using CourtSide.Data.Persistance;
     using CourtSide.Data.Repository.Contracts.Common;
     public abstract class BaseSoftDeleteableRepository<TEntity>

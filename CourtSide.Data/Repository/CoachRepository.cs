@@ -5,7 +5,6 @@
     using CourtSide.Data.Repository.Common;
     using CourtSide.Data.Repository.Contracts;
 
-
     public class CoachRepository : BaseSoftDeleteableRepository<Coach>, ICoachRepository
     {
         public CoachRepository(CourtSideDbContext dbContext) : base(dbContext)

@@ -1,6 +1,7 @@
 ﻿namespace CourtSide.Data.Repository.Contracts.Common
 {
-    using CourtSide.Common.Models;
+    using CourtSide.Data.Common.Models;
+
     public interface ISoftDeleteableRepository<TEntity> : IRepository<TEntity>
         where TEntity : class, ISoftDeleteableEntity
     {

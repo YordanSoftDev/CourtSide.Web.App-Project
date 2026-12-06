@@ -1,12 +1,13 @@
 ﻿namespace CourtSide.Data.Models
 {
-    using Microsoft.EntityFrameworkCore;
     using System.ComponentModel.DataAnnotations;
     using System.ComponentModel.DataAnnotations.Schema;
 
+    using Microsoft.EntityFrameworkCore;
+
     using CourtSide.Common.MatchEnumerations;
+    using CourtSide.Data.Common.Models;
     using static CourtSide.Common.ValidationConstants.Match;
-    using CourtSide.Common.Models;
 
     public class Match : ISoftDeleteableEntity
     {

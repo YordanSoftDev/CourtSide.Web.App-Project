@@ -44,13 +44,14 @@ body {
     font-family: 'Montserrat', sans-serif;
     font-size: 1.4rem;
     font-weight: 700;
-    color: #D5EF68 !important; 
+    color: #D5EF68 !important;
     letter-spacing: 0.5px;
 }
 
 .navbar-custom .navbar-nav .nav-link.custom-nav-link,
 .navbar-custom .navbar-nav .nav-link {
-    color: #B7CCC0 !important; 
+    color: #B7CDBF !important;
+    font-size: 14px;
     font-weight: 500;
     transition: color 0.2s ease-in-out;
 }
@@ -61,6 +62,29 @@ body {
     .navbar-custom .navbar-nav .nav-link:focus {
         color: #B7CCC0 !important; /* Tennis Lime */
     }
+
+    .navbar-custom .navbar-nav .nav-link.cs-register-btn,
+    .navbar-custom .navbar-nav .nav-link.cs-signin-btn {
+        background-color: #FFFFFF !important;
+        color: #142F26 !important;
+        border-radius: 8px;
+        padding: 6px 14px;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.25;
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+        .navbar-custom .navbar-nav .nav-link.cs-register-btn:hover,
+        .navbar-custom .navbar-nav .nav-link.cs-register-btn:focus,
+        .navbar-custom .navbar-nav .nav-link.cs-signin-btn:hover,
+        .navbar-custom .navbar-nav .nav-link.cs-signin-btn:focus {
+            background-color: #EAF0E9 !important;
+            color: #142F26 !important;
+        }
 
 .main-content-area {
     background-color: #142D25;
@@ -107,7 +131,7 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 16px; 
+    gap: 16px;
     min-width: 60px;
 }
 
@@ -149,6 +173,7 @@ body {
     background-color: #EAF0E9;
     min-height: 100vh;
 }
+
 .bg-tournaments-card {
     background-color: #EAF0E9 !important;
 }
