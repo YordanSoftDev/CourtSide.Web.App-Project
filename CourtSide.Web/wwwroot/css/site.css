@@ -64,7 +64,8 @@ body {
     }
 
     .navbar-custom .navbar-nav .nav-link.cs-register-btn,
-    .navbar-custom .navbar-nav .nav-link.cs-signin-btn {
+    .navbar-custom .navbar-nav .nav-link.cs-signin-btn,
+    .navbar-custom .navbar-nav .nav-link.cs-logout-btn {
         background-color: #FFFFFF !important;
         color: #142F26 !important;
         border-radius: 8px;
