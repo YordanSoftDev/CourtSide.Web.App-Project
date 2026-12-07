@@ -2,35 +2,70 @@
 
 @{
     ViewData["Title"] = "Player Details";
+
+    var nameParts = (Model.FullName ?? string.Empty)
+        .Split(' ', 2, StringSplitOptions.RemoveEmptyEntries);
+    var firstName = nameParts.Length > 0 ? nameParts[0] : string.Empty;
+    var lastName = nameParts.Length > 1 ? nameParts[1] : string.Empty;
+
+    var rawReturnUrl = ViewData["ReturnUrl"] as string;
+    var closeUrl = Url.IsLocalUrl(rawReturnUrl)
+        ? rawReturnUrl
+        : Url.Action("Index", "Players");
 }
 
 <div class="container py-4">
-    <div class="card bg-dark text-white shadow-lg border-0">
-        <div class="card-header bg-secondary text-dark d-flex justify-content-between align-items-center">
-            <h3 class="mb-0 fw-bold">@Model.FullName</h3>
-            <span class="badge bg-dark text-white fs-6">@Model.Country</span>
-        </div>
-        <div class="card-body">
-            <dl class="row">
-                <dt class="col-sm-3">Age:</dt>
-                <dd class="col-sm-9">@Model.Age</dd>
+    <div class="player-details-modal">
+        <div class="player-details-body">
+            <div class="d-flex justify-content-between align-items-start gap-3">
+                <div>
+                    <div class="player-directory-kicker">PLAYER DIRECTORY</div>
+                    <h1 class="player-details-title">Player Details</h1>
+                    <p class="player-details-subtitle">Personal and tennis information for this player.</p>
+                </div>
 
-                <dt class="col-sm-3">Birthplace:</dt>
-                <dd class="col-sm-9">@Model.Birthplace</dd>
-
-                <dt class="col-sm-3">Height:</dt>
-                <dd class="col-sm-9">@Model.Height</dd>
-
-                <dt class="col-sm-3">Weight:</dt>
-                <dd class="col-sm-9">@Model.Weight</dd>
-            </dl>
-        </div>
-        <div class="card-footer bg-dark border-secondary d-flex justify-content-between">
-            <a asp-action="Index" class="btn btn-outline-light btn-sm">Back to List</a>
-            <div>
-                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-warning btn-sm me-1">Edit</a>
-                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger btn-sm">Delete</a>
+                <a href="@closeUrl" class="player-details-close-btn text-decoration-none" aria-label="Close">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+                    </svg>
+                </a>
             </div>
+
+            <div class="player-summary-banner">
+                <div>
+                    <h2 class="player-summary-name">@Model.FullName</h2>
+                    <p class="player-summary-meta">@Model.Country</p>
+                </div>
+            </div>
+
+            <div class="player-section-heading">Personal information</div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="player-field-label" for="playerFirstName">First name</label>
+                    <div id="playerFirstName" class="player-field-box">@firstName</div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="player-field-label" for="playerLastName">Last name</label>
+                    <div id="playerLastName" class="player-field-box">@lastName</div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="player-field-label" for="playerCountry">Country</label>
+                    <div id="playerCountry" class="player-field-box">@Model.Country</div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="player-field-label" for="playerAge">Age</label>
+                    <div id="playerAge" class="player-field-box">@Model.Age</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="player-details-footer">
+            <a href="@closeUrl" class="btn btn-player-close">Close</a>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-player-edit">Edit profile</a>
         </div>
     </div>
 </div>

@@ -28,7 +28,7 @@
 
         [HttpGet]
         [AllowAnonymous]
-        public async Task<IActionResult> Details(Guid id)
+        public async Task<IActionResult> Details(Guid id, string? returnUrl = null)
         {
             if (id == Guid.Empty)
             {
@@ -42,6 +42,10 @@
             {
                 return this.NotFound();
             }
+
+            this.ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && this.Url.IsLocalUrl(returnUrl)
+              ? returnUrl
+              : null;
 
             return this.View(playerDetails);
         }

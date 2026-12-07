@@ -3,7 +3,7 @@
 
 @{
     ViewData["Title"] = "User Management";
-    var availableRoles = ViewData["ApplicationRoles"] as IEnumerable<string> ?? Enumerable.Empty<string>();
+    var availableRoles = (ViewData["ApplicationRoles"] as IEnumerable<string> ?? Enumerable.Empty<string>()).ToList();
     var users = Model?.ToList() ?? new List<UserManagementEntryViewModel>();
 }
 
@@ -31,12 +31,12 @@
             }
             else
             {
-                <div class="table-responsive">
+                <div>
                     <table class="table table-hover align-middle mb-0">
-                        <thead class="table-light">
+                        <thead class="user-management-header">
                             <tr>
                                 <th class="ps-4">Email</th>
-                                <th>Current Roles</th>
+                                <th>Role(s)</th>
                                 <th>Assign Role</th>
                                 <th class="text-end pe-4">Actions</th>
                             </tr>
@@ -44,39 +44,16 @@
                         <tbody>
                             @foreach (var user in users)
                             {
-                                var unassignedRoles = availableRoles
-                                    .Except(user.Roles ?? Enumerable.Empty<string>(), StringComparer.OrdinalIgnoreCase)
-                                    .ToList();
+                                var userRoles = user.Roles?.ToList() ?? new List<string>();
+                                var defaultSelectedRole = userRoles.FirstOrDefault() ?? availableRoles.FirstOrDefault() ?? string.Empty;
+                                var defaultIsAssigned = userRoles.Contains(defaultSelectedRole, StringComparer.OrdinalIgnoreCase);
 
                                 <tr>
-                                    <td class="ps-4 fw-medium">@user.Email</td>
-                                    <td>
-                                        @if (user.Roles != null && user.Roles.Any())
+                                    <td class="ps-4 user-management-email">@user.Email</td>
+                                    <td class="user-management-role">
+                                        @if (userRoles.Any())
                                         {
-                                            <div class="d-flex flex-wrap gap-1">
-                                                @foreach (var role in user.Roles)
-                                                {
-                                                    <form asp-area="Admin"
-                                                          asp-controller="UserManagement"
-                                                          asp-action="RemoveRole"
-                                                          method="post"
-                                                          class="d-inline">
-                                                        @Html.AntiForgeryToken()
-                                                        <input type="hidden" name="UserId" value="@user.Id" />
-                                                        <input type="hidden" name="RoleName" value="@role" />
-                                                        <span class="badge bg-secondary-subtle text-dark border d-inline-flex align-items-center gap-1 py-2 px-2">
-                                                            <span>@role</span>
-                                                            <button type="submit"
-                                                                    class="btn btn-link p-0 text-danger text-decoration-none ms-1"
-                                                                    title="Remove @role"
-                                                                    aria-label="Remove @role from @user.Email"
-                                                                    onclick="return confirm('Remove role @role from @user.Email?');">
-                                                                &times;
-                                                            </button>
-                                                        </span>
-                                                    </form>
-                                                }
-                                            </div>
+                                            @string.Join(", ", userRoles)
                                         }
                                         else
                                         {
@@ -84,31 +61,72 @@
                                         }
                                     </td>
                                     <td>
-                                        @if (unassignedRoles.Any())
-                                        {
-                                            <form asp-area="Admin"
-                                                  asp-controller="UserManagement"
-                                                  asp-action="AssignRole"
-                                                  method="post"
-                                                  class="d-flex align-items-center gap-2">
-                                                @Html.AntiForgeryToken()
-                                                <input type="hidden" name="UserId" value="@user.Id" />
-                                                <select name="RoleName" class="form-select form-select-sm" style="max-width: 180px;" required>
-                                                    <option value="">Select role...</option>
-                                                    @foreach (var role in unassignedRoles)
+                                        <div class="dropdown role-menu-container">
+                                            <button type="button"
+                                                    class="btn btn-sm btn-assign-role"
+                                                    data-bs-toggle="dropdown"
+                                                    data-bs-auto-close="outside"
+                                                    aria-expanded="false">
+                                                <span>Assign</span>
+                                                <svg class="assign-arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                                    <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                                                </svg>
+                                            </button>
+
+                                            <div class="dropdown-menu role-menu-dropdown">
+                                                <p class="role-menu-title">@user.Email’s role</p>
+
+                                                <div class="role-options-list">
+                                                    @foreach (var role in availableRoles)
                                                     {
-                                                        <option value="@role">@role</option>
+                                                        var isAssigned = userRoles.Contains(role, StringComparer.OrdinalIgnoreCase);
+                                                        var isSelected = string.Equals(role, defaultSelectedRole, StringComparison.OrdinalIgnoreCase);
+
+                                                        <button type="button"
+                                                                class="role-option-item @(isSelected ? "selected" : "")"
+                                                                data-role-name="@role"
+                                                                data-is-assigned="@(isAssigned ? "true" : "false")">
+                                                            <span>@role</span>
+                                                            <i class="bi bi-check2 role-check-icon"></i>
+                                                        </button>
                                                     }
-                                                </select>
-                                                <button type="submit" class="btn btn-sm btn-primary">
-                                                    Assign
-                                                </button>
-                                            </form>
-                                        }
-                                        else
-                                        {
-                                            <span class="text-muted small">All roles assigned</span>
-                                        }
+                                                </div>
+
+                                                <div class="role-menu-divider"></div>
+
+                                                <div class="role-menu-actions">
+                                                    <form asp-area="Admin"
+                                                          asp-controller="UserManagement"
+                                                          asp-action="RemoveRole"
+                                                          method="post"
+                                                          class="flex-fill d-flex">
+                                                        @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="UserId" value="@user.Id" />
+                                                        <input type="hidden" name="RoleName" class="js-selected-role-input" value="@defaultSelectedRole" />
+                                                        <button type="submit"
+                                                                class="btn-remove-role-outline js-remove-role-btn"
+                                                            @(!defaultIsAssigned ? "disabled" : "")>
+                                                            Remove role
+                                                        </button>
+                                                    </form>
+
+                                                    <form asp-area="Admin"
+                                                          asp-controller="UserManagement"
+                                                          asp-action="AssignRole"
+                                                          method="post"
+                                                          class="flex-fill d-flex">
+                                                        @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="UserId" value="@user.Id" />
+                                                        <input type="hidden" name="RoleName" class="js-selected-role-input" value="@defaultSelectedRole" />
+                                                        <button type="submit"
+                                                                class="btn-assign-role-solid js-assign-role-btn"
+                                                            @(defaultIsAssigned || string.IsNullOrEmpty(defaultSelectedRole) ? "disabled" : "")>
+                                                            Assign
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </td>
                                     <td class="text-end pe-4">
                                         <form asp-area="Admin"
@@ -134,3 +152,35 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.role-menu-container').forEach(function(container) {
+                const optionButtons = container.querySelectorAll('.role-option-item');
+                const hiddenInputs = container.querySelectorAll('.js-selected-role-input');
+                const removeBtn = container.querySelector('.js-remove-role-btn');
+                const assignBtn = container.querySelector('.js-assign-role-btn');
+
+                optionButtons.forEach(function(btn) {
+                    btn.addEventListener('click', function() {
+                        optionButtons.forEach(b => b.classList.remove('selected'));
+                        btn.classList.add('selected');
+
+                        const roleName = btn.getAttribute('data-role-name');
+                        const isAssigned = btn.getAttribute('data-is-assigned') === 'true';
+
+                        hiddenInputs.forEach(input => input.value = roleName);
+
+                        if (removeBtn) {
+                            removeBtn.disabled = !isAssigned;
+                        }
+                        if (assignBtn) {
+                            assignBtn.disabled = isAssigned;
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+}

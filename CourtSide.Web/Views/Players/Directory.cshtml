@@ -84,6 +84,8 @@
         !string.IsNullOrWhiteSpace(selectedCountry) ||
         (!string.IsNullOrWhiteSpace(selectedLetter) && !string.Equals(selectedLetter, "All", StringComparison.OrdinalIgnoreCase)) ||
         sortOrder != "az";
+
+    string currentUrl = Context.Request.Path + Context.Request.QueryString;
 }
 
 <style>
@@ -495,7 +497,7 @@
                         id="pdClearSearchBtn"
                         class="pd-search-clear"
                         aria-label="Clear search"
-                        @(string.IsNullOrEmpty(searchTerm) ? "hidden" : null)>
+                    @(string.IsNullOrEmpty(searchTerm) ? "hidden" : null)>
                     <i class="bi bi-x-lg"></i>
                 </button>
             </div>
@@ -605,6 +607,7 @@
                             <a asp-controller="Players"
                                asp-action="Details"
                                asp-route-id="@player.Id"
+                               asp-route-returnUrl="@currentUrl"
                                class="pd-card-link">
                                 <span>View player profile</span>
                                 <i class="bi bi-arrow-right"></i>
@@ -618,7 +621,7 @@
 </section>
 
 <script>
-    (function () {
+    (function() {
         const input = document.getElementById('pdSearchInput');
         const clearBtn = document.getElementById('pdClearSearchBtn');
         const grid = document.getElementById('pdGrid');
@@ -629,7 +632,7 @@
         const alphaButtons = Array.from(document.querySelectorAll('#pdAlphaBar .pd-alpha-btn'));
 
         if (sortSelect && sortSwitchBtn) {
-            sortSwitchBtn.addEventListener('click', function () {
+            sortSwitchBtn.addEventListener('click', function() {
                 sortSelect.value = sortSelect.value === 'za' ? 'az' : 'za';
                 sortSelect.form.submit();
             });
@@ -649,12 +652,20 @@
             countEl.textContent = `${visibleCount} ${noun}`;
         }
 
+        function syncReturnUrls(returnUrl) {
+            document.querySelectorAll('#pdGrid .pd-card-link').forEach(function(link) {
+                const parsedUrl = new URL(link.href, window.location.origin);
+                parsedUrl.searchParams.set('returnUrl', returnUrl);
+                link.href = parsedUrl.pathname + parsedUrl.search;
+            });
+        }
+
         function filterCardsLive() {
             const term = input.value.trim().toLowerCase();
             const activeLetter = getActiveLetter();
             let visible = 0;
 
-            cards.forEach(function (card) {
+            cards.forEach(function(card) {
                 const rawName = (card.getAttribute('data-player-name') || '').trim();
                 const lowerName = rawName.toLowerCase();
                 const firstLetter = rawName.length > 0 ? rawName[0].toUpperCase() : '';
@@ -674,8 +685,8 @@
             }
         }
 
-        alphaButtons.forEach(function (btn) {
-            btn.addEventListener('click', function (e) {
+        alphaButtons.forEach(function(btn) {
+            btn.addEventListener('click', function(e) {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                 e.preventDefault();
 
@@ -684,20 +695,21 @@
                     letterInput.value = chosen;
                 }
 
-                alphaButtons.forEach(function (b) { b.classList.remove('active'); });
+                alphaButtons.forEach(function(b) { b.classList.remove('active'); });
                 btn.classList.add('active');
 
                 const url = new URL(window.location.href);
                 url.searchParams.set('letter', chosen);
                 window.history.replaceState({}, '', url);
 
+                syncReturnUrls(url.pathname + url.search);
                 filterCardsLive();
             });
         });
 
         input.addEventListener('input', filterCardsLive);
 
-        input.addEventListener('keydown', function (e) {
+        input.addEventListener('keydown', function(e) {
             if (e.key === 'Enter') {
                 e.preventDefault();
                 input.form.submit();
@@ -705,7 +717,7 @@
         });
 
         if (clearBtn) {
-            clearBtn.addEventListener('click', function () {
+            clearBtn.addEventListener('click', function() {
                 input.value = '';
                 filterCardsLive();
                 input.form.submit();
@@ -713,5 +725,24 @@
         }
 
         filterCardsLive();
+    })();
+
+    (function() {
+        const scrollKey = 'courtSideScroll:' + window.location.pathname + window.location.search;
+
+        window.addEventListener('beforeunload', function() {
+            sessionStorage.setItem(scrollKey, String(window.scrollY));
+        });
+
+        const savedY = sessionStorage.getItem(scrollKey);
+        if (savedY !== null) {
+            const y = parseInt(savedY, 10);
+            sessionStorage.removeItem(scrollKey);
+            if (!Number.isNaN(y) && y > 0) {
+                requestAnimationFrame(function() {
+                    window.scrollTo({ top: y, behavior: 'instant' });
+                });
+            }
+        }
     })();
 </script>

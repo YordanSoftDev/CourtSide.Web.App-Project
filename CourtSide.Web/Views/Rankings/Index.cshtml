@@ -12,6 +12,8 @@
     var isWta = currentCategory.Equals("WTA", StringComparison.OrdinalIgnoreCase);
     ViewData["Title"] = isWta ? "WTA singles rankings" : "ATP singles rankings";
 
+    var currentUrl = Context.Request.Path + Context.Request.QueryString;
+
     // Grab Top 3 Players dynamically from the model
     var top3Players = Model?.Where(p => p.Rank >= 1 && p.Rank <= 3)
                             .OrderBy(p => p.Rank)
@@ -36,7 +38,9 @@
             <div class="row g-1 p-1 rounded-4 w-100" style="max-width: 380px; background-color: #EAF0E9;">
                 <!-- ATP Button -->
                 <div class="col-6">
-                    <a asp-action="Index" asp-route-category="ATP"
+                    <a asp-controller="Rankings"
+                       asp-action="Index"
+                       asp-route-category="ATP"
                        class="btn w-100 py-1 fw-bold rounded-4 text-decoration-none text-center @(!isWta ? "shadow-sm" : "")"
                        style="background-color: @(!isWta ? "#123F30" : "transparent"); color: @(!isWta ? "#ffffff" : "#718078"); font-size: 0.95rem; border: none;">
                         ATP singles
@@ -44,7 +48,9 @@
                 </div>
                 <!-- WTA Button -->
                 <div class="col-6">
-                    <a asp-action="Index" asp-route-category="WTA"
+                    <a asp-controller="Rankings"
+                       asp-action="Index"
+                       asp-route-category="WTA"
                        class="btn w-100 py-1 fw-bold rounded-4 text-decoration-none text-center @(isWta ? "shadow-sm" : "")"
                        style="background-color: @(isWta ? "#123F30" : "transparent"); color: @(isWta ? "#ffffff" : "#718078"); font-size: 0.95rem; border: none;">
                         WTA singles
@@ -86,9 +92,11 @@
                                     <!-- Left: Name & Details -->
                                     <div class="col-7">
                                         <h3 class="fw-bold fs-5 mb-0 text-truncate" style="letter-spacing: -0.3px;">
-                                            <a asp-action="Details"
+                                            <a asp-controller="Players"
+                                               asp-action="Details"
                                                asp-route-slug="@playerSlug"
                                                asp-route-id="@player.Id"
+                                               asp-route-returnUrl="@currentUrl"
                                                class="text-decoration-none"
                                                style="color: @(isNumberOne ? "#ffffff" : "#142D25");">
                                                 @player.FullName
@@ -153,9 +161,11 @@
 
                             <!-- Player Name -->
                             <td class="fw-semibold px-3" style="color: #212529;">
-                                <a asp-action="Details"
+                                <a asp-controller="Players"
+                                   asp-action="Details"
                                    asp-route-slug="@rowSlug"
                                    asp-route-id="@player.Id"
+                                   asp-route-returnUrl="@currentUrl"
                                    class="text-decoration-none"
                                    style="color: #212529;">
                                     @player.FullName
@@ -184,3 +194,32 @@
 
     </div>
 </div>
+
+<script>
+    (function() {
+        const scrollKey = 'courtSideScroll:' + window.location.pathname + window.location.search;
+
+        function saveScroll() {
+            sessionStorage.setItem(scrollKey, String(window.scrollY));
+        }
+
+        function restoreScroll() {
+            const savedY = sessionStorage.getItem(scrollKey);
+            if (savedY === null) return;
+
+            const y = parseInt(savedY, 10);
+            sessionStorage.removeItem(scrollKey);
+
+            if (!Number.isNaN(y) && y > 0) {
+                requestAnimationFrame(function() {
+                    window.scrollTo({ top: y, behavior: 'instant' });
+                });
+            }
+        }
+
+        window.addEventListener('beforeunload', saveScroll);
+        window.addEventListener('pagehide', saveScroll);
+        window.addEventListener('pageshow', restoreScroll);
+        restoreScroll();
+    })();
+</script>

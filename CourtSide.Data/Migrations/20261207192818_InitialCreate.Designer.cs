@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace CourtSide.Data.Migrations
 {
     [DbContext(typeof(CourtSideDbContext))]
-    [Migration("20261126203421_Initial")]
-    partial class Initial
+    [Migration("20261207192818_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -60,6 +60,11 @@ namespace CourtSide.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("CountryCode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
@@ -76,1170 +81,1365 @@ namespace CourtSide.Data.Migrations
                         new
                         {
                             Id = new Guid("7bb5dc85-2541-0a8b-06fc-3be7deb8094f"),
+                            CountryCode = "AFG",
                             IsDeleted = false,
                             Name = "Afghanistan"
                         },
                         new
                         {
                             Id = new Guid("75e947b9-1db1-1d25-0590-373f18b725b0"),
+                            CountryCode = "ALB",
                             IsDeleted = false,
                             Name = "Albania"
                         },
                         new
                         {
                             Id = new Guid("a071c251-edb4-8085-fcd6-3dc6ecb08dad"),
+                            CountryCode = "ALG",
                             IsDeleted = false,
                             Name = "Algeria"
                         },
                         new
                         {
                             Id = new Guid("7b6e13f1-4041-fc30-0f0c-f9c59ed8cdf4"),
+                            CountryCode = "AND",
                             IsDeleted = false,
                             Name = "Andorra"
                         },
                         new
                         {
                             Id = new Guid("2cade91f-16fb-f944-82a9-843628e94e32"),
+                            CountryCode = "ANG",
                             IsDeleted = false,
                             Name = "Angola"
                         },
                         new
                         {
                             Id = new Guid("a4b706d4-f2b0-d6c1-827e-36163f74cb39"),
+                            CountryCode = "ANT",
                             IsDeleted = false,
                             Name = "Antigua and Barbuda"
                         },
                         new
                         {
                             Id = new Guid("37e511fc-60d5-4a3b-74bd-9b9b007a97fb"),
+                            CountryCode = "ARG",
                             IsDeleted = false,
                             Name = "Argentina"
                         },
                         new
                         {
                             Id = new Guid("63e8301a-102e-9527-651a-fafe14c50951"),
+                            CountryCode = "ARM",
                             IsDeleted = false,
                             Name = "Armenia"
                         },
                         new
                         {
                             Id = new Guid("38cb61dd-3fb5-4481-fa07-bcc7d36f5690"),
+                            CountryCode = "AUS",
                             IsDeleted = false,
                             Name = "Australia"
                         },
                         new
                         {
                             Id = new Guid("aaa12cd3-4b12-d434-874e-d5ee1f99397a"),
+                            CountryCode = "AUT",
                             IsDeleted = false,
                             Name = "Austria"
                         },
                         new
                         {
                             Id = new Guid("822b319e-4b4b-a5c1-b0b1-44025fc1f6c7"),
+                            CountryCode = "AZE",
                             IsDeleted = false,
                             Name = "Azerbaijan"
                         },
                         new
                         {
                             Id = new Guid("4bc477ac-cee6-ec99-602e-47327725bd93"),
+                            CountryCode = "BAH",
                             IsDeleted = false,
                             Name = "Bahamas"
                         },
                         new
                         {
                             Id = new Guid("b344a091-8586-4111-74d9-b8ee079eaa02"),
+                            CountryCode = "BRN",
                             IsDeleted = false,
                             Name = "Bahrain"
                         },
                         new
                         {
                             Id = new Guid("1335982f-2af1-4bd9-856b-4b254b85c23b"),
+                            CountryCode = "BAN",
                             IsDeleted = false,
                             Name = "Bangladesh"
                         },
                         new
                         {
                             Id = new Guid("ebcd6139-e0f8-9c8a-173c-16a54e1d12cf"),
+                            CountryCode = "BAR",
                             IsDeleted = false,
                             Name = "Barbados"
                         },
                         new
                         {
                             Id = new Guid("55df2aa9-83f5-b024-1ec1-5f8a2df9e24b"),
+                            CountryCode = "BLR",
                             IsDeleted = false,
                             Name = "Belarus"
                         },
                         new
                         {
                             Id = new Guid("a07e8fbb-e337-1765-6b98-62fc46244a7a"),
+                            CountryCode = "BEL",
                             IsDeleted = false,
                             Name = "Belgium"
                         },
                         new
                         {
                             Id = new Guid("6e1c0409-a38d-8f5d-07ed-e83fd9839bfc"),
+                            CountryCode = "BIZ",
                             IsDeleted = false,
                             Name = "Belize"
                         },
                         new
                         {
                             Id = new Guid("02df6b28-fd03-7218-5910-8b859caf1e90"),
+                            CountryCode = "BEN",
                             IsDeleted = false,
                             Name = "Benin"
                         },
                         new
                         {
                             Id = new Guid("831e03bc-bdbc-0c48-ab88-8c05bd154435"),
+                            CountryCode = "BHU",
                             IsDeleted = false,
                             Name = "Bhutan"
                         },
                         new
                         {
                             Id = new Guid("699d495d-5f2d-2922-c8ae-049043d4f326"),
+                            CountryCode = "BOL",
                             IsDeleted = false,
                             Name = "Bolivia"
                         },
                         new
                         {
                             Id = new Guid("e9c32735-2cab-4595-25af-8ead9b5ccf77"),
+                            CountryCode = "BIH",
                             IsDeleted = false,
                             Name = "Bosnia and Herzegovina"
                         },
                         new
                         {
                             Id = new Guid("fab102bf-b5f1-1dc9-77c8-88a8f25ec011"),
+                            CountryCode = "BOT",
                             IsDeleted = false,
                             Name = "Botswana"
                         },
                         new
                         {
                             Id = new Guid("4decd5d6-b64c-9f4d-185b-d4443500a732"),
+                            CountryCode = "BRA",
                             IsDeleted = false,
                             Name = "Brazil"
                         },
                         new
                         {
                             Id = new Guid("434d62d9-6339-89ee-0fa2-ba0385c98b47"),
+                            CountryCode = "BRU",
                             IsDeleted = false,
                             Name = "Brunei"
                         },
                         new
                         {
                             Id = new Guid("71304549-dfa2-acec-aa49-2be5657ce2ab"),
+                            CountryCode = "BUL",
                             IsDeleted = false,
                             Name = "Bulgaria"
                         },
                         new
                         {
                             Id = new Guid("7f20a7cc-0aaa-8c85-ee73-b397ed591ef2"),
+                            CountryCode = "BUR",
                             IsDeleted = false,
                             Name = "Burkina Faso"
                         },
                         new
                         {
                             Id = new Guid("bf0fbb61-7cc0-0ea6-d8dc-4985981cbd28"),
+                            CountryCode = "BDI",
                             IsDeleted = false,
                             Name = "Burundi"
                         },
                         new
                         {
                             Id = new Guid("7e0578f9-12b8-f138-186a-f2043065af01"),
+                            CountryCode = "CPV",
                             IsDeleted = false,
                             Name = "Cabo Verde"
                         },
                         new
                         {
                             Id = new Guid("a30fb6a1-48da-8efc-1cfa-c70cf1c30d1d"),
+                            CountryCode = "CAM",
                             IsDeleted = false,
                             Name = "Cambodia"
                         },
                         new
                         {
                             Id = new Guid("f37c8a86-531a-aee7-258c-b49ff571e93f"),
+                            CountryCode = "CMR",
                             IsDeleted = false,
                             Name = "Cameroon"
                         },
                         new
                         {
                             Id = new Guid("8c72bb01-f139-1b8e-d31f-2520d9c63b98"),
+                            CountryCode = "CAN",
                             IsDeleted = false,
                             Name = "Canada"
                         },
                         new
                         {
                             Id = new Guid("b17547c4-388b-c4d0-b04e-0c68f237e2be"),
+                            CountryCode = "CAF",
                             IsDeleted = false,
                             Name = "Central African Republic"
                         },
                         new
                         {
                             Id = new Guid("1a9916b5-bac9-69ae-5196-7a5988152168"),
+                            CountryCode = "CHA",
                             IsDeleted = false,
                             Name = "Chad"
                         },
                         new
                         {
                             Id = new Guid("09678de0-a810-11e4-8792-4914194808ec"),
+                            CountryCode = "CHI",
                             IsDeleted = false,
                             Name = "Chile"
                         },
                         new
                         {
                             Id = new Guid("185127cd-c953-e57d-3c8e-21bc517e67a6"),
+                            CountryCode = "CHN",
                             IsDeleted = false,
                             Name = "China"
                         },
                         new
                         {
                             Id = new Guid("a1d65bf8-02d6-df04-ce84-9b614353f054"),
+                            CountryCode = "COL",
                             IsDeleted = false,
                             Name = "Colombia"
                         },
                         new
                         {
                             Id = new Guid("66ea5e96-896d-65e8-d2c2-30c67de53fed"),
+                            CountryCode = "COM",
                             IsDeleted = false,
                             Name = "Comoros"
                         },
                         new
                         {
                             Id = new Guid("f09b59c7-ff23-1589-0ce5-ba9e9bccbadc"),
+                            CountryCode = "CGO",
                             IsDeleted = false,
                             Name = "Congo (Brazzaville)"
                         },
                         new
                         {
                             Id = new Guid("dfd7c9b0-2e1a-4d30-d08f-a7d46b87e891"),
+                            CountryCode = "CRC",
                             IsDeleted = false,
                             Name = "Costa Rica"
                         },
                         new
                         {
                             Id = new Guid("2ffc56a1-8b48-2058-c5ba-73b476366843"),
+                            CountryCode = "CIV",
                             IsDeleted = false,
                             Name = "Côte d'Ivoire"
                         },
                         new
                         {
                             Id = new Guid("fafe6ec9-732a-44f2-e128-cf590e7bd447"),
+                            CountryCode = "CRO",
                             IsDeleted = false,
                             Name = "Croatia"
                         },
                         new
                         {
                             Id = new Guid("acacea66-2429-4a8a-1ff6-c21ebd65d5ce"),
+                            CountryCode = "CUB",
                             IsDeleted = false,
                             Name = "Cuba"
                         },
                         new
                         {
                             Id = new Guid("2eca314d-8e01-a89b-dc72-9ce4b37901ed"),
+                            CountryCode = "CYP",
                             IsDeleted = false,
                             Name = "Cyprus"
                         },
                         new
                         {
                             Id = new Guid("1265c601-0d79-510b-f5c2-dca5d6db2050"),
+                            CountryCode = "CZE",
                             IsDeleted = false,
                             Name = "Czech Republic"
                         },
                         new
                         {
                             Id = new Guid("6b08eedc-910d-78a4-1686-74bbe3428f53"),
+                            CountryCode = "COD",
                             IsDeleted = false,
                             Name = "Democratic Republic of the Congo"
                         },
                         new
                         {
                             Id = new Guid("aeee815e-f648-88b2-cb54-93e6c9921b10"),
+                            CountryCode = "DEN",
                             IsDeleted = false,
                             Name = "Denmark"
                         },
                         new
                         {
                             Id = new Guid("49b0e9c5-b060-55d4-7164-e4c538850f92"),
+                            CountryCode = "DJI",
                             IsDeleted = false,
                             Name = "Djibouti"
                         },
                         new
                         {
                             Id = new Guid("6165486d-2371-1510-d806-5d17165991c1"),
+                            CountryCode = "DMA",
                             IsDeleted = false,
                             Name = "Dominica"
                         },
                         new
                         {
                             Id = new Guid("5a76cb54-3ce5-28b9-cc2a-3435a71f94b6"),
+                            CountryCode = "DOM",
                             IsDeleted = false,
                             Name = "Dominican Republic"
                         },
                         new
                         {
                             Id = new Guid("3821c37b-f4b1-6cf1-ea0c-2d2d44e25600"),
+                            CountryCode = "ECU",
                             IsDeleted = false,
                             Name = "Ecuador"
                         },
                         new
                         {
                             Id = new Guid("4c948dae-5b45-5037-ba9c-977cceab6750"),
+                            CountryCode = "EGY",
                             IsDeleted = false,
                             Name = "Egypt"
                         },
                         new
                         {
                             Id = new Guid("874f6fde-5b5f-3c5a-4b2c-fa72dca72450"),
+                            CountryCode = "ESA",
                             IsDeleted = false,
                             Name = "El Salvador"
                         },
                         new
                         {
                             Id = new Guid("8509ac11-f3f9-c65f-538d-466aafce2e26"),
+                            CountryCode = "GEQ",
                             IsDeleted = false,
                             Name = "Equatorial Guinea"
                         },
                         new
                         {
                             Id = new Guid("0401f956-fea7-4ed0-18bf-33d642094729"),
+                            CountryCode = "ERI",
                             IsDeleted = false,
                             Name = "Eritrea"
                         },
                         new
                         {
                             Id = new Guid("793d6e08-4b5c-1895-d2cf-b3308e19d18e"),
+                            CountryCode = "EST",
                             IsDeleted = false,
                             Name = "Estonia"
                         },
                         new
                         {
                             Id = new Guid("556da8cb-da33-7a7d-d668-fa6ab0aeff6f"),
+                            CountryCode = "SWZ",
                             IsDeleted = false,
                             Name = "Eswatini"
                         },
                         new
                         {
                             Id = new Guid("4050e978-8fd3-368f-aca1-4248e366b6b3"),
+                            CountryCode = "ETH",
                             IsDeleted = false,
                             Name = "Ethiopia"
                         },
                         new
                         {
                             Id = new Guid("97515b37-c2fa-6b91-b3b4-df07b815bdc0"),
+                            CountryCode = "FIJ",
                             IsDeleted = false,
                             Name = "Fiji"
                         },
                         new
                         {
                             Id = new Guid("c4eb5bb0-97a8-b3c1-14bf-02dba2fb1893"),
+                            CountryCode = "FIN",
                             IsDeleted = false,
                             Name = "Finland"
                         },
                         new
                         {
                             Id = new Guid("133ed024-88c6-251c-6207-e2469cd1b5b9"),
+                            CountryCode = "FRA",
                             IsDeleted = false,
                             Name = "France"
                         },
                         new
                         {
                             Id = new Guid("7750521e-3be7-187f-df2d-e49ef7e9f275"),
+                            CountryCode = "GAB",
                             IsDeleted = false,
                             Name = "Gabon"
                         },
                         new
                         {
                             Id = new Guid("d5ff4132-0bb3-897e-5d6c-2a327e79afcf"),
+                            CountryCode = "GAM",
                             IsDeleted = false,
                             Name = "Gambia"
                         },
                         new
                         {
                             Id = new Guid("4a392f39-ce99-6c69-5984-6d018b8c0150"),
+                            CountryCode = "GEO",
                             IsDeleted = false,
                             Name = "Georgia"
                         },
                         new
                         {
                             Id = new Guid("5f096f4b-8929-65de-fd36-db7558756437"),
+                            CountryCode = "GER",
                             IsDeleted = false,
                             Name = "Germany"
                         },
                         new
                         {
                             Id = new Guid("034b0186-da17-fa28-0816-c47b7766fba0"),
+                            CountryCode = "GHA",
                             IsDeleted = false,
                             Name = "Ghana"
                         },
                         new
                         {
                             Id = new Guid("ad04f235-a5b4-84ef-fea5-0c81750d6db8"),
+                            CountryCode = "GRE",
                             IsDeleted = false,
                             Name = "Greece"
                         },
                         new
                         {
                             Id = new Guid("f99aba81-e494-8111-59b1-b8149a9094bd"),
+                            CountryCode = "GRN",
                             IsDeleted = false,
                             Name = "Grenada"
                         },
                         new
                         {
                             Id = new Guid("e898f629-48c8-5ba8-89ac-8079b4814377"),
+                            CountryCode = "GUA",
                             IsDeleted = false,
                             Name = "Guatemala"
                         },
                         new
                         {
                             Id = new Guid("67282f7d-7a53-e707-ebe7-8448cb23d1d3"),
+                            CountryCode = "GUI",
                             IsDeleted = false,
                             Name = "Guinea"
                         },
                         new
                         {
                             Id = new Guid("81549952-2be2-313f-9117-f276a18ecbcc"),
+                            CountryCode = "GBS",
                             IsDeleted = false,
                             Name = "Guinea-Bissau"
                         },
                         new
                         {
                             Id = new Guid("52eb80a6-ca53-b044-5291-dd534aafcb5e"),
+                            CountryCode = "GUY",
                             IsDeleted = false,
                             Name = "Guyana"
                         },
                         new
                         {
                             Id = new Guid("8179a68f-5711-7b1d-e014-89084ebbb6f3"),
+                            CountryCode = "HAI",
                             IsDeleted = false,
                             Name = "Haiti"
                         },
                         new
                         {
                             Id = new Guid("5d9503e5-da9b-1b6f-af16-394b2310e4e4"),
+                            CountryCode = "VAT",
                             IsDeleted = false,
                             Name = "Holy See"
                         },
                         new
                         {
                             Id = new Guid("ff1a7a06-47dd-96e8-c309-0024bacaea03"),
+                            CountryCode = "HON",
                             IsDeleted = false,
                             Name = "Honduras"
                         },
                         new
                         {
                             Id = new Guid("d3ff130b-5386-50ad-568a-09890b9fa9b9"),
+                            CountryCode = "HUN",
                             IsDeleted = false,
                             Name = "Hungary"
                         },
                         new
                         {
                             Id = new Guid("93055199-47cf-3e0a-2bd8-c126ece743bd"),
+                            CountryCode = "ISL",
                             IsDeleted = false,
                             Name = "Iceland"
                         },
                         new
                         {
                             Id = new Guid("72a8812b-e88c-c3b6-53c2-41dfc273ee55"),
+                            CountryCode = "IND",
                             IsDeleted = false,
                             Name = "India"
                         },
                         new
                         {
                             Id = new Guid("53fa4969-ca32-0bd3-303b-a9db2ac86f1c"),
+                            CountryCode = "INA",
                             IsDeleted = false,
                             Name = "Indonesia"
                         },
                         new
                         {
                             Id = new Guid("75324c44-0aa6-2886-23fc-b5b13c330752"),
+                            CountryCode = "IRI",
                             IsDeleted = false,
                             Name = "Iran"
                         },
                         new
                         {
                             Id = new Guid("fc0b2577-3c07-68f2-5ad4-e22a59816df4"),
+                            CountryCode = "IRQ",
                             IsDeleted = false,
                             Name = "Iraq"
                         },
                         new
                         {
                             Id = new Guid("8d4a5241-680c-c361-7e7e-0078f4804705"),
+                            CountryCode = "IRL",
                             IsDeleted = false,
                             Name = "Ireland"
                         },
                         new
                         {
                             Id = new Guid("1f7fdc55-7cab-9257-e3a2-237f741da4b4"),
+                            CountryCode = "ISR",
                             IsDeleted = false,
                             Name = "Israel"
                         },
                         new
                         {
                             Id = new Guid("5d5e3c89-2beb-f2bd-7773-ce812f45bebe"),
+                            CountryCode = "ITA",
                             IsDeleted = false,
                             Name = "Italy"
                         },
                         new
                         {
                             Id = new Guid("ce3470d1-42f0-ce8c-0137-c272d95ad33e"),
+                            CountryCode = "JAM",
                             IsDeleted = false,
                             Name = "Jamaica"
                         },
                         new
                         {
                             Id = new Guid("f10c1873-805a-8efd-4570-4e3acd4bb54a"),
+                            CountryCode = "JPN",
                             IsDeleted = false,
                             Name = "Japan"
                         },
                         new
                         {
                             Id = new Guid("62ea4034-bfd0-6f91-38a6-1cb072981e99"),
+                            CountryCode = "JOR",
                             IsDeleted = false,
                             Name = "Jordan"
                         },
                         new
                         {
                             Id = new Guid("71dd9f8e-0ac6-8873-e309-4710e48eeaef"),
+                            CountryCode = "KAZ",
                             IsDeleted = false,
                             Name = "Kazakhstan"
                         },
                         new
                         {
                             Id = new Guid("39eeac90-06ea-1fbd-0f45-1dfb5027d658"),
+                            CountryCode = "KEN",
                             IsDeleted = false,
                             Name = "Kenya"
                         },
                         new
                         {
                             Id = new Guid("bcd8f34e-cf9e-0e27-2634-f9fd7641e75d"),
+                            CountryCode = "KIR",
                             IsDeleted = false,
                             Name = "Kiribati"
                         },
                         new
                         {
                             Id = new Guid("1384d758-5c6b-a7ca-7500-098a5121ecf4"),
+                            CountryCode = "KUW",
                             IsDeleted = false,
                             Name = "Kuwait"
                         },
                         new
                         {
                             Id = new Guid("afaf367c-a6f8-8062-58ce-a267ea019eb0"),
+                            CountryCode = "KGZ",
                             IsDeleted = false,
                             Name = "Kyrgyzstan"
                         },
                         new
                         {
                             Id = new Guid("0632e4f3-f45f-1685-c723-b5debab46ad7"),
+                            CountryCode = "LAO",
                             IsDeleted = false,
                             Name = "Laos"
                         },
                         new
                         {
                             Id = new Guid("bc9618b2-5e31-be53-774d-31d580708859"),
+                            CountryCode = "LAT",
                             IsDeleted = false,
                             Name = "Latvia"
                         },
                         new
                         {
                             Id = new Guid("494bd034-9519-44a4-05af-41eadce5dc4b"),
+                            CountryCode = "LBN",
                             IsDeleted = false,
                             Name = "Lebanon"
                         },
                         new
                         {
                             Id = new Guid("b9168f16-9d17-a908-28f8-727ccafbf3ad"),
+                            CountryCode = "LES",
                             IsDeleted = false,
                             Name = "Lesotho"
                         },
                         new
                         {
                             Id = new Guid("2b615fa4-84c2-8bfb-8031-502bf5f022c9"),
+                            CountryCode = "LBR",
                             IsDeleted = false,
                             Name = "Liberia"
                         },
                         new
                         {
                             Id = new Guid("99e87dfb-f2ea-12dc-0b5b-ccc99712a908"),
+                            CountryCode = "LBA",
                             IsDeleted = false,
                             Name = "Libya"
                         },
                         new
                         {
                             Id = new Guid("b7e3cb8a-6042-6b4c-e78f-23e9abfeff50"),
+                            CountryCode = "LIE",
                             IsDeleted = false,
                             Name = "Liechtenstein"
                         },
                         new
                         {
                             Id = new Guid("67aaa934-331b-91ed-5fa4-12e9a6e71580"),
+                            CountryCode = "LTU",
                             IsDeleted = false,
                             Name = "Lithuania"
                         },
                         new
                         {
                             Id = new Guid("994884f9-51f3-591d-be60-502cc7abef2c"),
+                            CountryCode = "LUX",
                             IsDeleted = false,
                             Name = "Luxembourg"
                         },
                         new
                         {
                             Id = new Guid("e79c95e9-66f7-7cb1-2d14-8ddfeaab185e"),
+                            CountryCode = "MAD",
                             IsDeleted = false,
                             Name = "Madagascar"
                         },
                         new
                         {
                             Id = new Guid("8c0d9600-f3cb-6701-02c1-f7d3e2e33751"),
+                            CountryCode = "MAW",
                             IsDeleted = false,
                             Name = "Malawi"
                         },
                         new
                         {
                             Id = new Guid("719c2faf-0605-0d8a-be2c-2ed2512b702d"),
+                            CountryCode = "MAS",
                             IsDeleted = false,
                             Name = "Malaysia"
                         },
                         new
                         {
                             Id = new Guid("6bceeccd-1374-fd7f-d91c-e60a093e07b6"),
+                            CountryCode = "MDV",
                             IsDeleted = false,
                             Name = "Maldives"
                         },
                         new
                         {
                             Id = new Guid("02cd4e92-696f-f50f-440d-ae6fa114a8ec"),
+                            CountryCode = "MLI",
                             IsDeleted = false,
                             Name = "Mali"
                         },
                         new
                         {
                             Id = new Guid("97c3ccff-1cca-e766-97c4-b7e8e7f9f1c6"),
+                            CountryCode = "MLT",
                             IsDeleted = false,
                             Name = "Malta"
                         },
                         new
                         {
                             Id = new Guid("d72a2a0d-83b6-d441-c40e-e82e8d57b836"),
+                            CountryCode = "MHL",
                             IsDeleted = false,
                             Name = "Marshall Islands"
                         },
                         new
                         {
                             Id = new Guid("772b17c4-210d-90dc-1635-aae9eb34f502"),
+                            CountryCode = "MTN",
                             IsDeleted = false,
                             Name = "Mauritania"
                         },
                         new
                         {
                             Id = new Guid("caf7e0b6-cb80-d36a-ef40-08edad595cba"),
+                            CountryCode = "MRI",
                             IsDeleted = false,
                             Name = "Mauritius"
                         },
                         new
                         {
                             Id = new Guid("a9652dc0-ac92-433b-dd92-d6598149823b"),
+                            CountryCode = "MEX",
                             IsDeleted = false,
                             Name = "Mexico"
                         },
                         new
                         {
                             Id = new Guid("2910aa10-3829-16a5-cd30-d6eef830df08"),
+                            CountryCode = "FSM",
                             IsDeleted = false,
                             Name = "Micronesia"
                         },
                         new
                         {
                             Id = new Guid("dd30551f-0c7e-6316-c248-eef7d50ba4d7"),
+                            CountryCode = "MDA",
                             IsDeleted = false,
                             Name = "Moldova"
                         },
                         new
                         {
                             Id = new Guid("717a1e86-e443-a658-a307-a399e8988dfe"),
+                            CountryCode = "MON",
                             IsDeleted = false,
                             Name = "Monaco"
                         },
                         new
                         {
                             Id = new Guid("ab149043-0197-42f8-21fc-8d82d569650f"),
+                            CountryCode = "MGL",
                             IsDeleted = false,
                             Name = "Mongolia"
                         },
                         new
                         {
                             Id = new Guid("d8b5b059-d695-e610-ed34-8f73116b6a19"),
+                            CountryCode = "MNE",
                             IsDeleted = false,
                             Name = "Montenegro"
                         },
                         new
                         {
                             Id = new Guid("df9949c3-ebf0-1960-9031-a61ed220417b"),
+                            CountryCode = "MAR",
                             IsDeleted = false,
                             Name = "Morocco"
                         },
                         new
                         {
                             Id = new Guid("35898a8e-1f4e-9909-16e4-f19eeb20f6af"),
+                            CountryCode = "MOZ",
                             IsDeleted = false,
                             Name = "Mozambique"
                         },
                         new
                         {
                             Id = new Guid("7ef8ac46-0670-9893-1b52-a6d2ecf85a62"),
+                            CountryCode = "MYA",
                             IsDeleted = false,
                             Name = "Myanmar (Burma)"
                         },
                         new
                         {
                             Id = new Guid("adb0fd75-1c43-25c7-ef84-1949b9a27392"),
+                            CountryCode = "NAM",
                             IsDeleted = false,
                             Name = "Namibia"
                         },
                         new
                         {
                             Id = new Guid("52fff4c8-4a02-8cff-0161-900bc34e7cc6"),
+                            CountryCode = "NRU",
                             IsDeleted = false,
                             Name = "Nauru"
                         },
                         new
                         {
                             Id = new Guid("31065125-4a0a-8226-7ef4-373d232909bb"),
+                            CountryCode = "NEP",
                             IsDeleted = false,
                             Name = "Nepal"
                         },
                         new
                         {
                             Id = new Guid("89fa8d38-0138-e506-b39d-9c30a8a73146"),
+                            CountryCode = "NED",
                             IsDeleted = false,
                             Name = "Netherlands"
                         },
                         new
                         {
                             Id = new Guid("cf861546-ceeb-93d7-905f-c081eed2dd91"),
+                            CountryCode = "NZL",
                             IsDeleted = false,
                             Name = "New Zealand"
                         },
                         new
                         {
                             Id = new Guid("58d2cb88-d692-5b52-0c35-7cd3bb67819b"),
+                            CountryCode = "NCA",
                             IsDeleted = false,
                             Name = "Nicaragua"
                         },
                         new
                         {
                             Id = new Guid("3b497f86-4e54-0171-a87b-29f3324f5bdf"),
+                            CountryCode = "NIG",
                             IsDeleted = false,
                             Name = "Niger"
                         },
                         new
                         {
                             Id = new Guid("701743a7-417e-25c2-a18a-42cfa7f82daf"),
+                            CountryCode = "NGR",
                             IsDeleted = false,
                             Name = "Nigeria"
                         },
                         new
                         {
                             Id = new Guid("3d0073dc-3b6a-2d44-2e74-7df2aa676d9d"),
+                            CountryCode = "PRK",
                             IsDeleted = false,
                             Name = "North Korea"
                         },
                         new
                         {
                             Id = new Guid("89eef427-e7b0-1434-1c39-ad90877fdd4a"),
+                            CountryCode = "MKD",
                             IsDeleted = false,
                             Name = "North Macedonia"
                         },
                         new
                         {
                             Id = new Guid("3354ec5b-2e6c-f880-75fd-d27587980c58"),
+                            CountryCode = "NOR",
                             IsDeleted = false,
                             Name = "Norway"
                         },
                         new
                         {
                             Id = new Guid("50d77856-509b-5356-b628-39b9524c8e86"),
+                            CountryCode = "OMA",
                             IsDeleted = false,
                             Name = "Oman"
                         },
                         new
                         {
                             Id = new Guid("8742629d-e1ea-1c3d-5d35-d2886a2978a6"),
+                            CountryCode = "PAK",
                             IsDeleted = false,
                             Name = "Pakistan"
                         },
                         new
                         {
                             Id = new Guid("f53ac03d-f424-20e0-d3ac-50592c435647"),
+                            CountryCode = "PLW",
                             IsDeleted = false,
                             Name = "Palau"
                         },
                         new
                         {
                             Id = new Guid("83d3faf7-290a-0aa5-ab53-002c56c7fa43"),
+                            CountryCode = "PLE",
                             IsDeleted = false,
                             Name = "Palestine State"
                         },
                         new
                         {
                             Id = new Guid("2a933e76-a10e-0e19-a673-9c8ec0fc3e6b"),
+                            CountryCode = "PAN",
                             IsDeleted = false,
                             Name = "Panama"
                         },
                         new
                         {
                             Id = new Guid("3d1ce2f9-ba43-9525-4b48-afcd896bb7a4"),
+                            CountryCode = "PNG",
                             IsDeleted = false,
                             Name = "Papua New Guinea"
                         },
                         new
                         {
                             Id = new Guid("4ecc0b9c-72b3-0ac4-6334-9d63e698bf08"),
+                            CountryCode = "PAR",
                             IsDeleted = false,
                             Name = "Paraguay"
                         },
                         new
                         {
                             Id = new Guid("8e87e6e7-b38d-7ed7-2b47-fab7d15b0bef"),
+                            CountryCode = "PER",
                             IsDeleted = false,
                             Name = "Peru"
                         },
                         new
                         {
                             Id = new Guid("b011104c-0e25-9420-322f-40eed30b96d5"),
+                            CountryCode = "PHI",
                             IsDeleted = false,
                             Name = "Philippines"
                         },
                         new
                         {
                             Id = new Guid("ac05715a-891e-88df-93cf-93012a398933"),
+                            CountryCode = "POL",
                             IsDeleted = false,
                             Name = "Poland"
                         },
                         new
                         {
                             Id = new Guid("aeb3e1f0-0cc4-8dcd-db4d-626e1da8d798"),
+                            CountryCode = "POR",
                             IsDeleted = false,
                             Name = "Portugal"
                         },
                         new
                         {
                             Id = new Guid("ba6dff51-56d1-3943-e5c9-0985e561a870"),
+                            CountryCode = "QAT",
                             IsDeleted = false,
                             Name = "Qatar"
                         },
                         new
                         {
                             Id = new Guid("a5a94fd0-3af9-a186-fbde-1ba8c50f141c"),
+                            CountryCode = "ROU",
                             IsDeleted = false,
                             Name = "Romania"
                         },
                         new
                         {
                             Id = new Guid("7cd806df-4622-802c-1e6f-5ebbbd58762d"),
+                            CountryCode = "RUS",
                             IsDeleted = false,
                             Name = "Russia"
                         },
                         new
                         {
                             Id = new Guid("35c84cb1-05db-6c27-1195-046233e13be5"),
+                            CountryCode = "RWA",
                             IsDeleted = false,
                             Name = "Rwanda"
                         },
                         new
                         {
                             Id = new Guid("96ae7aa1-92fa-1163-7479-1fb2727ee71c"),
+                            CountryCode = "SKN",
                             IsDeleted = false,
                             Name = "Saint Kitts and Nevis"
                         },
                         new
                         {
                             Id = new Guid("da8012e8-6afc-9ec5-9067-3792c8f835c0"),
+                            CountryCode = "LCA",
                             IsDeleted = false,
                             Name = "Saint Lucia"
                         },
                         new
                         {
                             Id = new Guid("0411d57e-64c2-95ce-1b39-ae218af18ee1"),
+                            CountryCode = "VIN",
                             IsDeleted = false,
                             Name = "Saint Vincent and the Grenadines"
                         },
                         new
                         {
                             Id = new Guid("e18409f3-13cd-03c8-d2ab-5b4a30b93ad8"),
+                            CountryCode = "SAM",
                             IsDeleted = false,
                             Name = "Samoa"
                         },
                         new
                         {
                             Id = new Guid("6de17520-fdb8-b123-69e6-bf17f4613dde"),
+                            CountryCode = "SMR",
                             IsDeleted = false,
                             Name = "San Marino"
                         },
                         new
                         {
                             Id = new Guid("8b714b91-782f-d2d8-12ea-b047ab58ed4e"),
+                            CountryCode = "STP",
                             IsDeleted = false,
                             Name = "Sao Tome and Principe"
                         },
                         new
                         {
                             Id = new Guid("04ede756-d514-696e-2456-039c4837c19a"),
+                            CountryCode = "KSA",
                             IsDeleted = false,
                             Name = "Saudi Arabia"
                         },
                         new
                         {
                             Id = new Guid("5742bbcf-4458-5b41-346c-a0aceb814e8e"),
+                            CountryCode = "SEN",
                             IsDeleted = false,
                             Name = "Senegal"
                         },
                         new
                         {
                             Id = new Guid("b98c2b1b-82d0-15d4-3ec1-5adac5f856e3"),
+                            CountryCode = "SRB",
                             IsDeleted = false,
                             Name = "Serbia"
                         },
                         new
                         {
                             Id = new Guid("2a8a5ae7-2982-bc62-86fb-772d5d215cea"),
+                            CountryCode = "SEY",
                             IsDeleted = false,
                             Name = "Seychelles"
                         },
                         new
                         {
                             Id = new Guid("e7a30774-eb95-2f4f-9ee7-dfe166205c6a"),
+                            CountryCode = "SLE",
                             IsDeleted = false,
                             Name = "Sierra Leone"
                         },
                         new
                         {
                             Id = new Guid("e14ff148-8ede-1b4a-8ffc-c618d8a0d837"),
+                            CountryCode = "SGP",
                             IsDeleted = false,
                             Name = "Singapore"
                         },
                         new
                         {
                             Id = new Guid("3303b1e1-a815-51fb-de5e-44ca510e189c"),
+                            CountryCode = "SVK",
                             IsDeleted = false,
                             Name = "Slovakia"
                         },
                         new
                         {
                             Id = new Guid("96aed746-f45c-05ca-f53c-19abaef7b281"),
+                            CountryCode = "SLO",
                             IsDeleted = false,
                             Name = "Slovenia"
                         },
                         new
                         {
                             Id = new Guid("83410ea0-5e0a-76b5-0e4a-bdba5e182585"),
+                            CountryCode = "SOL",
                             IsDeleted = false,
                             Name = "Solomon Islands"
                         },
                         new
                         {
                             Id = new Guid("2c6571f7-3e09-9af1-18f1-007fc6a09ba1"),
+                            CountryCode = "SOM",
                             IsDeleted = false,
                             Name = "Somalia"
                         },
                         new
                         {
                             Id = new Guid("ec81362f-cda4-033b-ab0b-e27d95a3903f"),
+                            CountryCode = "RSA",
                             IsDeleted = false,
                             Name = "South Africa"
                         },
                         new
                         {
                             Id = new Guid("85030daa-b187-20ac-4b97-81ba33adc5bf"),
+                            CountryCode = "KOR",
                             IsDeleted = false,
                             Name = "South Korea"
                         },
                         new
                         {
                             Id = new Guid("2f775571-d309-3996-349c-9e8b256f89e5"),
+                            CountryCode = "SSD",
                             IsDeleted = false,
                             Name = "South Sudan"
                         },
                         new
                         {
                             Id = new Guid("6cd49520-ad18-21af-4b07-3b15a7626b1d"),
+                            CountryCode = "ESP",
                             IsDeleted = false,
                             Name = "Spain"
                         },
                         new
                         {
                             Id = new Guid("fc398a93-e156-321d-7e2f-0171692a70bb"),
+                            CountryCode = "SRI",
                             IsDeleted = false,
                             Name = "Sri Lanka"
                         },
                         new
                         {
                             Id = new Guid("6ccc4ce4-a354-3827-6ac4-81d0d122edf1"),
+                            CountryCode = "SUD",
                             IsDeleted = false,
                             Name = "Sudan"
                         },
                         new
                         {
                             Id = new Guid("708d839c-0311-0f27-23a6-f9b22cf9008e"),
+                            CountryCode = "SUR",
                             IsDeleted = false,
                             Name = "Suriname"
                         },
                         new
                         {
                             Id = new Guid("437fc064-51ca-048f-27d3-895df2f365ba"),
+                            CountryCode = "SWE",
                             IsDeleted = false,
                             Name = "Sweden"
                         },
                         new
                         {
                             Id = new Guid("b17223a3-ff40-8c56-3136-e4c95b187f48"),
+                            CountryCode = "SUI",
                             IsDeleted = false,
                             Name = "Switzerland"
                         },
                         new
                         {
                             Id = new Guid("7ac27870-70b7-f619-6b7d-fe3fce0119ab"),
+                            CountryCode = "SYR",
                             IsDeleted = false,
                             Name = "Syria"
                         },
                         new
                         {
                             Id = new Guid("ce9470a0-8342-648d-cc6f-78d2fcdb58c9"),
+                            CountryCode = "TJK",
                             IsDeleted = false,
                             Name = "Tajikistan"
                         },
                         new
                         {
                             Id = new Guid("e6bfe824-d7f7-f321-3c8f-99b823479846"),
+                            CountryCode = "TAN",
                             IsDeleted = false,
                             Name = "Tanzania"
                         },
                         new
                         {
                             Id = new Guid("ee0d57c9-f60c-b24e-1be2-a76aa645bc22"),
+                            CountryCode = "THA",
                             IsDeleted = false,
                             Name = "Thailand"
                         },
                         new
                         {
                             Id = new Guid("063b7b24-142f-988a-d408-cedbf3739f9b"),
+                            CountryCode = "TLS",
                             IsDeleted = false,
                             Name = "Timor-Leste"
                         },
                         new
                         {
                             Id = new Guid("e5ede489-8b0a-518b-b299-342d9fd2eb28"),
+                            CountryCode = "TOG",
                             IsDeleted = false,
                             Name = "Togo"
                         },
                         new
                         {
                             Id = new Guid("8766a659-d8b0-fef0-83d0-7915341a771d"),
+                            CountryCode = "TGA",
                             IsDeleted = false,
                             Name = "Tonga"
                         },
                         new
                         {
-                            Id = new Guid("4ddf884a-e7a4-ba46-31a9-fa1c7b44500c"),
+                            Id = new Guid("fc7266ec-8d99-a9ba-ae48-a9d214558e75"),
+                            CountryCode = "TTO",
                             IsDeleted = false,
                             Name = "Trinidad and Tobago"
                         },
                         new
                         {
                             Id = new Guid("e582efa0-f448-9b8e-81ec-140e0759401b"),
+                            CountryCode = "TUN",
                             IsDeleted = false,
                             Name = "Tunisia"
                         },
                         new
                         {
                             Id = new Guid("030a4b3c-9650-a761-143c-b5d512416450"),
+                            CountryCode = "TUR",
                             IsDeleted = false,
                             Name = "Turkey"
                         },
                         new
                         {
                             Id = new Guid("324f36ac-a157-0376-cabf-749cb21f8da4"),
+                            CountryCode = "TKM",
                             IsDeleted = false,
                             Name = "Turkmenistan"
                         },
                         new
                         {
                             Id = new Guid("3b96c728-d343-f8d6-fda5-fc05c21618a7"),
+                            CountryCode = "TUV",
                             IsDeleted = false,
                             Name = "Tuvalu"
                         },
                         new
                         {
                             Id = new Guid("d0972e9a-d72a-78dd-13b8-7b1f37891963"),
+                            CountryCode = "UGA",
                             IsDeleted = false,
                             Name = "Uganda"
                         },
                         new
                         {
                             Id = new Guid("abcfdd20-fa0d-06da-8097-d34273efc7b3"),
+                            CountryCode = "UKR",
                             IsDeleted = false,
                             Name = "Ukraine"
                         },
                         new
                         {
                             Id = new Guid("d9d45239-54ae-585f-d8a9-65188bbd7fe2"),
+                            CountryCode = "UAE",
                             IsDeleted = false,
                             Name = "United Arab Emirates"
                         },
                         new
                         {
                             Id = new Guid("e20b2069-d8fe-ec08-f16e-dc2fae4e6b20"),
+                            CountryCode = "GBR",
                             IsDeleted = false,
                             Name = "United Kingdom"
                         },
                         new
                         {
                             Id = new Guid("e5948bc3-6513-2bab-7f42-e6ce69e45199"),
+                            CountryCode = "USA",
                             IsDeleted = false,
                             Name = "United States of America"
                         },
                         new
                         {
                             Id = new Guid("4c4eec64-a1d4-3de1-2177-139fdc6e755b"),
+                            CountryCode = "URU",
                             IsDeleted = false,
                             Name = "Uruguay"
                         },
                         new
                         {
                             Id = new Guid("6e20db1b-a1ea-86e5-8ed2-59eb01b8f091"),
+                            CountryCode = "UZB",
                             IsDeleted = false,
                             Name = "Uzbekistan"
                         },
                         new
                         {
                             Id = new Guid("3321bad3-eec7-c712-6875-64f821ea4f46"),
+                            CountryCode = "VAN",
                             IsDeleted = false,
                             Name = "Vanuatu"
                         },
                         new
                         {
                             Id = new Guid("e4f6c47a-df7f-3784-3885-86f86b36c656"),
+                            CountryCode = "VEN",
                             IsDeleted = false,
                             Name = "Venezuela"
                         },
                         new
                         {
                             Id = new Guid("628eeefb-2a3b-3132-2e0e-d39460edff05"),
+                            CountryCode = "VIE",
                             IsDeleted = false,
                             Name = "Vietnam"
                         },
                         new
                         {
                             Id = new Guid("72a09b33-a328-a5a7-ca35-5bad85778db8"),
+                            CountryCode = "YEM",
                             IsDeleted = false,
                             Name = "Yemen"
                         },
                         new
                         {
                             Id = new Guid("35543cc1-56e7-9fa1-ba20-73e9cd5bec7c"),
+                            CountryCode = "ZAM",
                             IsDeleted = false,
                             Name = "Zambia"
                         },
                         new
                         {
                             Id = new Guid("f04d4af9-891d-81e4-842e-950d11d8a76f"),
+                            CountryCode = "ZIM",
                             IsDeleted = false,
                             Name = "Zimbabwe"
                         });
@@ -1683,7 +1883,7 @@ namespace CourtSide.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int?>("CourtEnvironment")
+                    b.Property<int>("CourtEnvironment")
                         .HasMaxLength(20)
                         .HasColumnType("int");
 
@@ -1697,6 +1897,9 @@ namespace CourtSide.Data.Migrations
 
                     b.Property<DateTime>("DateTime")
                         .HasColumnType("datetime2");
+
+                    b.Property<int>("Discipline")
+                        .HasColumnType("int");
 
                     b.Property<Guid>("FirstPlayerId")
                         .HasColumnType("uniqueidentifier");
@@ -1754,6 +1957,7 @@ namespace CourtSide.Data.Migrations
                             CourtId = new Guid("b7be96c3-7e27-ce5b-6d97-92889955b269"),
                             CourtSurface = "Hard",
                             DateTime = new DateTime(2026, 10, 15, 13, 30, 0, 0, DateTimeKind.Utc),
+                            Discipline = 0,
                             FirstPlayerId = new Guid("bde04240-cf13-cf6c-9e42-9a003582c2a0"),
                             IsDeleted = false,
                             MatchRound = "Quarterfinal",
@@ -1771,6 +1975,7 @@ namespace CourtSide.Data.Migrations
                             CourtId = new Guid("b7be96c3-7e27-ce5b-6d97-92889955b269"),
                             CourtSurface = "Hard",
                             DateTime = new DateTime(2026, 10, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            Discipline = 0,
                             FirstPlayerId = new Guid("8bc2cede-72c8-75bc-fa6b-2f2d77c9efdb"),
                             IsDeleted = false,
                             MatchRound = "Quarterfinal",
@@ -1788,6 +1993,7 @@ namespace CourtSide.Data.Migrations
                             CourtId = new Guid("b7be96c3-7e27-ce5b-6d97-92889955b269"),
                             CourtSurface = "Hard",
                             DateTime = new DateTime(2026, 10, 16, 13, 0, 0, 0, DateTimeKind.Utc),
+                            Discipline = 0,
                             FirstPlayerId = new Guid("532828a9-f83f-e29d-f49e-f56fd46deeb9"),
                             IsDeleted = false,
                             MatchRound = "Quarterfinal",
@@ -1805,6 +2011,7 @@ namespace CourtSide.Data.Migrations
                             CourtId = new Guid("b7be96c3-7e27-ce5b-6d97-92889955b269"),
                             CourtSurface = "Hard",
                             DateTime = new DateTime(2026, 10, 16, 11, 0, 0, 0, DateTimeKind.Utc),
+                            Discipline = 0,
                             FirstPlayerId = new Guid("fed4e693-8dce-1d71-7c9f-c62dd88b9516"),
                             IsDeleted = false,
                             MatchRound = "Quarterfinal",
@@ -1822,6 +2029,7 @@ namespace CourtSide.Data.Migrations
                             CourtId = new Guid("b7be96c3-7e27-ce5b-6d97-92889955b269"),
                             CourtSurface = "Hard",
                             DateTime = new DateTime(2026, 10, 17, 11, 40, 0, 0, DateTimeKind.Utc),
+                            Discipline = 0,
                             FirstPlayerId = new Guid("bde04240-cf13-cf6c-9e42-9a003582c2a0"),
                             IsDeleted = false,
                             MatchRound = "Semifinal",
@@ -1839,6 +2047,7 @@ namespace CourtSide.Data.Migrations
                             CourtId = new Guid("b7be96c3-7e27-ce5b-6d97-92889955b269"),
                             CourtSurface = "Hard",
                             DateTime = new DateTime(2026, 10, 17, 14, 10, 0, 0, DateTimeKind.Utc),
+                            Discipline = 0,
                             FirstPlayerId = new Guid("fed4e693-8dce-1d71-7c9f-c62dd88b9516"),
                             IsDeleted = false,
                             MatchRound = "Semifinal",

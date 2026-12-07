@@ -124,6 +124,332 @@ body {
     color: #142D25 !important;
 }
 
+.table thead.user-management-header th,
+thead.user-management-header th {
+    background-color: #F6F8F4 !important;
+    --bs-table-bg: #F6F8F4;
+    color: #64736A !important;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.user-management-email {
+    color: #1D3028 !important;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.user-management-role {
+    color: #1D3028 !important;
+    font-weight: 400;
+    font-size: 15px;
+}
+
+/* Assign Role Menu Trigger & Dropdown */
+.btn-assign-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #ffffff !important;
+    border: 1px solid #C8D3CD !important;
+    color: #1D3028 !important;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    box-shadow: 0 1px 2px rgba(13, 48, 37, 0.06);
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+    .btn-assign-role:hover,
+    .btn-assign-role:focus {
+        background-color: #F6F8F4 !important;
+        border-color: #1D3028 !important;
+        color: #1D3028 !important;
+    }
+
+    .btn-assign-role[aria-expanded="true"] {
+        background-color: #1D3028 !important;
+        border-color: #1D3028 !important;
+        color: #ffffff !important;
+    }
+
+    .btn-assign-role .assign-arrow {
+        flex-shrink: 0;
+        transition: transform 0.2s ease;
+    }
+
+    .btn-assign-role[aria-expanded="true"] .assign-arrow {
+        transform: rotate(90deg);
+    }
+
+.role-menu-dropdown {
+    min-width: 260px;
+    border-radius: 14px;
+    border: 1px solid #E3E8E5;
+    box-shadow: 0 10px 28px rgba(13, 48, 37, 0.12);
+    padding: 12px;
+    background-color: #ffffff;
+}
+
+.role-menu-title {
+    font-size: 12px;
+    color: #64736A;
+    font-weight: 500;
+    padding: 4px 10px 10px 10px;
+    margin: 0;
+}
+
+.role-option-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 4px;
+    border: none;
+    border-radius: 8px;
+    background-color: transparent;
+    color: #1D3028;
+    font-size: 14px;
+    font-weight: 400;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+    .role-option-item:hover {
+        background-color: #F6F8F4;
+    }
+
+    .role-option-item.selected {
+        background-color: #E8F1E7;
+        color: #2D6A3E;
+        font-weight: 600;
+    }
+
+    .role-option-item .role-check-icon {
+        display: none;
+        font-size: 14px;
+        color: #2D6A3E;
+    }
+
+    .role-option-item.selected .role-check-icon {
+        display: inline-block;
+    }
+
+.role-menu-divider {
+    border-top: 1px solid #E6EAE7;
+    margin: 10px 0 12px 0;
+}
+
+.role-menu-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-remove-role-outline {
+    flex: 1;
+    background-color: #ffffff;
+    border: 1px solid #E5C8C8;
+    color: #9E3A3A;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+    .btn-remove-role-outline:hover:not(:disabled) {
+        background-color: #FDF6F6;
+        border-color: #D49A9A;
+        color: #8A2B2B;
+    }
+
+    .btn-remove-role-outline:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+
+.btn-assign-role-solid {
+    flex: 1;
+    background-color: #1D3028;
+    border: 1px solid #1D3028;
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background-color 0.15s ease;
+}
+
+    .btn-assign-role-solid:hover:not(:disabled) {
+        background-color: #142D25;
+        border-color: #142D25;
+        color: #ffffff;
+    }
+
+    .btn-assign-role-solid:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+
+/* Player Details View */
+.player-details-modal {
+    background-color: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #E3E8E5;
+    box-shadow: 0 16px 40px rgba(13, 48, 37, 0.14);
+    overflow: hidden;
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.player-details-body {
+    padding: 28px 32px 24px 32px;
+}
+
+.player-directory-kicker {
+    color: #286743;
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.player-details-title {
+    color: #1D3028;
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.2;
+    margin: 0 0 6px 0;
+}
+
+.player-details-subtitle {
+    color: #64736A;
+    font-weight: 400;
+    font-size: 13px;
+    margin: 0;
+}
+
+.player-details-close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid #E6EAE7;
+    background-color: #F5F7F5;
+    color: #1D3028;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+    .player-details-close-btn:hover {
+        background-color: #EAF3E9;
+        border-color: #C8D3CD;
+    }
+
+.player-summary-banner {
+    background-color: #EAF3E9;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-top: 22px;
+    margin-bottom: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.player-summary-name {
+    color: #1D3028;
+    font-weight: 600;
+    font-size: 23px;
+    line-height: 1.25;
+    margin: 0 0 4px 0;
+}
+
+.player-summary-meta {
+    color: #52685A;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 1.35;
+    margin: 0;
+}
+
+.player-section-heading {
+    color: #1D3028;
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 16px;
+}
+
+.player-field-label {
+    color: #1D3028;
+    font-weight: 500;
+    font-size: 12px;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.player-field-box {
+    background-color: #F5F7F5;
+    border: 1px solid #E6EAE7;
+    border-radius: 10px;
+    padding: 11px 14px;
+    color: #1D3028;
+    font-size: 14px;
+    font-weight: 400;
+    width: 100%;
+}
+
+.player-details-footer {
+    border-top: 1px solid #EAECEB;
+    padding: 16px 32px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    background-color: #ffffff;
+}
+
+.btn-player-close {
+    background-color: #FFFFFF;
+    color: #1D3028;
+    border: 1px solid #D5DDD8;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+    .btn-player-close:hover {
+        background-color: #F5F7F5;
+        border-color: #1D3028;
+        color: #1D3028;
+    }
+
+.btn-player-edit {
+    background-color: #1D3028;
+    color: #FFFFFF;
+    border: 1px solid #1D3028;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+    .btn-player-edit:hover {
+        background-color: #142D25;
+        border-color: #142D25;
+        color: #FFFFFF;
+    }
+
 .points-container-badge {
     background-color: #D5EF68;
     border-radius: 12px;
