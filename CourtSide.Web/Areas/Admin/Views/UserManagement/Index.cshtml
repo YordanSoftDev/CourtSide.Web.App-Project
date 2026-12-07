@@ -1,11 +1,92 @@
 ﻿@using CourtSide.Web.Areas.Admin.ViewModels
-@model IEnumerable<UserManagementEntryViewModel>
+@model UserManagementIndexViewModel
 
 @{
     ViewData["Title"] = "User Management";
-    var availableRoles = (ViewData["ApplicationRoles"] as IEnumerable<string> ?? Enumerable.Empty<string>()).ToList();
-    var users = Model?.ToList() ?? new List<UserManagementEntryViewModel>();
+    var availableRoles = Model?.AvailableRoles?.ToList() ?? new List<string>();
+    var users = Model?.Users?.ToList() ?? new List<UserManagementEntryViewModel>();
+
+    int currentPage = Model?.CurrentPage > 0 ? Model.CurrentPage : 1;
+    int totalPages = Model?.TotalPages > 0 ? Model.TotalPages : 1;
+    if (currentPage > totalPages)
+    {
+        currentPage = totalPages;
+    }
+
+    bool isFirstPage = currentPage <= 1;
+    bool isLastPage = currentPage >= totalPages;
+    int prevPage = isFirstPage ? 1 : currentPage - 1;
+    int nextPage = isLastPage ? totalPages : currentPage + 1;
 }
+
+<style>
+    .btn-back-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px;
+        border-radius: 6px;
+        border: 1px solid #d5ded8;
+        background-color: #ffffff;
+        color: #1D3028;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.2;
+        text-decoration: none;
+    }
+
+        .btn-back-nav:hover,
+        .btn-back-nav:focus {
+            color: #1D3028;
+            background-color: #f6f9f7;
+            border-color: #c2cfc6;
+        }
+
+    .courtside-pager {
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+        .courtside-pager .page-item,
+        .courtside-pager .page-link {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            font-size: 11px;
+            line-height: 1.2;
+            text-decoration: none;
+        }
+
+        .courtside-pager .pager-prev {
+            color: #849188 !important;
+            font-weight: 500;
+        }
+
+        .courtside-pager .pager-digit {
+            color: #286743 !important;
+            font-weight: 600;
+        }
+
+        .courtside-pager .page-item.active .pager-digit {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .courtside-pager .pager-next {
+            color: #52685A !important;
+            font-weight: 500;
+        }
+
+        .courtside-pager .page-item.disabled .page-link {
+            opacity: 0.45;
+            pointer-events: none;
+        }
+</style>
 
 <div class="container py-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
@@ -13,11 +94,14 @@
             <h2 class="mb-0" style="color: #142D25;">User Management</h2>
             <small class="text-muted">Manage user accounts, roles, and access permissions</small>
         </div>
-        <a class="btn btn-outline-secondary"
+        <a class="btn-back-nav"
            asp-area="Admin"
            asp-controller="Home"
            asp-action="Index">
-            Back to Dashboard
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Back</span>
         </a>
     </div>
 
@@ -101,6 +185,7 @@
                                                           method="post"
                                                           class="flex-fill d-flex">
                                                         @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="pageNumber" value="@currentPage" />
                                                         <input type="hidden" name="UserId" value="@user.Id" />
                                                         <input type="hidden" name="RoleName" class="js-selected-role-input" value="@defaultSelectedRole" />
                                                         <button type="submit"
@@ -116,6 +201,7 @@
                                                           method="post"
                                                           class="flex-fill d-flex">
                                                         @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="pageNumber" value="@currentPage" />
                                                         <input type="hidden" name="UserId" value="@user.Id" />
                                                         <input type="hidden" name="RoleName" class="js-selected-role-input" value="@defaultSelectedRole" />
                                                         <button type="submit"
@@ -135,6 +221,7 @@
                                               method="post"
                                               class="d-inline">
                                             @Html.AntiForgeryToken()
+                                            <input type="hidden" name="pageNumber" value="@currentPage" />
                                             <input type="hidden" name="userId" value="@user.Id" />
                                             <button type="submit"
                                                     class="btn btn-sm btn-outline-danger"
@@ -151,6 +238,52 @@
             }
         </div>
     </div>
+
+    @if (totalPages > 1)
+    {
+        <nav aria-label="User management pagination" class="d-flex justify-content-end mt-3">
+            <ul class="courtside-pager">
+                <li class="page-item @(isFirstPage ? "disabled" : "")">
+                    <a class="page-link pager-prev"
+                       asp-area="Admin"
+                       asp-controller="UserManagement"
+                       asp-action="Index"
+                       asp-route-pageNumber="@prevPage"
+                       tabindex="@(isFirstPage ? "-1" : null)"
+                       aria-disabled="@(isFirstPage ? "true" : null)">
+                        Previous
+                    </a>
+                </li>
+
+                @for (int i = 1; i <= totalPages; i++)
+                {
+                    bool isActive = i == currentPage;
+                    <li class="page-item @(isActive ? "active" : "")">
+                        <a class="page-link pager-digit"
+                           asp-area="Admin"
+                           asp-controller="UserManagement"
+                           asp-action="Index"
+                           asp-route-pageNumber="@i"
+                           aria-current="@(isActive ? "page" : null)">
+                            @i
+                        </a>
+                    </li>
+                }
+
+                <li class="page-item @(isLastPage ? "disabled" : "")">
+                    <a class="page-link pager-next"
+                       asp-area="Admin"
+                       asp-controller="UserManagement"
+                       asp-action="Index"
+                       asp-route-pageNumber="@nextPage"
+                       tabindex="@(isLastPage ? "-1" : null)"
+                       aria-disabled="@(isLastPage ? "true" : null)">
+                        Next
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    }
 </div>
 
 @section Scripts {

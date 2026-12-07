@@ -1,4 +1,4 @@
-﻿namespace CourtSide.Web.Areas.Admin.ViewModels
+﻿namespace CourtSide.Web.Areas.Admin.InputModels
 {
     using System.ComponentModel.DataAnnotations;
 
