@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace CourtSide.Data.Migrations
 {
     [DbContext(typeof(CourtSideDbContext))]
-    [Migration("20261207192818_InitialCreate")]
+    [Migration("20261208103410_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />

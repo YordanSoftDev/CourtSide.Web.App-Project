@@ -172,6 +172,7 @@
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public async Task<IActionResult> Directory(string? searchTerm = null, string? tour = null)
         {
             IEnumerable<PlayerInfoViewModel> players = await this.service

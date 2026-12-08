@@ -163,7 +163,7 @@
     </style>
 }
 
-<div class="scores-page-container py-4">
+<div id="top" class="scores-page-container py-4">
     <div class="container" style="max-width: 950px;">
 
         <!-- Header & Top Navigation Bar -->
@@ -436,10 +436,10 @@
 
                                                 <td class="text-center">
                                                     <div class="d-flex justify-content-center align-items-center gap-1">
-                                                        <a asp-action="Details" 
+                                                        <a asp-action="Details"
                                                            asp-route-slug="@SlugGenerator.GenerateEntitySlug($"{match.FirstPlayerFullName} vs {match.SecondPlayerFullName}")"
-                                                        asp-route-id="@match.Id" 
-                                                        class="action-link">
+                                                           asp-route-id="@match.Id"
+                                                           class="action-link">
                                                             Details
                                                         </a>
                                                         @if (User.IsInRole("Admin"))
@@ -461,3 +461,46 @@
         }
     </div>
 </div>
+
+<script>
+    (function() {
+        const storageKey = 'courtSide_matches_scrollY';
+
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'auto';
+        }
+
+        document.addEventListener('click', function(e) {
+            const link = e.target.closest('a');
+            if (link && link.getAttribute('href')) {
+                sessionStorage.setItem(storageKey, String(window.scrollY));
+            }
+        });
+
+        function restoreScroll() {
+            const savedY = sessionStorage.getItem(storageKey);
+            if (savedY !== null) {
+                const targetY = parseInt(savedY, 10);
+                if (!Number.isNaN(targetY) && targetY > 0) {
+                    window.scrollTo({ top: targetY, left: 0, behavior: 'instant' });
+                }
+                sessionStorage.removeItem(storageKey);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', function() {
+            restoreScroll();
+            setTimeout(restoreScroll, 50);
+        });
+
+        window.addEventListener('load', function() {
+            restoreScroll();
+            setTimeout(restoreScroll, 100);
+        });
+
+        window.addEventListener('pageshow', function() {
+            restoreScroll();
+            setTimeout(restoreScroll, 100);
+        });
+    })();
+</script>
