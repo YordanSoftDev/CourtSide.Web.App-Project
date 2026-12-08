@@ -6,7 +6,7 @@ CourtSide is a tennis management and scoring web application designed to track r
 
 
 
-![.NET Version](https://img.shields.io/badge/.NET-10.0-purple)
+![.NET Version](https://img.shields.io/badge/.NET-10.0-purple) 
 
 ![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-10.0-blue)
 
